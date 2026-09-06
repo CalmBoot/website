@@ -1,0 +1,183 @@
+---
+import DownloadButton from "./DownloadButton.astro";
+import { APP_NAME, COMPANY, LATEST_VERSION, LATEST_DATE, SOURCE, WEBSITE_SOURCE } from "../site";
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <p class="statement">Nothing starts<br />without a reason.</p>
+    <div class="get">
+      <p>Free and open source, for Windows 10 and 11. No account, no ads, no network requests.</p>
+      <DownloadButton large dawn />
+    </div>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap cols">
+    <div class="about">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28" />{APP_NAME}</a>
+      <dl>
+        <div><dt>version</dt><dd>{LATEST_VERSION}{LATEST_DATE ? ` · ${LATEST_DATE}` : " · in development"}</dd></div>
+        <div><dt>requests</dt><dd>0, ever</dd></div>
+        <div><dt>license</dt><dd><a href={SOURCE}>GNU AGPL 3.0</a></dd></div>
+      </dl>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <a href="/features/">Features</a>
+      <a href="/library/">Startup library</a>
+      <a href="/download/">Download</a>
+      <a href="/changelog/">Changelog</a>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <a href="/faq/">Questions</a>
+      <a href={SOURCE}>Source code</a>
+      <a href={`${SOURCE}/issues`}>Report a problem</a>
+      <a href={WEBSITE_SOURCE}>This site's code</a>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms of use</a>
+      <a href="/legal/">Legal notice</a>
+      <a href={COMPANY.site}>Software Hive</a>
+      <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+    </nav>
+  </div>
+  <div class="wrap base">
+    <span>© {year} Software Hive S.R.L., Romania. Also makers of <a href="https://diskslice.com">DiskSlice</a>.</span>
+    <span>Microsoft and Windows are trademarks of Microsoft Corporation.</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(242, 174, 134, 0.18), transparent 60%),
+      linear-gradient(180deg, var(--night-1), var(--night-0));
+    color: var(--panel-muted);
+    font-size: 0.95rem;
+    padding: clamp(80px, 10vw, 120px) 0 30px;
+    isolation: isolate;
+  }
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(247, 217, 173, 0.7), transparent);
+  }
+  .glow {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -260px;
+    width: 900px;
+    height: 420px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(247, 217, 173, 0.16), transparent);
+    filter: blur(10px);
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: end;
+    padding-bottom: clamp(56px, 7vw, 80px);
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .statement {
+    margin: 0;
+    font: 500 clamp(2.4rem, 5vw, 4rem)/1.02 var(--display);
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    letter-spacing: -0.03em;
+    color: var(--ivory);
+  }
+  .get p {
+    margin: 0 0 22px;
+    color: var(--panel-muted);
+    max-width: 40ch;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 32px;
+    padding: 56px 0 44px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ivory);
+    text-decoration: none;
+    font: 600 1.25rem/1 var(--display);
+    margin-bottom: 18px;
+  }
+  .brand img {
+    border-radius: 8px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  dl div {
+    display: flex;
+    gap: 12px;
+  }
+  dt {
+    width: 80px;
+    font: 500 0.8rem/1.7 var(--mono);
+    color: var(--panel-dim);
+  }
+  dd {
+    margin: 0;
+    color: var(--panel-text);
+  }
+  nav {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+  }
+  nav h2 {
+    margin: 0 0 6px;
+    font: 600 0.95rem/1.2 var(--sans);
+    color: var(--dawn-1);
+  }
+  a {
+    color: var(--panel-text);
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--panel-line);
+    font-size: 0.84rem;
+    color: var(--panel-dim);
+  }
+  @media (max-width: 860px) {
+    .top,
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

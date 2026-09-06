@@ -1,0 +1,108 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Fonts from "../components/Fonts.astro";
+import { SITE, APP_NAME, TAGLINE } from "../site";
+import { ORGANIZATION } from "../data/organization";
+
+interface Props {
+  /** Short page title; the home page passes none. */
+  title?: string;
+  description: string;
+  /**
+   * The page's place under the home page, for the breadcrumb data: [name, path]
+   * pairs ending with this page. Defaults to one step: [title, this page].
+   */
+  crumbs?: [string, string][];
+  /** Kept out of search results (the 404 page). */
+  noindex?: boolean;
+  /** Structured data of the page itself (schema.org objects), besides the breadcrumb. */
+  jsonLd?: object[];
+}
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const fullTitle = title ? `${title} · ${APP_NAME}` : `${APP_NAME}: ${TAGLINE.replace(/\.$/, "")}. A free, offline startup manager for Windows`;
+const canonical = new URL(Astro.url.pathname, SITE).href;
+const crumbs = Astro.props.crumbs ?? (title ? [[title, Astro.url.pathname]] : []);
+const ogImage = `${SITE}/og.png`;
+const ogImageAlt = `${APP_NAME}: ${TAGLINE} A calm list of what starts with Windows, each item with a safety label.`;
+
+
+// The same page as Markdown, written after the build (scripts/markdown.mjs).
+const markdown = new URL(`${Astro.url.pathname}index.md`, SITE).href;
+
+// Every page names who publishes it; every page but the home page sits under
+// it, as its path line shows.
+const data: object[] = [ORGANIZATION, ...jsonLd];
+if (crumbs.length && !noindex) {
+  data.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [[APP_NAME, "/"], ...crumbs].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: new URL(path, SITE).href,
+    })),
+  });
+}
+// Before the first paint: the saved theme, else the system's; the browser's
+// bar colour follows the theme the page shows.
+const headScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){d.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#0e1513":"#f6f5f0"})}}catch(e){}})();`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <Fonts />
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1513" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={APP_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script is:inline set:html={headScript} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      // The header turns solid once the page leaves the sky; sections marked
+      // data-reveal rise in once, as they come into view.
+      const root = document.documentElement;
+      const onScroll = () => root.classList.toggle("scrolled", scrollY > 24);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("shown"), io.unobserve(e.target))),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    </script>
+    {data.map((d) => <script type="application/ld+json" is:inline set:html={JSON.stringify(d).replace(/</g, "\\u003c")} />)}
+  </body>
+</html>

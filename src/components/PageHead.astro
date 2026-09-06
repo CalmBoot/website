@@ -1,0 +1,32 @@
+---
+// The top of text pages: where you are, a calm serif title, a lead, and the
+// horizon line under it.
+import Horizon from "./Horizon.astro";
+import { SITE } from "../site";
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** The path to this page, under the home page: [label, href] pairs, the last one this page. */
+  crumbs: [string, string][];
+}
+const { title, lead, crumbs } = Astro.props;
+const host = new URL(SITE).host;
+---
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/">{host}</a>
+      {crumbs.map(([label, href], i) => (
+        <>
+          <span aria-hidden="true"> / </span>
+          {i === crumbs.length - 1 ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+        </>
+      ))}
+    </nav>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+    <Horizon />
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- CalmBoot: a power symbol whose lower half settles into a calm horizon. -->
+  <rect width="64" height="64" rx="15" fill="#1f5d54"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 11.5V27" stroke="#f6f3ea" stroke-width="4.5"/>
+    <path d="M41.2 19.9A16 16 0 0 1 45.9 41M18.1 41A16 16 0 0 1 22.8 19.9" stroke="#f6f3ea" stroke-width="4.5"/>
+    <path d="M9.5 41H23.5C27 41 28.5 45 32 45S37 41 40.5 41H54.5" stroke="#9fdccd" stroke-width="3.5"/>
+    <path d="M17 50.5H47" stroke="#9fdccd" stroke-width="3" stroke-opacity="0.55"/>
+  </g>
+</svg>

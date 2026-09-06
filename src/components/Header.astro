@@ -1,0 +1,218 @@
+---
+import Icon from "./Icon.astro";
+import DownloadButton from "./DownloadButton.astro";
+import { APP_NAME } from "../site";
+
+const nav = [
+  { href: "/features/", label: "Features" },
+  { href: "/library/", label: "Startup library" },
+  { href: "/download/", label: "Download" },
+  { href: "/faq/", label: "FAQ" },
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${APP_NAME} home`}>
+      <img src="/icon.svg" alt="" width="30" height="30" />
+      <span>{APP_NAME}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="end">
+      <button class="icon-btn theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <Icon name="sun" class="sun" size={17} />
+        <Icon name="moon" class="moon" size={17} />
+      </button>
+      <span class="dl"><DownloadButton small /></span>
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+  <nav class="mobile" id="mobile-menu" aria-label="Menu">
+    {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a>)}
+  </nav>
+</header>
+
+<script>
+  // The theme button is a toggle: pressed means dark. It says which theme shows,
+  // and the browser's bar colour follows.
+  const LIGHT = "#f6f5f0";
+  const DARK = "#0e1513";
+  const themeBtn = document.querySelector<HTMLButtonElement>(".theme")!;
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const syncTheme = () => {
+    const isDark = (document.documentElement.dataset.theme ?? (dark.matches ? "dark" : "light")) === "dark";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+      m.content = document.documentElement.dataset.theme ? (isDark ? DARK : LIGHT) : m.media.includes("dark") ? DARK : LIGHT;
+    });
+  };
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const sys = dark.matches ? "dark" : "light";
+    const cur = root.dataset.theme ?? sys;
+    const next = cur === "dark" ? "light" : "dark";
+    if (next === sys) {
+      delete root.dataset.theme;
+      try { localStorage.removeItem("theme"); } catch {}
+    } else {
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch {}
+    }
+    syncTheme();
+  });
+  dark.addEventListener("change", syncTheme);
+  syncTheme();
+
+  const menu = document.querySelector<HTMLButtonElement>(".menu-btn")!;
+  const mobile = document.getElementById("mobile-menu")!;
+  const setMenu = (open: boolean) => {
+    menu.setAttribute("aria-expanded", String(open));
+    mobile.toggleAttribute("data-open", open);
+  };
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  // Escape closes the menu and returns to its button.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  // A Windows app: elsewhere, download buttons lead to the download page.
+  if (!/Windows/i.test(navigator.userAgent)) {
+    document.querySelectorAll<HTMLAnchorElement>("a[data-windows-only]").forEach((a) => (a.href = "/download/"));
+  }
+</script>
+
+<style>
+  /* Over the night sky at the top of every page, then frosted paper (or
+     frosted night) once the page scrolls. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    color: var(--ivory);
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  :global(html.scrolled) .site-header {
+    color: var(--text);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(1.3) blur(16px);
+    border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: 76px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: inherit;
+    text-decoration: none;
+    font: 600 1.34rem/1 var(--display);
+    font-variation-settings: "SOFT" 100, "opsz" 48;
+    letter-spacing: -0.01em;
+  }
+  .brand img {
+    border-radius: 9px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+  }
+  .brand:hover {
+    color: inherit;
+  }
+  .nav {
+    display: flex;
+    gap: 4px;
+  }
+  .nav a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: inherit;
+    opacity: 0.78;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.96rem;
+    transition:
+      opacity 0.2s,
+      background 0.2s;
+  }
+  .nav a:hover,
+  .nav a[aria-current="page"] {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    border-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+  .theme :global(.moon) {
+    display: none;
+  }
+  .theme[aria-pressed="true"] :global(.sun) {
+    display: none;
+  }
+  .theme[aria-pressed="true"] :global(.moon) {
+    display: block;
+  }
+  .menu-btn {
+    display: none;
+  }
+  .mobile {
+    display: none;
+  }
+  @media (max-width: 880px) {
+    .nav,
+    .dl {
+      display: none;
+    }
+    .menu-btn {
+      display: grid;
+    }
+    .mobile[data-open] {
+      display: grid;
+      gap: 2px;
+      padding: 10px 20px 20px;
+      background: var(--bg);
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .mobile a {
+      padding: 12px 8px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+    }
+    :global(html:has(.mobile[data-open])) .site-header {
+      color: var(--text);
+      background: var(--bg);
+    }
+  }
+</style>
