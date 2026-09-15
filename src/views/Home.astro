@@ -1,0 +1,542 @@
+---
+// The home page, kept short: what CalmBoot does and what you get from it, in
+// a minute of reading. The details live on /features/, /library/ and /faq/.
+import Base from "../layouts/Base.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import Screen from "../components/Screen.astro";
+import ScreenCrop from "../components/ScreenCrop.astro";
+import Icon from "../components/Icon.astro";
+import { APP_NAME, SITE, SOURCE } from "../site";
+
+const rows = [
+  {
+    id: "startup",
+    title: "See everything that starts, in plain words",
+    text: "Every program that starts with your PC, in one list. Each one says what it is, how safe it is to switch off, and what it costs your start-up.",
+    points: ["Programs, background services and scheduled jobs", "Safe, Caution or Leave it on, for each one", "Start-up time measured by Windows itself"],
+    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
+    alt: "A close-up of CalmBoot's startup list: Spotify, OneDrive and Adobe's updater, each explained in plain words with a safety label, its cost and an on/off switch.",
+  },
+  {
+    id: "running",
+    title: "See what's using your PC right now",
+    text: "Which apps take your memory and processor at this moment, grouped by app and measured live. The ones that started with Windows can be switched off right there.",
+    points: ["One row per app, not dozens of processes", "Live, every two seconds", "No fake \"free up memory\" button"],
+    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
+    alt: "A close-up of CalmBoot's Running now view: memory in use split into apps, Windows and available, and apps with their memory and processor use.",
+  },
+  {
+    id: "history",
+    title: "Change your mind any time",
+    text: "CalmBoot never deletes anything. Every change is kept in a history, and one click puts things back exactly as they were, even weeks later.",
+    points: ["Undo one change, or everything since a day", "One permission prompt for many changes", "Works fully offline"],
+    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
+    alt: "A close-up of CalmBoot's history: recent changes with their time and an Undo button.",
+  },
+] as const;
+
+const extras = [
+  ["apps", "Remove apps cleanly", "Uninstall apps and what they leave behind. Leftovers wait 30 days, in case you need them back."],
+  ["repeat", "No sneaking back", "If an app turns itself back on after an update, you'll know, and one click switches it off again."],
+  ["offline", "Private and free", "No account, no ads, no data sent anywhere. Free, and open source."],
+] as const;
+
+const steps = [
+  ["Open CalmBoot", "It shows everything that starts with your PC, in one list."],
+  ["Read, don't guess", "Each item says what it is, what it costs and what changes if you switch it off."],
+  ["Switch off what you don't need", "Your next start is lighter. Changed your mind? Undo, any time."],
+];
+
+
+const trust = [
+  ["heart", "Free", "No trial, no paid version, no ads. Ever."],
+  ["offline", "Private", "No account. Nothing you do leaves your PC."],
+  ["shield", "Honest", "No \"boost\" buttons, no scary scores, no tricks."],
+  ["code", "Open source", "The code is public, so anyone can check it."],
+] as const;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: APP_NAME,
+    url: `${SITE}/`,
+    description:
+      "A free, open-source app for Windows that shows everything that starts with your PC, explains it in plain words and lets you switch off what you don't need, with an undo for every change. Works offline, no telemetry.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows 10, Windows 11",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    license: "https://www.gnu.org/licenses/agpl-3.0.html",
+    codeRepository: SOURCE,
+    publisher: { "@id": `${SITE}/#organization` },
+  },
+];
+---
+<Base description={`${APP_NAME} makes your Windows PC start faster: it shows everything that starts with it, explains each item in plain words, and lets you switch off what you don't need, with an undo for every change. Free and open source.`} jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <div class="line"></div>
+    </div>
+    <div class="wrap hero-text">
+      <h1 id="hero-h">Make Windows start calm.</h1>
+      <p class="hero-lead">
+        {APP_NAME} shows you everything that starts with your PC, tells you in plain words what each thing is, and lets
+        you switch off what you don't need. Safely, and with an undo for everything.
+      </p>
+      <div class="cta">
+        <DownloadButton large dawn />
+        <a class="btn btn-lg btn-glass" href="#benefits">What it does</a>
+      </div>
+      <p class="small-print">Free, for Windows 10 and 11.</p>
+    </div>
+    <div class="wrap hero-shot">
+      <Screen name="overview" eager alt="CalmBoot's Overview: how long the last start-up took, items that are safe to switch off, and start-up times before and after your changes." />
+    </div>
+  </section>
+
+  <section class="section" id="benefits" aria-labelledby="benefits-h">
+    <div class="wrap">
+      <div class="head center">
+        <h2 id="benefits-h">What you get</h2>
+        <p>A faster, quieter PC, without the worry of breaking something.</p>
+      </div>
+      <div class="rows">
+        {rows.map((r, i) => (
+          <article class:list={["row", { flip: i % 2 === 1 }]} aria-labelledby={`row-${r.id}`}>
+            <div class="txt">
+              <h3 id={`row-${r.id}`}>{r.title}</h3>
+              <p>{r.text}</p>
+              <ul>{r.points.map((p) => <li><Icon name="check" size={16} />{p}</li>)}</ul>
+            </div>
+            <div class="vis">
+              <ScreenCrop name={r.id} alt={r.alt} fx={r.crop.fx} fy={r.crop.fy} zoom={r.crop.zoom} ratio={16 / 11} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="extras">
+        {extras.map(([icon, title, text]) => (
+          <li>
+            <Icon name={icon} size={24} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="head center">
+        <h2 id="how-h">How it works</h2>
+        <p>Two minutes, three steps.</p>
+      </div>
+      <ol class="steps">
+        {steps.map(([title, text], i) => (
+          <li style={`--i:${i}`}>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="n">Step {i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <div class="head center">
+        <h2 id="trust-h">Made to be trusted</h2>
+      </div>
+      <ul class="cards">
+        {trust.map(([icon, title, text]) => (
+          <li>
+            <Icon name={icon} size={18} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more">Questions? <a href="/faq/">Read the answers</a> or see <a href="/features/">everything it does</a>.</p>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div></div>
+    <div class="wrap">
+      <img class="mark" src="/icon.svg" alt="" width="64" height="64" />
+      <h2 id="final-h">Give your PC a calm start.</h2>
+      <p>Free, for Windows 10 and 11. Ready in a minute.</p>
+      <div class="cta">
+        <DownloadButton large dawn />
+      </div>
+    </div>
+  </section>
+</Base>
+
+
+<style>
+  /* ---------- the dawn sky (hero and final) ---------- */
+  .hero,
+  .final {
+    position: relative;
+    isolation: isolate;
+    color: var(--ivory);
+    overflow: hidden;
+  }
+  .hero {
+    margin-top: -76px;
+    padding-top: clamp(140px, 14vw, 180px);
+  }
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 28%, var(--night-2) 50%, var(--night-3) 66%, var(--horizon-1) 78%, var(--horizon-2) 88%, var(--horizon-3) 95%, var(--bg) 100%);
+  }
+  .final .sky {
+    background: linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 40%, var(--night-2) 70%, var(--night-3) 100%);
+  }
+  .stars {
+    position: absolute;
+    inset: 0 0 40% 0;
+    opacity: 0.8;
+    background-image:
+      radial-gradient(1px 1px at 8% 14%, rgba(255, 255, 255, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 17% 38%, rgba(255, 255, 255, 0.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 24% 9%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 36% 26%, rgba(255, 255, 255, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 47% 6%, rgba(255, 255, 255, 0.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 58% 31%, rgba(255, 255, 255, 0.5), transparent 60%),
+      radial-gradient(1px 1px at 66% 12%, rgba(255, 255, 255, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 74% 40%, rgba(255, 255, 255, 0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 83% 18%, rgba(255, 255, 255, 0.65), transparent 60%),
+      radial-gradient(1px 1px at 92% 30%, rgba(255, 255, 255, 0.55), transparent 60%);
+  }
+  .sun {
+    position: absolute;
+    left: 50%;
+    bottom: 22%;
+    width: min(1400px, 140vw);
+    height: 620px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 236, 202, 0.85), rgba(247, 217, 173, 0.5) 30%, rgba(242, 174, 134, 0.22) 58%, transparent 100%);
+  }
+  .final .sun {
+    bottom: -60%;
+    height: 700px;
+  }
+  .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 236, 205, 0.8) 50%, transparent);
+  }
+  .final .line {
+    bottom: 0;
+  }
+  .hero-text {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .hero h1 {
+    color: var(--ivory);
+    max-width: 14ch;
+  }
+  .hero-lead {
+    margin: 24px auto 0;
+    max-width: 56ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--ivory-dim);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+  }
+  .small-print {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--ivory-dim);
+  }
+  .hero-shot {
+    position: relative;
+    margin-top: clamp(48px, 6vw, 72px);
+    padding-bottom: clamp(40px, 6vw, 80px);
+  }
+  .hero-shot :global(.frame) {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 50px 100px -40px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ---------- what you get ---------- */
+  .rows {
+    display: grid;
+    gap: clamp(64px, 9vw, 120px);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .row.flip {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  .row.flip .txt {
+    order: 2;
+  }
+  .row h3 {
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    line-height: 1.12;
+  }
+  .row p {
+    margin-top: 16px;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .row ul {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .row li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .row li :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+  /* The close-up sits on a panel washed with first light. */
+  .vis {
+    padding: clamp(22px, 4vw, 48px);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--dawn-2) 30%, transparent), transparent 70%),
+      radial-gradient(80% 70% at 0% 0%, color-mix(in srgb, var(--sea) 18%, transparent), transparent 70%),
+      var(--bg-2);
+    border: 1px solid var(--line);
+  }
+  .extras {
+    list-style: none;
+    margin: clamp(72px, 9vw, 112px) 0 0;
+    padding: clamp(28px, 4vw, 40px) 0 0;
+    border-top: 1px solid var(--line-strong);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+  .extras :global(svg) {
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .extras h3 {
+    font-size: 1.25rem;
+  }
+  .extras p {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  /* ---------- how it works and made to be trusted: two small, quiet sections ---------- */
+  .how,
+  .trust {
+    padding-block: clamp(44px, 5.5vw, 68px);
+  }
+  #benefits {
+    padding-bottom: clamp(40px, 5vw, 64px);
+  }
+  .how {
+    padding-top: clamp(40px, 5vw, 64px);
+  }
+  .trust {
+    padding-bottom: clamp(64px, 8vw, 96px);
+  }
+  .how .head,
+  .trust .head {
+    margin-bottom: clamp(24px, 3vw, 34px);
+  }
+  .how h2,
+  .trust h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  }
+  .how .head p {
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+
+  /* three points on a horizon, night to dawn */
+  .steps {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--night-3), var(--sea) 45%, var(--dawn-1) 85%, var(--dawn-2));
+    opacity: 0.7;
+  }
+  .steps li {
+    position: relative;
+    padding-top: 34px;
+  }
+  .dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+    background: color-mix(in srgb, var(--night-3) calc(100% - var(--i) * 50%), var(--dawn-1));
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  .n {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .steps h3 {
+    font-size: 1.08rem;
+  }
+  .steps p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  /* made to be trusted */
+  .cards {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .cards li {
+    padding: 18px 18px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .cards :global(svg) {
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .cards h3 {
+    font-size: 1.02rem;
+  }
+  .cards p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .more {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- final: one sunrise that meets the footer ---------- */
+  .final {
+    padding: clamp(110px, 13vw, 160px) 0 clamp(120px, 14vw, 180px);
+    text-align: center;
+  }
+  .final .sky {
+    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--night-3) 40%, var(--bg)) 22%, var(--night-2) 55%, var(--night-1) 100%);
+  }
+  .final .stars {
+    inset: 30% 0 20% 0;
+    opacity: 0.6;
+  }
+  .final .sun {
+    bottom: -330px;
+    height: 640px;
+  }
+  .mark {
+    margin: 0 auto 26px;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
+  }
+  .final h2 {
+    color: var(--ivory);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+  }
+  .final p {
+    margin: 16px auto 0;
+    color: var(--ivory-dim);
+    font-size: 1.1rem;
+  }
+  /* The home page ends on its own call to download: the footer need not repeat it. */
+  :global(body:has(.final) .site-footer .top) {
+    display: none;
+  }
+  :global(body:has(.final) .site-footer) {
+    padding-top: 20px;
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 980px) {
+    .row,
+    .row.flip {
+      grid-template-columns: 1fr;
+    }
+    .row.flip .txt {
+      order: 0;
+    }
+    .cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero-text {
+      display: block;
+    }
+    .hero-text > * {
+      max-width: 100%;
+    }
+    .cta .btn {
+      width: 100%;
+    }
+    .extras,
+    .steps,
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .steps::before {
+      display: none;
+    }
+  }
+</style>

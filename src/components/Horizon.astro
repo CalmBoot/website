@@ -1,0 +1,9 @@
+---
+// The site's divider: a level line with one soft wave, like the logo's horizon.
+interface Props {
+  class?: string;
+}
+---
+<svg class:list={["horizon", Astro.props.class]} viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0 8H520C548 8 560 16 600 16S652 8 680 8H1200" />
+</svg>
