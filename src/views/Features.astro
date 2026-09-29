@@ -1,0 +1,132 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { FEATURE_GROUPS } from "../data/features";
+import { APP_NAME, LATEST_VERSION } from "../site";
+---
+<Base title="Features" description={`Everything ${APP_NAME} does, view by view: one list of what starts with Windows, plain words, measured costs, pause and undo, the right-click menu, clean uninstall and a command line.`}>
+  <PageHead
+    title="Everything it does."
+    crumbs={[["features", "/features/"]]}
+    lead={`Grouped the way the app is. All of it is in ${APP_NAME} ${LATEST_VERSION}, the first release.`}
+  >
+    <nav class="toc" aria-label="Views">
+      {FEATURE_GROUPS.map((g) => <a href={`#${g.id}`}><Icon name={g.icon} size={16} />{g.title}</a>)}
+    </nav>
+  </PageHead>
+
+  <div class="wrap groups">
+    {FEATURE_GROUPS.map((g) => (
+      <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+        <div class="idx">
+          <Icon name={g.icon} size={26} />
+          <h2 id={`${g.id}-h`}>{g.title}</h2>
+          <p>{g.lead}</p>
+        </div>
+        <ul class="items">
+          {g.items.map((f) => (
+            <li>
+              <div class="t"><h3>{f.title}</h3></div>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+  </div>
+</Base>
+
+<style>
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    background: var(--surface);
+  }
+  .toc a:hover {
+    border-color: var(--text);
+  }
+  .toc :global(svg) {
+    color: var(--sea);
+  }
+  .groups {
+    display: grid;
+  }
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 32px 72px;
+    padding: 56px 0;
+  }
+  .group + .group {
+    border-top: 1px solid var(--line);
+  }
+  .idx {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    display: grid;
+    gap: 12px;
+  }
+  .idx :global(svg) {
+    color: var(--sea);
+  }
+  .idx h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+  .idx p {
+    color: var(--muted);
+  }
+  .items,
+  .plan {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .items li,
+  .plan li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .items li:first-child,
+  .plan li:first-child {
+    padding-top: 0;
+  }
+  .t {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+  .items p,
+  .plan p {
+    margin-top: 6px;
+    color: var(--muted);
+    max-width: 64ch;
+  }
+  @media (max-width: 860px) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .idx {
+      position: static;
+    }
+  }
+</style>
