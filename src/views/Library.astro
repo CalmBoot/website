@@ -1,0 +1,259 @@
+---
+// /library/: every item of the knowledge base, grouped by category, with a
+// filter. The filter is a few lines of inline script; without script the full
+// list shows and nothing is lost.
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { APP_NAME, KB_SOURCE, ISSUES, SITE } from "../site";
+import { KB, TIERS, kbByCategory } from "../data/kb";
+
+const groups = kbByCategory();
+const terms = (i: (typeof KB)[number]) =>
+  [i.name, i.maker, i.category, ...Object.values(i.match ?? {}).flat()].join(" ").toLowerCase();
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "The CalmBoot startup library",
+    url: `${SITE}/library/`,
+    hasPart: KB.map((i) => ({ "@type": "WebPage", name: `What is ${i.name}?`, url: `${SITE}/library/${i.id}/` })),
+  },
+];
+
+// Filters the list as you type: an item stays when every word you typed is in
+// its name, maker or identifiers. Empty groups (and their links) hide; a line
+// says how many match.
+const filterScript = `(function(){
+var input=document.getElementById("kb-filter"),status=document.getElementById("kb-status"),groups=[].slice.call(document.querySelectorAll(".kb-group"));
+if(!input)return;
+var total=document.querySelectorAll(".kb-item").length;
+function run(){
+  var words=input.value.toLowerCase().split(/\\s+/).filter(Boolean),shown=0;
+  groups.forEach(function(g){
+    var n=0;
+    g.querySelectorAll(".kb-item").forEach(function(li){
+      var t=li.getAttribute("data-terms")||"",ok=words.every(function(w){return t.indexOf(w)!==-1});
+      li.hidden=!ok;if(ok)n++;
+    });
+    g.hidden=n===0;shown+=n;
+    var link=document.querySelector('.cats a[href="#'+g.id+'"]');if(link)link.hidden=n===0;
+  });
+  status.textContent=words.length?(shown===0?"Nothing matches. Try the program's file name, or fewer words.":shown+" of "+total+" items match."):"";
+}
+input.addEventListener("input",run);
+document.getElementById("kb-form").addEventListener("submit",function(e){e.preventDefault();run()});
+input.closest(".filter").hidden=false;
+try{var q=new URLSearchParams(location.search).get("q");if(q)input.value=q}catch(e){}
+if(input.value)run();
+})();`;
+---
+<Base
+  title="Startup library"
+  description={`What is that program in your startup list, and is it safe to pause? ${KB.length} startup and background items explained in plain words: what each does, what pausing it changes, and how to recognise it.`}
+  jsonLd={jsonLd}
+>
+  <PageHead
+    title="What is it, and is it safe to pause?"
+    crumbs={[["library", "/library/"]]}
+    lead={`The ${KB.length} startup and background items ${APP_NAME} recognises, in plain words: what each one does, what you would notice if you paused it, and the names it hides behind.`}
+  >
+    <form class="filter" id="kb-form" role="search" hidden>
+      <label for="kb-filter">Find a program, service or task</label>
+      <div class="field">
+        <Icon name="search" size={18} />
+        <input id="kb-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. OneDrive, updater.exe, AdobeARMservice" />
+      </div>
+      <p id="kb-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </PageHead>
+
+  <div class="wrap lib">
+    <nav class="cats" aria-label="Categories">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.label} <span>{g.items.length}</span></a>)}
+    </nav>
+    <div class="list">
+      {groups.map((g) => (
+        <section class="kb-group" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <h2 id={`${g.id}-h`}>{g.label}</h2>
+          <ul>
+            {g.items.map((i) => (
+              <li class="kb-item" data-terms={terms(i)}>
+                <a href={`/library/${i.id}/`}>
+                  <span class="name">{i.name}</span>
+                  <span class="maker">{i.maker}</span>
+                  <span class:list={["badge", i.tier]}>{TIERS[i.tier].short}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <aside class="contrib card">
+        <h2>Something missing or wrong?</h2>
+        <p>
+          The library is the app's knowledge base: plain text files, <a href={KB_SOURCE}>one per category</a>, reviewed
+          through pull requests. <a href={ISSUES}>Open an issue</a> or a pull request, and the next release of {APP_NAME}
+          and this page both get the fix.
+        </p>
+      </aside>
+    </div>
+  </div>
+  <script is:inline set:html={filterScript} />
+</Base>
+
+<style>
+  .filter {
+    display: grid;
+    gap: 8px;
+    max-width: 560px;
+    margin-top: 32px;
+  }
+  .filter label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .field {
+    position: relative;
+  }
+  .field :global(svg) {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dim);
+    pointer-events: none;
+  }
+  .field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 18px 0 46px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: 400 1rem/1 var(--sans);
+  }
+  .field input::placeholder {
+    color: var(--dim);
+  }
+  .field input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--accent);
+  }
+  .status {
+    min-height: 1.5em;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .lib {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 32px 64px;
+  }
+  .cats {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    display: grid;
+    gap: 2px;
+  }
+  .cats a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .cats a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .cats span {
+    font: 400 0.8rem/1.6 var(--mono);
+    color: var(--dim);
+  }
+  .list {
+    display: grid;
+    gap: 48px;
+    align-content: start;
+  }
+  .kb-group h2 {
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+  }
+  .kb-group ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .kb-item a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 200px) 150px;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .kb-item a:hover {
+    background: var(--surface);
+  }
+  .kb-item a:hover .name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .name {
+    font-weight: 600;
+  }
+  .maker {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .kb-item .badge {
+    justify-self: start;
+  }
+  .contrib {
+    display: grid;
+    gap: 10px;
+    padding: 28px;
+  }
+  .contrib h2 {
+    font-size: 1.35rem;
+  }
+  .contrib p {
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .lib {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cats {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cats a {
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+  }
+  @media (max-width: 560px) {
+    .kb-item a {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .maker {
+      grid-row: 2;
+    }
+  }
+</style>

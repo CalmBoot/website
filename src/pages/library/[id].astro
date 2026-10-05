@@ -1,0 +1,11 @@
+---
+// One page per knowledge-base item: /library/<id>/.
+import View from "../../views/LibraryItem.astro";
+import { KB, type KbItem } from "../../data/kb";
+
+export function getStaticPaths() {
+  return KB.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props as { item: KbItem };
+---
+<View item={item} />

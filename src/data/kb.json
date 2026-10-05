@@ -1,0 +1,6120 @@
+[
+  {
+    "id": "1password",
+    "name": "1Password",
+    "maker": "AgileBits",
+    "category": "security",
+    "tier": "safe",
+    "what": "1Password's desktop app. Running in the background it offers Quick Access (Ctrl+Shift+Space) and can unlock the browser extension.",
+    "if_paused": "Open 1Password when you need it. The browser extension may ask you to unlock it separately.",
+    "match": {
+      "exe": [
+        "1Password.exe"
+      ],
+      "publisher": [
+        "AgileBits"
+      ]
+    }
+  },
+  {
+    "id": "7zip-menu",
+    "name": "7-Zip right-click menu",
+    "maker": "Igor Pavlov",
+    "category": "other",
+    "tier": "safe",
+    "what": "The 7-Zip entries in Explorer's right-click menu.",
+    "if_paused": "The 7-Zip entries disappear from the right-click menu; 7-Zip itself still opens archives.",
+    "match": {
+      "exe": [
+        "7-zip.dll",
+        "7-zip32.dll"
+      ]
+    }
+  },
+  {
+    "id": "acrobat-assistant",
+    "name": "Acrobat Assistant (AcroTray)",
+    "maker": "Adobe",
+    "category": "office",
+    "tier": "safe",
+    "what": "A tray helper of older Adobe Acrobat versions for creating PDFs from other apps.",
+    "if_paused": "Acrobat still opens and creates PDFs; the helper starts when needed.",
+    "match": {
+      "exe": [
+        "acrotray.exe"
+      ],
+      "run_value": [
+        "Acrobat Assistant 8.0"
+      ]
+    }
+  },
+  {
+    "id": "acronis-true-image",
+    "name": "Acronis True Image",
+    "maker": "Acronis",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Backup software (now Acronis Cyber Protect Home Office). Its scheduler runs your planned backups.",
+    "if_paused": "Scheduled backups don't run until it runs again.",
+    "match": {
+      "service": [
+        "AcrSch2Svc"
+      ],
+      "exe": [
+        "TrueImageMonitor.exe",
+        "schedul2.exe"
+      ]
+    }
+  },
+  {
+    "id": "adobe-acrobat-synchronizer",
+    "name": "Adobe Acrobat Synchronizer",
+    "maker": "Adobe",
+    "category": "sync",
+    "tier": "safe",
+    "what": "Syncs PDFs you shared or stored in Adobe's cloud with Acrobat on this PC.",
+    "if_paused": "Shared and cloud PDFs sync when you open Acrobat.",
+    "match": {
+      "exe": [
+        "AdobeCollabSync.exe"
+      ],
+      "run_value": [
+        "Adobe Acrobat Synchronizer"
+      ]
+    }
+  },
+  {
+    "id": "adobe-acrobat-updater",
+    "name": "Adobe Acrobat updater",
+    "maker": "Adobe",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for and installs updates of Adobe Acrobat and Acrobat Reader, through a service and a scheduled task.",
+    "if_paused": "Acrobat stops updating on its own. PDF readers get security fixes, so use Help > Check for updates now and then.",
+    "comes_back": true,
+    "match": {
+      "run_value": [
+        "Adobe ARM"
+      ],
+      "exe": [
+        "AdobeARM.exe",
+        "armsvc.exe",
+        "AdobeARMHelper.exe"
+      ],
+      "service": [
+        "AdobeARMservice"
+      ],
+      "task": [
+        "Adobe Acrobat Update Task"
+      ]
+    }
+  },
+  {
+    "id": "adobe-creative-cloud",
+    "name": "Adobe Creative Cloud",
+    "maker": "Adobe",
+    "category": "sync",
+    "tier": "safe",
+    "what": "The Creative Cloud app: installs and updates Adobe apps, syncs fonts and libraries.",
+    "if_paused": "Adobe fonts and libraries sync, and the apps update, after you open Creative Cloud. Photoshop and the others still open.",
+    "own_setting": "Creative Cloud > Preferences > General > \"Launch Creative Cloud at login\".",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "Creative Cloud.exe",
+        "CCXProcess.exe",
+        "Adobe Desktop Service.exe",
+        "CCLibrary.exe",
+        "AdobeIPCBroker.exe",
+        "CoreSync.exe"
+      ],
+      "run_value": [
+        "AdobeAAMUpdater-1.0",
+        "Adobe Creative Cloud",
+        "CCXProcess"
+      ]
+    }
+  },
+  {
+    "id": "adobe-genuine-service",
+    "name": "Adobe Genuine Software Integrity Service",
+    "maker": "Adobe",
+    "category": "sync",
+    "tier": "safe",
+    "what": "Checks that installed Adobe apps are licensed.",
+    "if_paused": "Nothing changes for licensed apps.",
+    "comes_back": true,
+    "match": {
+      "task": [
+        "AdobeGCInvoker-1.0"
+      ],
+      "service": [
+        "AGSService",
+        "AGMService"
+      ],
+      "exe": [
+        "AGSService.exe",
+        "AGMService.exe"
+      ]
+    }
+  },
+  {
+    "id": "adobe-reader-speed-launcher",
+    "name": "Adobe Reader Speed Launcher",
+    "maker": "Adobe",
+    "category": "office",
+    "tier": "safe",
+    "what": "Part of old Adobe Reader versions that loaded Reader at startup so PDFs opened faster.",
+    "if_paused": "The first PDF opens a little slower. Old Reader versions should be updated.",
+    "match": {
+      "exe": [
+        "reader_sl.exe"
+      ],
+      "run_value": [
+        "Adobe Reader Speed Launcher"
+      ]
+    }
+  },
+  {
+    "id": "adobe-update-service",
+    "name": "Adobe Update Service",
+    "maker": "Adobe",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Installs updates of Creative Cloud apps when the Creative Cloud app asks for them.",
+    "if_paused": "Creative Cloud apps update when you open the Creative Cloud app.",
+    "comes_back": true,
+    "match": {
+      "service": [
+        "AdobeUpdateService"
+      ]
+    }
+  },
+  {
+    "id": "alps-touchpad",
+    "name": "Alps touchpad",
+    "maker": "Alps Alpine",
+    "category": "hardware",
+    "tier": "critical",
+    "what": "Touchpad gestures, scrolling and settings on laptops with an Alps touchpad.",
+    "if_paused": "Gestures, scrolling or touchpad settings may stop working. Leave it on.",
+    "match": {
+      "exe": [
+        "Apoint.exe",
+        "ApMsgFwd.exe",
+        "hidfind.exe",
+        "ApntEx.exe"
+      ]
+    }
+  },
+  {
+    "id": "amazon-games",
+    "name": "Amazon Games",
+    "maker": "Amazon",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Amazon's launcher for Prime Gaming and Amazon games.",
+    "if_paused": "It opens when you open it.",
+    "match": {
+      "exe": [
+        "Amazon Games UI.exe"
+      ]
+    }
+  },
+  {
+    "id": "amazon-music",
+    "name": "Amazon Music",
+    "maker": "Amazon",
+    "category": "media",
+    "tier": "safe",
+    "what": "Amazon's music app.",
+    "if_paused": "Amazon Music opens when you open it.",
+    "match": {
+      "exe": [
+        "Amazon Music.exe",
+        "Amazon Music Helper.exe"
+      ]
+    }
+  },
+  {
+    "id": "amd-crash-defender",
+    "name": "AMD Crash Defender",
+    "maker": "AMD",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helps the AMD graphics driver recover from crashes and collects information about them.",
+    "if_paused": "Graphics work the same. Recovering from a graphics driver crash may be less smooth.",
+    "match": {
+      "service": [
+        "AMD Crash Defender Service"
+      ],
+      "exe": [
+        "amdfendrsr.exe"
+      ]
+    }
+  },
+  {
+    "id": "amd-external-events",
+    "name": "AMD External Events Utility",
+    "maker": "AMD",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Passes display events to the AMD driver; some laptops use it for FreeSync and display hotkeys.",
+    "if_paused": "Usually nothing. On some systems FreeSync or brightness hotkeys stop working.",
+    "match": {
+      "service": [
+        "AMD External Events Utility"
+      ],
+      "exe": [
+        "atiesrxx.exe",
+        "atieclxx.exe"
+      ]
+    }
+  },
+  {
+    "id": "amd-scheduled-tasks",
+    "name": "AMD installer and AMD Link tasks",
+    "maker": "AMD",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "AMD scheduled tasks for its installer and for AMD Link, which streams games to phones and TVs.",
+    "if_paused": "Nothing you will notice. AMD Software updates when you open it.",
+    "match": {
+      "task": [
+        "AMDInstallLauncher",
+        "AMDLinkUpdate",
+        "ModifyLinkUpdate"
+      ]
+    }
+  },
+  {
+    "id": "amd-software",
+    "name": "AMD Software: Adrenalin Edition",
+    "maker": "AMD",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "AMD's graphics settings app, overlay and driver update notices.",
+    "if_paused": "Your saved graphics settings still apply. The overlay, hotkeys and update notices return when you open AMD Software.",
+    "match": {
+      "task": [
+        "StartCN",
+        "StartCNBM",
+        "StartDVR"
+      ],
+      "exe": [
+        "RadeonSoftware.exe",
+        "cncmd.exe",
+        "AMDRSServ.exe",
+        "AMDRSSrcExt.exe"
+      ],
+      "run_value": [
+        "AMD Software",
+        "AMDNoiseSuppression"
+      ]
+    }
+  },
+  {
+    "id": "amd-user-experience-program",
+    "name": "AMD User Experience Program",
+    "maker": "AMD",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Sends usage data about AMD software and hardware to AMD, if you agreed to it.",
+    "if_paused": "Nothing you will notice.",
+    "match": {
+      "service": [
+        "AUEPLauncher"
+      ],
+      "exe": [
+        "AUEPLauncher.exe",
+        "AUEPMaster.exe"
+      ]
+    }
+  },
+  {
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "maker": "AnyDesk",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC. The service allows unattended access.",
+    "if_paused": "Nobody can connect unattended. You can still open AnyDesk to get help.",
+    "match": {
+      "service": [
+        "AnyDesk"
+      ],
+      "exe": [
+        "AnyDesk.exe"
+      ]
+    }
+  },
+  {
+    "id": "apache-http-server",
+    "name": "Apache HTTP Server",
+    "maker": "Apache Software Foundation",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Web server, often installed for local website development.",
+    "if_paused": "Websites served from this PC are offline until it runs.",
+    "match": {
+      "service": [
+        "Apache2*"
+      ],
+      "exe": [
+        "httpd.exe"
+      ],
+      "publisher": [
+        "Apache"
+      ]
+    }
+  },
+  {
+    "id": "apple-mobile-device-service",
+    "name": "Apple Mobile Device Service",
+    "maker": "Apple",
+    "category": "media",
+    "tier": "caution",
+    "what": "Lets iTunes and Apple Devices talk to an iPhone or iPad connected by cable.",
+    "if_paused": "Syncing and backing up an iPhone over the cable needs this. Set to start on demand it usually still works when iTunes asks for it.",
+    "match": {
+      "service": [
+        "Apple Mobile Device Service"
+      ],
+      "exe": [
+        "AppleMobileDeviceService.exe"
+      ]
+    }
+  },
+  {
+    "id": "apple-music",
+    "name": "Apple Music",
+    "maker": "Apple",
+    "category": "media",
+    "tier": "safe",
+    "what": "Apple's music app for Windows.",
+    "if_paused": "Apple Music opens when you open it.",
+    "match": {
+      "package": [
+        "AppleInc.AppleMusicWin"
+      ]
+    }
+  },
+  {
+    "id": "apple-software-update",
+    "name": "Apple Software Update",
+    "maker": "Apple",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for updates of older Apple apps for Windows, such as iTunes, QuickTime and iCloud.",
+    "if_paused": "Apple apps stop offering updates on their own. Open Apple Software Update from Start now and then.",
+    "match": {
+      "task": [
+        "AppleSoftwareUpdate"
+      ],
+      "exe": [
+        "SoftwareUpdate.exe"
+      ],
+      "publisher": [
+        "Apple"
+      ]
+    }
+  },
+  {
+    "id": "asus-armoury-crate",
+    "name": "ASUS Armoury Crate",
+    "maker": "ASUS",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "ASUS's app for RGB lighting, fan modes and driver updates.",
+    "if_paused": "Fan modes and lighting set in Armoury Crate may fall back to their defaults until it runs.",
+    "match": {
+      "service": [
+        "ArmouryCrateService",
+        "ArmouryCrateControlInterface",
+        "LightingService",
+        "AsusAppService"
+      ],
+      "exe": [
+        "ArmouryCrate.exe",
+        "ArmouryCrate.UserSessionHelper.exe",
+        "ArmouryCrate.Service.exe"
+      ],
+      "package": [
+        "B9ECED6F.ArmouryCrate"
+      ]
+    }
+  },
+  {
+    "id": "asus-optimization",
+    "name": "ASUS Optimization",
+    "maker": "ASUS",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Handles Fn-key shortcuts and some hardware settings on ASUS laptops.",
+    "if_paused": "Fn-key shortcuts and some ASUS hardware settings may stop working.",
+    "match": {
+      "service": [
+        "ASUSOptimization"
+      ],
+      "exe": [
+        "AsusOptimization.exe"
+      ]
+    }
+  },
+  {
+    "id": "atera-agent",
+    "name": "Atera Agent",
+    "maker": "Atera",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Lets an IT provider monitor, update and support this PC remotely.",
+    "if_paused": "Your IT provider loses sight of this PC and can't update or support it remotely. Ask them before pausing it.",
+    "match": {
+      "service": [
+        "AteraAgent"
+      ],
+      "exe": [
+        "AteraAgent.exe"
+      ]
+    }
+  },
+  {
+    "id": "autohotkey",
+    "name": "AutoHotkey script",
+    "maker": "AutoHotkey project",
+    "category": "other",
+    "tier": "caution",
+    "what": "Runs an AutoHotkey script: your own hotkeys, text shortcuts and automations.",
+    "if_paused": "The hotkeys and shortcuts from that script stop until you run it.",
+    "match": {
+      "exe": [
+        "AutoHotkey.exe",
+        "AutoHotkey64.exe",
+        "AutoHotkey32.exe",
+        "AutoHotkeyU64.exe",
+        "AutoHotkeyU32.exe",
+        "AutoHotkeyA32.exe",
+        "AutoHotkeyUX.exe"
+      ]
+    }
+  },
+  {
+    "id": "avast",
+    "name": "Avast Antivirus",
+    "maker": "Avast / Gen Digital",
+    "category": "security",
+    "tier": "critical",
+    "what": "Avast antivirus and its interface.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "AvastUI.exe",
+        "AvastSvc.exe",
+        "aswEngSrv.exe"
+      ],
+      "service": [
+        "avast! Antivirus",
+        "AvastWscReporter",
+        "aswbIDSAgent"
+      ],
+      "run_value": [
+        "AvastUI.exe"
+      ]
+    }
+  },
+  {
+    "id": "avg",
+    "name": "AVG Antivirus",
+    "maker": "AVG / Gen Digital",
+    "category": "security",
+    "tier": "critical",
+    "what": "AVG antivirus and its interface.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "AVGUI.exe",
+        "AVGSvc.exe"
+      ],
+      "service": [
+        "AVG Antivirus",
+        "AVGWscReporter"
+      ]
+    }
+  },
+  {
+    "id": "avira",
+    "name": "Avira",
+    "maker": "Avira / Gen Digital",
+    "category": "security",
+    "tier": "critical",
+    "what": "Avira antivirus, its scheduler and its tray icon.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "AntiVirService",
+        "AntiVirSchedulerService"
+      ],
+      "exe": [
+        "avguard.exe",
+        "avgnt.exe",
+        "Avira.Systray.exe",
+        "Avira.ServiceHost.exe"
+      ]
+    }
+  },
+  {
+    "id": "backblaze",
+    "name": "Backblaze",
+    "maker": "Backblaze",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Backblaze Computer Backup: continuously backs up your files to Backblaze's cloud.",
+    "if_paused": "Your files are not backed up until it runs again.",
+    "match": {
+      "service": [
+        "bzserv"
+      ],
+      "exe": [
+        "bzserv.exe",
+        "bzbui.exe",
+        "bztray.exe"
+      ]
+    }
+  },
+  {
+    "id": "battle-net",
+    "name": "Battle.net",
+    "maker": "Blizzard",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Blizzard's game launcher.",
+    "if_paused": "It opens when you open it.",
+    "own_setting": "Battle.net > Settings > App > \"Launch Battle.net when you start your computer\".",
+    "match": {
+      "exe": [
+        "Battle.net.exe",
+        "Battle.net Launcher.exe"
+      ],
+      "run_value": [
+        "Battle.net"
+      ]
+    }
+  },
+  {
+    "id": "battleye",
+    "name": "BattlEye",
+    "maker": "BattlEye Innovations",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Anti-cheat used by games such as PUBG, DayZ and Rainbow Six Siege. Its service starts when a protected game starts.",
+    "if_paused": "Games that use it start it themselves; leave it set to start on demand.",
+    "match": {
+      "service": [
+        "BEService"
+      ],
+      "exe": [
+        "BEService.exe",
+        "BEService_x64.exe"
+      ]
+    }
+  },
+  {
+    "id": "bitdefender",
+    "name": "Bitdefender",
+    "maker": "Bitdefender",
+    "category": "security",
+    "tier": "critical",
+    "what": "Bitdefender antivirus and its interface.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "bdagent.exe",
+        "bdservicehost.exe",
+        "bdredline.exe",
+        "bdwtxag.exe",
+        "bd_hub_ui.exe",
+        "ProductAgentService.exe"
+      ],
+      "service": [
+        "VSSERV",
+        "bdredline",
+        "UPDATESRV",
+        "EPSecurityService",
+        "EPProtectedService",
+        "ProductAgentService"
+      ],
+      "run_value": [
+        "Bdagent",
+        "bd_hub_ui"
+      ]
+    }
+  },
+  {
+    "id": "bittorrent",
+    "name": "BitTorrent",
+    "maker": "BitTorrent Inc.",
+    "category": "media",
+    "tier": "safe",
+    "what": "A torrent client.",
+    "if_paused": "Downloads and seeding continue once you open it.",
+    "match": {
+      "exe": [
+        "BitTorrent.exe"
+      ],
+      "run_value": [
+        "BitTorrent"
+      ]
+    }
+  },
+  {
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "maker": "Bitwarden",
+    "category": "security",
+    "tier": "safe",
+    "what": "Bitwarden's desktop password manager.",
+    "if_paused": "Bitwarden opens when you open it. The browser extension works on its own.",
+    "match": {
+      "exe": [
+        "Bitwarden.exe"
+      ]
+    }
+  },
+  {
+    "id": "bonjour",
+    "name": "Bonjour",
+    "maker": "Apple",
+    "category": "media",
+    "tier": "caution",
+    "what": "Finds printers, Apple devices and shared music on your network without setup.",
+    "if_paused": "Some network printers and AirPlay or iTunes sharing may not be found automatically.",
+    "match": {
+      "service": [
+        "Bonjour Service"
+      ],
+      "exe": [
+        "mDNSResponder.exe"
+      ]
+    }
+  },
+  {
+    "id": "booking-com",
+    "name": "Booking.com",
+    "maker": "Booking.com",
+    "category": "other",
+    "tier": "safe",
+    "what": "A shortcut app for the Booking.com travel site, preinstalled on some PCs.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Use the website instead; nothing else changes.",
+    "match": {
+      "package": [
+        "PricelinePartnerNetwork.Booking.comBigsavingsonhot",
+        "PricelinePartnerNetwork.Booking.com*"
+      ]
+    }
+  },
+  {
+    "id": "box-drive",
+    "name": "Box Drive",
+    "maker": "Box",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Shows your Box files as a drive in Explorer and keeps the files you use in sync.",
+    "if_paused": "The Box drive and syncing are missing until you open Box Drive.",
+    "match": {
+      "exe": [
+        "Box.exe"
+      ],
+      "publisher": [
+        "Box"
+      ]
+    }
+  },
+  {
+    "id": "box-update-service",
+    "name": "Box Update Service",
+    "maker": "Box",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Keeps Box Drive up to date.",
+    "if_paused": "Box Drive updates when it starts instead.",
+    "match": {
+      "service": [
+        "BoxUpdateSvc"
+      ]
+    }
+  },
+  {
+    "id": "brave-updater",
+    "name": "Brave Update",
+    "maker": "Brave Software",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Keeps the Brave browser up to date in the background.",
+    "if_paused": "Brave stops updating on its own. Open Settings > About Brave now and then to update it.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "BraveUpdate.exe"
+      ],
+      "service": [
+        "brave",
+        "bravem",
+        "BraveElevationService",
+        "BraveVpnService"
+      ],
+      "task": [
+        "BraveSoftwareUpdateTask*"
+      ]
+    }
+  },
+  {
+    "id": "brother-controlcenter",
+    "name": "Brother ControlCenter",
+    "maker": "Brother",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Brother's scan and print utility, started at sign-in.",
+    "if_paused": "Printing works. Open ControlCenter from Start when you want to scan.",
+    "match": {
+      "exe": [
+        "BrCcBoot.exe"
+      ]
+    }
+  },
+  {
+    "id": "brother-status-monitor",
+    "name": "Brother Status Monitor",
+    "maker": "Brother",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Shows the state of a Brother printer in the taskbar: ink or toner levels, paper jams, errors.",
+    "if_paused": "Printing works the same; you won't see printer warnings on the PC.",
+    "match": {
+      "exe": [
+        "BrStMonW.exe"
+      ]
+    }
+  },
+  {
+    "id": "calmboot-guard",
+    "name": "CalmBoot Startup Guard",
+    "maker": "Software Hive",
+    "category": "other",
+    "tier": "safe",
+    "what": "CalmBoot's optional watcher: it tells you when an app adds itself to start-up and keeps paused items paused. It waits on Windows' change notifications and uses no processor time otherwise.",
+    "if_paused": "No more notifications about new or returning startup items. Turn it off in CalmBoot's Settings rather than here.",
+    "own_setting": "CalmBoot > Settings > Startup Guard.",
+    "match": {
+      "run_value": [
+        "CalmBootGuard"
+      ]
+    }
+  },
+  {
+    "id": "candy-crush",
+    "name": "Candy Crush",
+    "maker": "King",
+    "category": "media",
+    "tier": "safe",
+    "what": "A casual game often preinstalled as a promotion.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "The game and any progress not linked to an account are gone. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "king.com.CandyCrushSaga",
+        "king.com.CandyCrushSodaSaga",
+        "king.com.CandyCrushFriends",
+        "king.com.BubbleWitch3Saga",
+        "king.com.FarmHeroesSaga"
+      ]
+    }
+  },
+  {
+    "id": "canon-network-scanner-selector",
+    "name": "Canon IJ Network Scanner Selector EX",
+    "maker": "Canon",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Lets you scan over the network with a Canon printer, including from the printer's own buttons.",
+    "if_paused": "Scanning from the printer's panel to this PC over the network won't work until it runs.",
+    "match": {
+      "exe": [
+        "CNMNSST.exe",
+        "CNMNSST2.exe"
+      ]
+    }
+  },
+  {
+    "id": "ccleaner-monitoring",
+    "name": "CCleaner Smart Cleaning",
+    "maker": "Gen Digital",
+    "category": "other",
+    "tier": "safe",
+    "what": "CCleaner's background monitor that suggests cleanups.",
+    "if_paused": "No cleanup pop-ups; CCleaner works when you open it.",
+    "match": {
+      "exe": [
+        "CCleaner64.exe",
+        "CCleaner.exe"
+      ],
+      "run_value": [
+        "CCleaner Smart Cleaning",
+        "CCleaner Browser Monitoring"
+      ],
+      "task": [
+        "CCleaner Update*",
+        "CCleanerSkipUAC*"
+      ]
+    }
+  },
+  {
+    "id": "chatgpt-desktop",
+    "name": "ChatGPT",
+    "maker": "OpenAI",
+    "category": "other",
+    "tier": "safe",
+    "what": "OpenAI's ChatGPT app. It can start with Windows so its quick-access shortcut (Alt+Space) is ready.",
+    "if_paused": "ChatGPT opens when you open it; the shortcut works after that.",
+    "match": {
+      "package": [
+        "OpenAI.ChatGPT-Desktop"
+      ],
+      "exe": [
+        "ChatGPT.exe"
+      ],
+      "publisher": [
+        "OpenAI"
+      ]
+    }
+  },
+  {
+    "id": "chrome-background",
+    "name": "Google Chrome in the background",
+    "maker": "Google",
+    "category": "browser",
+    "tier": "safe",
+    "what": "Starts Chrome hidden at sign-in so extensions and apps can run in the background.",
+    "if_paused": "Chrome starts when you open it; background extensions run while it is open.",
+    "own_setting": "Chrome > Settings > System > \"Continue running background apps when Google Chrome is closed\".",
+    "match": {
+      "run_value": [
+        "GoogleChromeAutoLaunch_*"
+      ]
+    }
+  },
+  {
+    "id": "chrome-elevation-service",
+    "name": "Google Chrome Elevation Service",
+    "maker": "Google",
+    "category": "browser",
+    "tier": "caution",
+    "what": "A helper service of Chrome. It protects saved sign-ins and cookies on this PC and lets Chrome repair itself. It starts only when Chrome asks for it.",
+    "if_paused": "Leave it set to start on demand. Turned off, Chrome may lose saved sign-ins or fail to repair itself.",
+    "match": {
+      "service": [
+        "GoogleChrome*ElevationService"
+      ],
+      "exe": [
+        "elevation_service.exe"
+      ],
+      "publisher": [
+        "Google"
+      ]
+    }
+  },
+  {
+    "id": "chrome-remote-desktop",
+    "name": "Chrome Remote Desktop",
+    "maker": "Google",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Lets you or someone you allowed reach this PC from another device.",
+    "if_paused": "Remote access to this PC stops until it runs again.",
+    "match": {
+      "service": [
+        "chromoting"
+      ],
+      "exe": [
+        "remoting_host.exe"
+      ]
+    }
+  },
+  {
+    "id": "cisco-secure-client",
+    "name": "Cisco Secure Client (AnyConnect)",
+    "maker": "Cisco",
+    "category": "security",
+    "tier": "caution",
+    "what": "Work VPN client (formerly AnyConnect) that connects this PC to your organisation's network.",
+    "if_paused": "You can't connect to the work VPN until its service runs. Leave it on if you work from home.",
+    "match": {
+      "service": [
+        "vpnagent",
+        "csc_vpnagent"
+      ],
+      "exe": [
+        "vpnagent.exe",
+        "vpnui.exe",
+        "csc_vpnagent.exe",
+        "csc_ui.exe"
+      ]
+    }
+  },
+  {
+    "id": "claude-desktop",
+    "name": "Claude",
+    "maker": "Anthropic",
+    "category": "other",
+    "tier": "safe",
+    "what": "Anthropic's Claude app.",
+    "if_paused": "Claude opens when you open it.",
+    "match": {
+      "package": [
+        "Claude"
+      ],
+      "exe": [
+        "Claude.exe"
+      ],
+      "publisher": [
+        "Anthropic"
+      ]
+    }
+  },
+  {
+    "id": "clipchamp",
+    "name": "Clipchamp",
+    "maker": "Microsoft",
+    "category": "media",
+    "tier": "safe",
+    "what": "Microsoft's video editor, added to Windows 11.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "You lose the Clipchamp video editor. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Clipchamp.Clipchamp"
+      ],
+      "app": [
+        "Microsoft Clipchamp",
+        "Clipchamp"
+      ]
+    }
+  },
+  {
+    "id": "cloudflare-warp",
+    "name": "Cloudflare WARP / Cloudflare One",
+    "maker": "Cloudflare",
+    "category": "security",
+    "tier": "caution",
+    "what": "Cloudflare's 1.1.1.1 WARP app, also used by companies as the Cloudflare One client. Its service keeps the protected connection up.",
+    "if_paused": "WARP connects only after the service runs. On a work PC, company apps may be unreachable without it.",
+    "match": {
+      "service": [
+        "Cloudflare*WARP*"
+      ],
+      "exe": [
+        "warp-svc.exe",
+        "Cloudflare WARP.exe"
+      ]
+    }
+  },
+  {
+    "id": "comodo",
+    "name": "Comodo Internet Security",
+    "maker": "Xcitium",
+    "category": "security",
+    "tier": "critical",
+    "what": "Comodo antivirus and firewall.",
+    "if_paused": "Your antivirus and firewall would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "cmdAgent"
+      ],
+      "exe": [
+        "cmdagent.exe",
+        "cis.exe",
+        "cistray.exe"
+      ]
+    }
+  },
+  {
+    "id": "conexant-audio",
+    "name": "Conexant audio services",
+    "maker": "Synaptics / Conexant",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helpers of the Conexant sound driver used in many HP and Lenovo laptops.",
+    "if_paused": "Sound may keep working, but headset detection and microphone effects may stop.",
+    "match": {
+      "service": [
+        "CxAudioSvc",
+        "CxUtilSvc"
+      ],
+      "exe": [
+        "CxAudioSvc.exe",
+        "CxUtilSvc.exe"
+      ]
+    }
+  },
+  {
+    "id": "copilot",
+    "name": "Microsoft Copilot",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "Microsoft's AI assistant app.",
+    "if_paused": "Copilot opens when you open it.",
+    "match": {
+      "package": [
+        "Microsoft.Copilot",
+        "Microsoft.Windows.Ai.Copilot.Provider"
+      ]
+    }
+  },
+  {
+    "id": "corsair-icue",
+    "name": "Corsair iCUE",
+    "maker": "Corsair",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Lighting, fan curves and device settings for Corsair hardware.",
+    "if_paused": "Lighting and fan profiles controlled by iCUE stop until you open it; fans fall back to their default curves.",
+    "match": {
+      "exe": [
+        "iCUE.exe",
+        "iCUEDevicePluginHost.exe",
+        "Corsair.Service.exe"
+      ],
+      "service": [
+        "CorsairService",
+        "iCUEDevicePluginHost",
+        "CorsairLLAService",
+        "CorsairGamingAudioConfig"
+      ],
+      "run_value": [
+        "Corsair iCUE5 Software",
+        "Corsair iCUE4 Software"
+      ]
+    }
+  },
+  {
+    "id": "cortana",
+    "name": "Cortana",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "Microsoft's retired voice assistant.",
+    "if_paused": "Nothing: Cortana is no longer supported.",
+    "match": {
+      "package": [
+        "Microsoft.549981C3F5F10"
+      ]
+    }
+  },
+  {
+    "id": "crowdstrike-falcon",
+    "name": "CrowdStrike Falcon",
+    "maker": "CrowdStrike",
+    "category": "security",
+    "tier": "critical",
+    "what": "Security protection your organisation runs on this work PC.",
+    "if_paused": "This PC would lose its protection and your security team would lose sight of it. Leave it on.",
+    "match": {
+      "service": [
+        "CSFalconService"
+      ],
+      "exe": [
+        "CSFalconService.exe",
+        "CSFalconContainer.exe"
+      ]
+    }
+  },
+  {
+    "id": "cyberghost",
+    "name": "CyberGhost VPN",
+    "maker": "Kape Technologies",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background service.",
+    "if_paused": "The VPN connects only after you open CyberGhost. If you rely on it always being on, leave it.",
+    "match": {
+      "exe": [
+        "CyberGhost.exe",
+        "CyberGhost.Service.exe"
+      ]
+    }
+  },
+  {
+    "id": "datto-rmm-agent",
+    "name": "Datto RMM Agent",
+    "maker": "Kaseya",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Lets an IT provider monitor, update and support this PC remotely.",
+    "if_paused": "Your IT provider loses sight of this PC and can't update or support it remotely. Ask them before pausing it.",
+    "match": {
+      "service": [
+        "CagService"
+      ],
+      "exe": [
+        "CagService.exe",
+        "AEMAgent.exe"
+      ]
+    }
+  },
+  {
+    "id": "deezer",
+    "name": "Deezer",
+    "maker": "Deezer",
+    "category": "media",
+    "tier": "safe",
+    "what": "Music streaming app.",
+    "if_paused": "Deezer opens when you open it.",
+    "match": {
+      "exe": [
+        "Deezer.exe"
+      ]
+    }
+  },
+  {
+    "id": "defender-for-endpoint",
+    "name": "Microsoft Defender for Endpoint",
+    "maker": "Microsoft",
+    "category": "security",
+    "tier": "critical",
+    "what": "Security monitoring an organisation runs on its work PCs.",
+    "if_paused": "Your organisation's security team would lose sight of this PC. Leave it on.",
+    "match": {
+      "service": [
+        "Sense"
+      ],
+      "exe": [
+        "MsSense.exe"
+      ]
+    }
+  },
+  {
+    "id": "dell-digital-delivery",
+    "name": "Dell Digital Delivery",
+    "maker": "Dell",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Downloads software bought together with a Dell PC.",
+    "if_paused": "Software bought with the PC is not downloaded on its own any more.",
+    "bloat": true,
+    "if_removed": "Software you already installed stays. To download it again later, install Dell Digital Delivery again from Dell's support site.",
+    "match": {
+      "app": [
+        "Dell Digital Delivery*"
+      ]
+    }
+  },
+  {
+    "id": "dell-optimizer",
+    "name": "Dell Optimizer",
+    "maker": "Dell",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Dell's app that adjusts performance, battery charging and audio on Dell business laptops.",
+    "if_paused": "Its automatic adjustments stop. The laptop works with Windows' own settings.",
+    "match": {
+      "service": [
+        "DellOptimizer"
+      ]
+    }
+  },
+  {
+    "id": "dell-supportassist",
+    "name": "Dell SupportAssist",
+    "maker": "Dell",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Dell's app for driver updates, hardware checks and support.",
+    "if_paused": "No automatic checks or driver offers; you can open SupportAssist when you need it.",
+    "match": {
+      "service": [
+        "SupportAssistAgent",
+        "Dell SupportAssist Remediation",
+        "DDVDataCollector",
+        "DDVRulesProcessor",
+        "DDVCollectorSvcApi"
+      ],
+      "exe": [
+        "SupportAssistAgent.exe",
+        "SupportAssist.exe",
+        "DellSupportAssistRemedationService.exe"
+      ]
+    }
+  },
+  {
+    "id": "dell-techhub",
+    "name": "Dell TechHub and Client Management",
+    "maker": "Dell",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Background services shared by Dell's apps such as SupportAssist and Dell Update.",
+    "if_paused": "SupportAssist and Dell Update may stop working until they run.",
+    "match": {
+      "service": [
+        "Dell TechHub",
+        "DellClientManagementService"
+      ]
+    }
+  },
+  {
+    "id": "dev-home",
+    "name": "Dev Home",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Microsoft's dashboard app for developers. Microsoft has retired it.",
+    "if_paused": "Nothing you rely on. You can uninstall it.",
+    "match": {
+      "package": [
+        "Microsoft.Windows.DevHome"
+      ]
+    }
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "maker": "Discord",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Voice and text chat for communities and friends.",
+    "if_paused": "Discord opens when you open it. Until then you won't get messages.",
+    "own_setting": "Discord > User Settings > Windows Settings > \"Open Discord\".",
+    "match": {
+      "exe": [
+        "Discord.exe",
+        "DiscordPTB.exe",
+        "DiscordCanary.exe"
+      ],
+      "run_value": [
+        "Discord",
+        "DiscordPTB",
+        "DiscordCanary"
+      ]
+    }
+  },
+  {
+    "id": "disney-plus",
+    "name": "Disney+",
+    "maker": "Disney",
+    "category": "media",
+    "tier": "safe",
+    "what": "The Disney+ streaming app, often preinstalled as a promotion.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Downloaded episodes are gone. Watch in the browser, or install the app again from the Microsoft Store.",
+    "match": {
+      "package": [
+        "Disney.37853FA22FAF4"
+      ]
+    }
+  },
+  {
+    "id": "displayfusion",
+    "name": "DisplayFusion",
+    "maker": "Binary Fortress",
+    "category": "other",
+    "tier": "caution",
+    "what": "Multi-monitor tools: a taskbar on every screen, wallpapers per screen and window hotkeys.",
+    "if_paused": "The extra taskbars, hotkeys and wallpaper settings return when you open DisplayFusion.",
+    "match": {
+      "exe": [
+        "DisplayFusion.exe"
+      ]
+    }
+  },
+  {
+    "id": "ditto",
+    "name": "Ditto",
+    "maker": "Ditto project",
+    "category": "other",
+    "tier": "safe",
+    "what": "Clipboard history: keeps what you copied so you can paste it later.",
+    "if_paused": "Copies aren't remembered until you open Ditto. Windows' own clipboard history is Win+V.",
+    "match": {
+      "exe": [
+        "Ditto.exe"
+      ]
+    }
+  },
+  {
+    "id": "docker-desktop",
+    "name": "Docker Desktop",
+    "maker": "Docker",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Runs containers on Windows. At startup it starts a Linux virtual machine that uses several GB of memory.",
+    "if_paused": "Containers start after you open Docker Desktop.",
+    "own_setting": "Docker Desktop > Settings > General > \"Start Docker Desktop when you sign in to your computer\".",
+    "match": {
+      "exe": [
+        "Docker Desktop.exe",
+        "com.docker.backend.exe",
+        "com.docker.build.exe"
+      ],
+      "run_value": [
+        "Docker Desktop"
+      ],
+      "service": [
+        "com.docker.service"
+      ]
+    }
+  },
+  {
+    "id": "dolby-access",
+    "name": "Dolby Access",
+    "maker": "Dolby",
+    "category": "media",
+    "tier": "safe",
+    "what": "Dolby's app for Dolby Atmos settings and trials.",
+    "if_paused": "Dolby Atmos settings you made still apply; the app opens when you open it.",
+    "match": {
+      "package": [
+        "DolbyLaboratories.DolbyAccess"
+      ]
+    }
+  },
+  {
+    "id": "dolby-dax",
+    "name": "Dolby Audio (DAX)",
+    "maker": "Dolby",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Dolby sound processing on many laptops: speaker tuning and sound profiles.",
+    "if_paused": "Sound works but may sound flatter, and Dolby profiles stop applying.",
+    "match": {
+      "service": [
+        "DolbyDAXAPI"
+      ],
+      "exe": [
+        "DolbyDAX2API.exe"
+      ]
+    }
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "maker": "Dropbox",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps your Dropbox folder in sync with the cloud.",
+    "if_paused": "Files stop syncing until you open Dropbox.",
+    "own_setting": "Dropbox > Preferences > General > \"Start Dropbox on system startup\".",
+    "match": {
+      "exe": [
+        "Dropbox.exe"
+      ],
+      "run_value": [
+        "Dropbox"
+      ],
+      "service": [
+        "DbxSvc"
+      ]
+    }
+  },
+  {
+    "id": "dropbox-updater",
+    "name": "Dropbox Update",
+    "maker": "Dropbox",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Keeps the Dropbox app up to date.",
+    "if_paused": "Dropbox updates itself while it runs.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "DropboxUpdate.exe"
+      ],
+      "service": [
+        "dbupdate",
+        "dbupdatem"
+      ],
+      "task": [
+        "DropboxUpdateTask*"
+      ]
+    }
+  },
+  {
+    "id": "dts-audio",
+    "name": "DTS Audio",
+    "maker": "Xperi",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "DTS sound processing on some laptops.",
+    "if_paused": "Sound works but may sound flatter, and DTS effects stop.",
+    "match": {
+      "service": [
+        "DtsApo4Service"
+      ],
+      "exe": [
+        "DtsApo4Service.exe"
+      ]
+    }
+  },
+  {
+    "id": "ea-app",
+    "name": "EA app",
+    "maker": "Electronic Arts",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "EA's game launcher, and the service it uses to install and update games.",
+    "if_paused": "It opens when you open it or start an EA game.",
+    "own_setting": "In the EA app's settings, turn off starting it with Windows.",
+    "match": {
+      "exe": [
+        "EADesktop.exe",
+        "EABackgroundService.exe"
+      ],
+      "service": [
+        "EABackgroundService"
+      ],
+      "run_value": [
+        "EADM"
+      ]
+    }
+  },
+  {
+    "id": "eartrumpet",
+    "name": "EarTrumpet",
+    "maker": "File-New-Project",
+    "category": "other",
+    "tier": "safe",
+    "what": "A volume control in the taskbar with a slider for each app.",
+    "if_paused": "Use Windows' own volume control until you open EarTrumpet.",
+    "match": {
+      "package": [
+        "40459File-New-Project.EarTrumpet"
+      ],
+      "exe": [
+        "EarTrumpet.exe"
+      ]
+    }
+  },
+  {
+    "id": "easyanticheat",
+    "name": "Easy Anti-Cheat",
+    "maker": "Epic Games",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Anti-cheat used by many games. It is installed as a service that starts only when a game asks for it.",
+    "if_paused": "Games that use it start it themselves; leave it set to start on demand.",
+    "match": {
+      "service": [
+        "EasyAntiCheat",
+        "EasyAntiCheat_EOS"
+      ],
+      "exe": [
+        "EasyAntiCheat.exe",
+        "EasyAntiCheat_EOS.exe"
+      ]
+    }
+  },
+  {
+    "id": "edge-startup-boost",
+    "name": "Microsoft Edge Startup boost",
+    "maker": "Microsoft",
+    "category": "browser",
+    "tier": "safe",
+    "what": "Starts Edge hidden at sign-in so it opens faster later.",
+    "if_paused": "Edge takes a moment longer to open the first time.",
+    "own_setting": "Edge > Settings > System and performance > \"Startup boost\".",
+    "comes_back": true,
+    "match": {
+      "run_value": [
+        "MicrosoftEdgeAutoLaunch_*"
+      ]
+    }
+  },
+  {
+    "id": "edge-updater",
+    "name": "Microsoft Edge Update",
+    "maker": "Microsoft",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Keeps Microsoft Edge and the WebView2 runtime up to date. Many apps draw their windows with WebView2.",
+    "if_paused": "Edge and WebView2 stop updating on their own. Open Settings > About Microsoft Edge now and then to update them.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "MicrosoftEdgeUpdate.exe"
+      ],
+      "service": [
+        "edgeupdate",
+        "edgeupdatem",
+        "MicrosoftEdgeElevationService"
+      ],
+      "task": [
+        "MicrosoftEdgeUpdateTask*"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "edge-webview2",
+    "name": "Microsoft Edge WebView2 Runtime",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "critical",
+    "what": "The part of Edge that many apps use to draw their windows: Teams, the new Outlook, Widgets and others. It runs only inside those apps.",
+    "if_paused": "It does not start on its own. Don't remove it: the apps that use it would stop opening.",
+    "match": {
+      "exe": [
+        "msedgewebview2.exe"
+      ],
+      "app": [
+        "Microsoft Edge WebView2 Runtime"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "elan-touchpad",
+    "name": "ELAN touchpad",
+    "maker": "ELAN",
+    "category": "hardware",
+    "tier": "critical",
+    "what": "Touchpad gestures and settings on laptops with an ELAN touchpad.",
+    "if_paused": "Gestures and touchpad settings may stop working. Leave it on.",
+    "match": {
+      "exe": [
+        "ETDCtrl.exe",
+        "ETDService.exe"
+      ],
+      "service": [
+        "ETDService"
+      ],
+      "run_value": [
+        "ETDCtrl"
+      ]
+    }
+  },
+  {
+    "id": "elgato-stream-deck",
+    "name": "Elgato Stream Deck",
+    "maker": "Elgato",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Runs the buttons of an Elgato Stream Deck.",
+    "if_paused": "The Stream Deck's buttons do nothing until you open the app.",
+    "match": {
+      "exe": [
+        "StreamDeck.exe"
+      ],
+      "run_value": [
+        "Elgato Stream Deck"
+      ]
+    }
+  },
+  {
+    "id": "emsisoft",
+    "name": "Emsisoft Anti-Malware",
+    "maker": "Emsisoft",
+    "category": "security",
+    "tier": "critical",
+    "what": "Emsisoft antivirus and its protection service.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "a2AntiMalware"
+      ],
+      "exe": [
+        "a2service.exe",
+        "a2guard.exe"
+      ]
+    }
+  },
+  {
+    "id": "epic-games-launcher",
+    "name": "Epic Games Launcher",
+    "maker": "Epic Games",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Epic's game store and launcher.",
+    "if_paused": "It opens when you open it or start an Epic game.",
+    "own_setting": "Epic Games Launcher > Settings > \"Run When My Computer Starts\".",
+    "match": {
+      "exe": [
+        "EpicGamesLauncher.exe"
+      ],
+      "run_value": [
+        "EpicGamesLauncher"
+      ]
+    }
+  },
+  {
+    "id": "epson-event-manager",
+    "name": "Epson Event Manager",
+    "maker": "Epson",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Makes the scan button on an Epson printer or scanner send the scan to this PC.",
+    "if_paused": "Scanning from the printer's buttons to this PC won't work; scanning from the PC still does.",
+    "match": {
+      "exe": [
+        "EEventManager.exe"
+      ]
+    }
+  },
+  {
+    "id": "epson-status-monitor",
+    "name": "Epson Status Monitor",
+    "maker": "Epson",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Shows the state of an Epson printer: ink levels, paper-out and other warnings.",
+    "if_paused": "Printing works the same; you won't see printer warnings on the PC.",
+    "match": {
+      "exe": [
+        "E_YATI*.EXE"
+      ],
+      "publisher": [
+        "Epson"
+      ]
+    }
+  },
+  {
+    "id": "eset",
+    "name": "ESET Security",
+    "maker": "ESET",
+    "category": "security",
+    "tier": "critical",
+    "what": "ESET antivirus and its interface.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "egui.exe",
+        "ekrn.exe",
+        "eguiProxy.exe"
+      ],
+      "service": [
+        "ekrn",
+        "EsetService"
+      ],
+      "run_value": [
+        "egui",
+        "ESET"
+      ]
+    }
+  },
+  {
+    "id": "evernote",
+    "name": "Evernote",
+    "maker": "Evernote",
+    "category": "office",
+    "tier": "safe",
+    "what": "Notes app and its screen clipper.",
+    "if_paused": "Evernote opens when you open it; notes sync then.",
+    "match": {
+      "exe": [
+        "Evernote.exe",
+        "EvernoteClipper.exe"
+      ]
+    }
+  },
+  {
+    "id": "everything-search",
+    "name": "Everything",
+    "maker": "voidtools",
+    "category": "other",
+    "tier": "caution",
+    "what": "Instant file name search. Its service keeps the index up to date.",
+    "if_paused": "Searches are instant again after it re-reads your drives when you open it.",
+    "match": {
+      "exe": [
+        "Everything.exe"
+      ],
+      "service": [
+        "Everything"
+      ],
+      "run_value": [
+        "Everything"
+      ]
+    }
+  },
+  {
+    "id": "expressvpn",
+    "name": "ExpressVPN",
+    "maker": "ExpressVPN",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background services.",
+    "if_paused": "The VPN connects only after you open ExpressVPN. If you rely on it always being on, leave it.",
+    "match": {
+      "service": [
+        "ExpressVpn*"
+      ],
+      "exe": [
+        "ExpressVPN.exe"
+      ]
+    }
+  },
+  {
+    "id": "f-lux",
+    "name": "f.lux",
+    "maker": "f.lux Software",
+    "category": "other",
+    "tier": "safe",
+    "what": "Warms the colour of your screen in the evening.",
+    "if_paused": "Screen colour stays as it is until you open f.lux. Windows' own Night light does the same job.",
+    "match": {
+      "exe": [
+        "flux.exe"
+      ],
+      "run_value": [
+        "f.lux"
+      ]
+    }
+  },
+  {
+    "id": "f-secure",
+    "name": "F-Secure",
+    "maker": "F-Secure",
+    "category": "security",
+    "tier": "critical",
+    "what": "F-Secure security software and its background host.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "fshoster32.exe",
+        "fshoster64.exe"
+      ]
+    }
+  },
+  {
+    "id": "facebook-instagram",
+    "name": "Facebook and Instagram apps",
+    "maker": "Meta",
+    "category": "chat",
+    "tier": "safe",
+    "what": "The Facebook or Instagram app, often preinstalled as a promotion.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Use them in the browser, or install the apps again from the Microsoft Store.",
+    "match": {
+      "package": [
+        "Facebook.Facebook",
+        "Facebook.InstagramBeta"
+      ]
+    }
+  },
+  {
+    "id": "faceit",
+    "name": "FACEIT",
+    "maker": "FACEIT",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Client of the FACEIT competitive gaming platform and its anti-cheat.",
+    "if_paused": "FACEIT matches need it running; open the FACEIT app before you play.",
+    "match": {
+      "exe": [
+        "FACEIT.exe"
+      ]
+    }
+  },
+  {
+    "id": "fan-control",
+    "name": "Fan Control",
+    "maker": "Rem0o",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Open-source app that controls your PC's fan speeds with your own curves.",
+    "if_paused": "Fans run on their default settings until you open Fan Control.",
+    "match": {
+      "exe": [
+        "FanControl.exe"
+      ]
+    }
+  },
+  {
+    "id": "figma-agent",
+    "name": "Figma font helper",
+    "maker": "Figma",
+    "category": "other",
+    "tier": "safe",
+    "what": "Lets Figma in your browser use the fonts installed on this PC.",
+    "if_paused": "Figma in the browser can't see your local fonts until it runs. The Figma app works the same.",
+    "match": {
+      "exe": [
+        "figma_agent.exe"
+      ]
+    }
+  },
+  {
+    "id": "firefox-autostart",
+    "name": "Firefox at startup",
+    "maker": "Mozilla",
+    "category": "browser",
+    "tier": "safe",
+    "what": "Opens Firefox when you sign in to Windows.",
+    "if_paused": "Firefox opens when you open it.",
+    "own_setting": "Firefox > Settings > General > \"Open Firefox automatically when your computer starts up\".",
+    "match": {
+      "run_value": [
+        "Mozilla-Firefox-*"
+      ]
+    }
+  },
+  {
+    "id": "firefox-background-update",
+    "name": "Firefox background update",
+    "maker": "Mozilla",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Downloads Firefox updates while Firefox is closed.",
+    "if_paused": "Firefox updates itself while it is open instead.",
+    "match": {
+      "task": [
+        "Firefox Background Update *"
+      ]
+    }
+  },
+  {
+    "id": "firefox-default-browser-agent",
+    "name": "Firefox Default Browser Agent",
+    "maker": "Mozilla",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Checks once a day which browser is your default and reports it to Mozilla.",
+    "if_paused": "Nothing you will notice. Firefox works the same.",
+    "match": {
+      "exe": [
+        "default-browser-agent.exe"
+      ],
+      "task": [
+        "Firefox Default Browser Agent *"
+      ]
+    }
+  },
+  {
+    "id": "firefox-maintenance",
+    "name": "Mozilla Maintenance Service",
+    "maker": "Mozilla",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Lets Firefox and Thunderbird install their updates without asking for administrator permission.",
+    "if_paused": "Firefox still updates; it may ask for administrator permission to do it.",
+    "match": {
+      "exe": [
+        "maintenanceservice.exe"
+      ],
+      "service": [
+        "MozillaMaintenance"
+      ]
+    }
+  },
+  {
+    "id": "flameshot",
+    "name": "Flameshot",
+    "maker": "Flameshot project",
+    "category": "other",
+    "tier": "caution",
+    "what": "Open-source screenshot tool; its hotkey works only while it runs.",
+    "if_paused": "Flameshot's screenshot hotkey doesn't work until you open it.",
+    "match": {
+      "exe": [
+        "flameshot.exe"
+      ]
+    }
+  },
+  {
+    "id": "forticlient",
+    "name": "FortiClient",
+    "maker": "Fortinet",
+    "category": "security",
+    "tier": "caution",
+    "what": "Fortinet's VPN client; in company setups it also includes antivirus and web filtering.",
+    "if_paused": "The VPN connects only after FortiClient runs. If your organisation uses its protection, leave it on.",
+    "match": {
+      "service": [
+        "FA_Scheduler"
+      ],
+      "exe": [
+        "FortiClient.exe",
+        "FortiTray.exe",
+        "FCDBLog.exe"
+      ]
+    }
+  },
+  {
+    "id": "foxit-updater",
+    "name": "Foxit Update Service",
+    "maker": "Foxit",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for and installs updates of Foxit PDF Reader and Foxit PDF Editor.",
+    "if_paused": "Foxit stops updating on its own. PDF readers get security fixes, so use Help > Check for Update now and then.",
+    "comes_back": true,
+    "match": {
+      "service": [
+        "Foxit*UpdateService"
+      ],
+      "exe": [
+        "Foxit*UpdateService.exe"
+      ],
+      "publisher": [
+        "Foxit"
+      ]
+    }
+  },
+  {
+    "id": "free-download-manager",
+    "name": "Free Download Manager",
+    "maker": "Softdeluxe",
+    "category": "media",
+    "tier": "safe",
+    "what": "Download manager and torrent client.",
+    "if_paused": "Downloads continue once you open it.",
+    "match": {
+      "exe": [
+        "fdm.exe"
+      ],
+      "publisher": [
+        "Softdeluxe",
+        "FreeDownloadManager"
+      ]
+    }
+  },
+  {
+    "id": "g-data",
+    "name": "G DATA",
+    "maker": "G DATA",
+    "category": "security",
+    "tier": "critical",
+    "what": "G DATA antivirus, its scanner and its tray icon.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "GDScan"
+      ],
+      "exe": [
+        "AVKTray.exe",
+        "GDScan.exe"
+      ]
+    }
+  },
+  {
+    "id": "geforce-now",
+    "name": "GeForce NOW",
+    "maker": "NVIDIA",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "NVIDIA's cloud gaming app.",
+    "if_paused": "It opens when you open it.",
+    "match": {
+      "exe": [
+        "GeForceNOW.exe"
+      ]
+    }
+  },
+  {
+    "id": "globalprotect",
+    "name": "GlobalProtect",
+    "maker": "Palo Alto Networks",
+    "category": "security",
+    "tier": "caution",
+    "what": "Work VPN client that connects this PC to your organisation's network.",
+    "if_paused": "You can't connect to the work VPN until its service runs. Leave it on if you work from home.",
+    "match": {
+      "service": [
+        "PanGPS"
+      ],
+      "exe": [
+        "PanGPA.exe",
+        "PanGPS.exe"
+      ]
+    }
+  },
+  {
+    "id": "gog-galaxy",
+    "name": "GOG Galaxy",
+    "maker": "GOG",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "GOG's game launcher and the service it uses to update games.",
+    "if_paused": "It opens when you open it.",
+    "match": {
+      "exe": [
+        "GalaxyClient.exe",
+        "GalaxyClientService.exe",
+        "GOG Galaxy Notifications Renderer.exe"
+      ],
+      "service": [
+        "GalaxyClientService",
+        "GalaxyCommunication"
+      ]
+    }
+  },
+  {
+    "id": "google-backup-and-sync",
+    "name": "Google Backup and Sync",
+    "maker": "Google",
+    "category": "sync",
+    "tier": "safe",
+    "what": "Google's old Drive and Photos sync app. Google replaced it with Google Drive for desktop in 2021 and it no longer syncs.",
+    "if_paused": "Nothing: it no longer works. Install Google Drive for desktop if you need Drive on this PC.",
+    "match": {
+      "exe": [
+        "googledrivesync.exe"
+      ]
+    }
+  },
+  {
+    "id": "google-drive",
+    "name": "Google Drive for desktop",
+    "maker": "Google",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Shows your Google Drive as a drive in Explorer and keeps chosen files in sync.",
+    "if_paused": "The Google Drive letter and syncing are missing until you open Google Drive.",
+    "own_setting": "Google Drive > Settings (gear) > Preferences > gear > \"Launch Google Drive on system startup\".",
+    "match": {
+      "exe": [
+        "GoogleDriveFS.exe"
+      ],
+      "run_value": [
+        "GoogleDriveFS"
+      ]
+    }
+  },
+  {
+    "id": "google-updater",
+    "name": "Google Updater",
+    "maker": "Google",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Keeps Chrome and other Google apps up to date in the background, through a service and scheduled tasks.",
+    "if_paused": "Chrome stops updating on its own. Browser updates fix security problems, so open Help > About Google Chrome now and then to update it.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "GoogleUpdater.exe",
+        "GoogleUpdate.exe",
+        "updater.exe"
+      ],
+      "service": [
+        "GoogleUpdater*",
+        "gupdate",
+        "gupdatem"
+      ],
+      "task": [
+        "GoogleUpdater*",
+        "GoogleUpdateTask*"
+      ],
+      "publisher": [
+        "Google"
+      ]
+    }
+  },
+  {
+    "id": "goto-meeting",
+    "name": "GoTo Meeting",
+    "maker": "GoTo",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Helpers of the GoTo Meeting (formerly GoToMeeting) video meeting app.",
+    "if_paused": "Meeting links still open GoTo Meeting when you click them.",
+    "match": {
+      "exe": [
+        "g2mcomm.exe",
+        "g2mstart.exe",
+        "g2mlauncher.exe"
+      ]
+    }
+  },
+  {
+    "id": "grammarly",
+    "name": "Grammarly for Windows",
+    "maker": "Grammarly",
+    "category": "office",
+    "tier": "safe",
+    "what": "Writing suggestions in desktop apps and websites.",
+    "if_paused": "Suggestions in desktop apps stop until you open Grammarly. The browser extension works on its own.",
+    "match": {
+      "exe": [
+        "Grammarly.Desktop.exe"
+      ]
+    }
+  },
+  {
+    "id": "greenshot",
+    "name": "Greenshot",
+    "maker": "Greenshot project",
+    "category": "other",
+    "tier": "caution",
+    "what": "Screenshot tool; its Print Screen hotkeys work only while it runs.",
+    "if_paused": "The Print Screen hotkeys you set in Greenshot don't work until you open it.",
+    "match": {
+      "exe": [
+        "Greenshot.exe"
+      ],
+      "run_value": [
+        "Greenshot"
+      ]
+    }
+  },
+  {
+    "id": "hamachi",
+    "name": "LogMeIn Hamachi",
+    "maker": "LogMeIn",
+    "category": "security",
+    "tier": "caution",
+    "what": "Creates a private network between PCs over the internet, often for LAN games or file sharing.",
+    "if_paused": "The Hamachi network is offline for this PC until it runs.",
+    "match": {
+      "service": [
+        "Hamachi2Svc"
+      ],
+      "exe": [
+        "hamachi-2.exe",
+        "hamachi-2-ui.exe"
+      ]
+    }
+  },
+  {
+    "id": "hp-analytics",
+    "name": "HP Analytics service",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Collects usage and hardware data for HP.",
+    "if_paused": "Nothing you will notice.",
+    "match": {
+      "service": [
+        "HpTouchpointAnalyticsService",
+        "HPOmenCap"
+      ],
+      "exe": [
+        "TouchpointAnalyticsClientService.exe"
+      ]
+    }
+  },
+  {
+    "id": "hp-audio-analytics",
+    "name": "HP Audio Analytics",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Collects data about the audio hardware of HP PCs for HP.",
+    "if_paused": "Nothing you will notice. Sound and the volume keys work the same.",
+    "match": {
+      "service": [
+        "HPAudioAnalytics"
+      ],
+      "exe": [
+        "HPAudioAnalytics.exe"
+      ]
+    }
+  },
+  {
+    "id": "hp-hotkey",
+    "name": "HP Hotkey service",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Makes the special keys on HP laptops work: brightness, volume, mute and airplane mode.",
+    "if_paused": "Some special keys may stop working until it runs.",
+    "match": {
+      "service": [
+        "HotKeyServiceUWP"
+      ],
+      "exe": [
+        "HotKeyServiceUWP.exe"
+      ]
+    }
+  },
+  {
+    "id": "hp-lan-wlan-switching",
+    "name": "HP LAN/WLAN/WWAN Switching",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "On HP business laptops, turns Wi-Fi off when a network cable is plugged in, if this is enabled in the BIOS.",
+    "if_paused": "Wi-Fi stays on when you plug in a cable.",
+    "match": {
+      "service": [
+        "LanWlanWwanSwitchingServiceUWP"
+      ],
+      "exe": [
+        "LanWlanWwanSwitchingServiceUWP.exe"
+      ]
+    }
+  },
+  {
+    "id": "hp-smart",
+    "name": "HP Smart",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "HP's printer app: scan, ink levels, printer setup.",
+    "if_paused": "Printing works the same; the app opens when you open it.",
+    "match": {
+      "package": [
+        "AD2F1837.HPPrinterControl"
+      ]
+    }
+  },
+  {
+    "id": "hp-support-assistant",
+    "name": "HP Support Assistant",
+    "maker": "HP",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "HP's app for updates, warranty and support.",
+    "if_paused": "No automatic checks; you can open HP Support Assistant when you need it.",
+    "match": {
+      "service": [
+        "HPSupportSolutionsFrameworkService",
+        "HPAppHelperCap",
+        "HPDiagsCap",
+        "HPSysInfoCap"
+      ],
+      "exe": [
+        "HPSupportAssistant.exe",
+        "HPSF.exe"
+      ],
+      "package": [
+        "AD2F1837.HPSupportAssistant"
+      ]
+    }
+  },
+  {
+    "id": "hwinfo",
+    "name": "HWiNFO",
+    "maker": "Martin Malik",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Shows detailed hardware information and sensors such as temperatures and fan speeds.",
+    "if_paused": "Sensor readings and anything that relies on them, such as desktop gauges, appear after you open HWiNFO.",
+    "match": {
+      "exe": [
+        "HWiNFO64.exe",
+        "HWiNFO32.exe"
+      ]
+    }
+  },
+  {
+    "id": "icloud",
+    "name": "iCloud for Windows",
+    "maker": "Apple",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Syncs iCloud Drive, Photos and passwords between your Apple devices and this PC.",
+    "if_paused": "iCloud Drive and Photos stop syncing until you open iCloud.",
+    "match": {
+      "package": [
+        "AppleInc.iCloud"
+      ],
+      "exe": [
+        "iCloud.exe",
+        "iCloudHome.exe",
+        "iCloudDrive.exe",
+        "iCloudPhotos.exe",
+        "iCloudCKKS.exe",
+        "iCloudServices.exe"
+      ]
+    }
+  },
+  {
+    "id": "idt-audio",
+    "name": "IDT audio",
+    "maker": "IDT",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helper of the IDT sound driver found in older HP and Dell laptops.",
+    "if_paused": "Sound may keep working, but headset detection and sound settings may stop.",
+    "match": {
+      "service": [
+        "STacSV"
+      ],
+      "exe": [
+        "STacSV64.exe",
+        "sttray64.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-audio-service",
+    "name": "Intel Audio Service",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helper of Intel's Smart Sound audio driver on many laptops.",
+    "if_paused": "Sound usually keeps working. Microphones and some audio features may stop on some laptops.",
+    "match": {
+      "service": [
+        "IntelAudioService"
+      ],
+      "exe": [
+        "IntelAudioService.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-bluetooth",
+    "name": "Intel Bluetooth service",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helper of Intel Bluetooth adapters; it helps Bluetooth audio and Wi-Fi work well together.",
+    "if_paused": "Bluetooth may be less reliable, mainly headphones while Wi-Fi is busy.",
+    "match": {
+      "service": [
+        "ibtsiva"
+      ],
+      "exe": [
+        "ibtsiva.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-content-protection",
+    "name": "Intel Content Protection services",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Intel services for protected video (HDCP), used by streaming services and Blu-ray players.",
+    "if_paused": "Some streaming apps and Blu-ray players may play in lower quality or refuse to play.",
+    "match": {
+      "service": [
+        "cplspcon",
+        "cphs"
+      ],
+      "exe": [
+        "IntelCpHDCPSvc.exe",
+        "IntelCpHeciSvc.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-driver-support-assistant",
+    "name": "Intel Driver & Support Assistant",
+    "maker": "Intel",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Checks for new Intel drivers and shows them in a web page and a tray icon.",
+    "if_paused": "No more Intel driver suggestions. Windows Update still installs the drivers your PC needs.",
+    "match": {
+      "exe": [
+        "DSATray.exe",
+        "DSAService.exe",
+        "DSAUpdateService.exe"
+      ],
+      "service": [
+        "DSAService",
+        "DSAUpdateService"
+      ]
+    }
+  },
+  {
+    "id": "intel-dynamic-tuning",
+    "name": "Intel Dynamic Tuning",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "critical",
+    "what": "Manages heat, fan and power limits on many laptops.",
+    "if_paused": "The laptop may run hotter, slow down or use more battery. Leave it on.",
+    "match": {
+      "service": [
+        "esifsvc"
+      ],
+      "exe": [
+        "esif_uf.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-graphics-command-center",
+    "name": "Intel Graphics Command Center",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Intel's graphics settings app.",
+    "if_paused": "Your display settings still apply; the app opens when you open it.",
+    "match": {
+      "service": [
+        "igccservice",
+        "igfxCUIService*"
+      ],
+      "package": [
+        "AppUp.IntelGraphicsExperience"
+      ],
+      "exe": [
+        "igfxEM.exe",
+        "igfxTray.exe",
+        "igfxHK.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-graphics-software",
+    "name": "Intel Graphics Software",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Intel's graphics settings app for Arc and newer Intel graphics, which replaced Arc Control.",
+    "if_paused": "Your display settings still apply. The app and its tray icon open when you open it.",
+    "match": {
+      "service": [
+        "IntelGraphicsSoftware*"
+      ],
+      "exe": [
+        "IGCCTray.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-management-engine",
+    "name": "Intel Management Engine components",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Let programs talk to the management chip on Intel PCs. Used for remote management on business PCs and some security features.",
+    "if_paused": "Usually nothing on home PCs. On work PCs, remote management by your IT team may stop.",
+    "match": {
+      "service": [
+        "LMS",
+        "jhi_service",
+        "WMIRegistrationService"
+      ],
+      "exe": [
+        "LMS.exe",
+        "jhi_service.exe",
+        "WMIRegistrationService.exe"
+      ],
+      "publisher": [
+        "Intel"
+      ]
+    }
+  },
+  {
+    "id": "intel-rapid-storage",
+    "name": "Intel Rapid Storage Technology",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Watches RAID and Optane memory setups and shows their status.",
+    "if_paused": "Disks keep working. You won't be warned about RAID or Optane problems.",
+    "match": {
+      "service": [
+        "IAStorDataMgrSvc",
+        "RstMwService"
+      ],
+      "exe": [
+        "IAStorDataMgrSvc.exe",
+        "IAStorIcon.exe",
+        "RstMwService.exe"
+      ]
+    }
+  },
+  {
+    "id": "intel-system-usage-report",
+    "name": "Intel System Usage Report",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Collects data about how this PC is used and sends it to Intel. It comes with Intel Driver & Support Assistant.",
+    "if_paused": "Nothing you will notice.",
+    "match": {
+      "service": [
+        "SystemUsageReportSvc_QUEENCREEK"
+      ]
+    }
+  },
+  {
+    "id": "internet-download-manager",
+    "name": "Internet Download Manager",
+    "maker": "Tonec",
+    "category": "media",
+    "tier": "safe",
+    "what": "Download manager that catches downloads from your browser.",
+    "if_paused": "Downloads go through the browser until you open IDM.",
+    "own_setting": "IDM > Downloads > Options > General > \"Launch Internet Download Manager on startup\".",
+    "match": {
+      "exe": [
+        "IDMan.exe",
+        "IEMonitor.exe"
+      ],
+      "run_value": [
+        "IDMan"
+      ]
+    }
+  },
+  {
+    "id": "intune-management-extension",
+    "name": "Microsoft Intune Management Extension",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "critical",
+    "what": "Lets your organisation install apps, run scripts and check settings on this work PC through Microsoft Intune.",
+    "if_paused": "Apps and settings from your organisation stop arriving, and the PC may be marked as not compliant. Leave it on.",
+    "match": {
+      "service": [
+        "IntuneManagementExtension"
+      ],
+      "exe": [
+        "Microsoft.Management.Services.IntuneWindowsAgent.exe"
+      ]
+    }
+  },
+  {
+    "id": "ipod-service",
+    "name": "iPod Service",
+    "maker": "Apple",
+    "category": "media",
+    "tier": "safe",
+    "what": "Part of older iTunes versions: lets iTunes talk to a connected iPod.",
+    "if_paused": "iTunes starts it when it needs it.",
+    "match": {
+      "service": [
+        "iPod Service"
+      ],
+      "exe": [
+        "iPodService.exe"
+      ]
+    }
+  },
+  {
+    "id": "itch-app",
+    "name": "itch",
+    "maker": "itch.io",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "The itch.io app for installing and updating indie games.",
+    "if_paused": "It opens when you open it.",
+    "match": {
+      "exe": [
+        "itch.exe"
+      ]
+    }
+  },
+  {
+    "id": "itunes-helper",
+    "name": "iTunes Helper",
+    "maker": "Apple",
+    "category": "media",
+    "tier": "safe",
+    "what": "Opens iTunes when you connect an iPhone or iPad.",
+    "if_paused": "iTunes doesn't open by itself when you plug in a device; open it yourself to sync.",
+    "match": {
+      "exe": [
+        "iTunesHelper.exe"
+      ],
+      "run_value": [
+        "iTunesHelper"
+      ]
+    }
+  },
+  {
+    "id": "java-quick-starter",
+    "name": "Java Quick Starter",
+    "maker": "Oracle",
+    "category": "other",
+    "tier": "safe",
+    "what": "Part of old Java 6 versions that kept Java files in memory so Java apps started faster.",
+    "if_paused": "Java apps start a bit slower. Old Java versions should be updated or removed.",
+    "match": {
+      "service": [
+        "JavaQuickStarterService"
+      ],
+      "exe": [
+        "jqs.exe"
+      ]
+    }
+  },
+  {
+    "id": "java-update-scheduler",
+    "name": "Java Update Scheduler",
+    "maker": "Oracle",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for new versions of Java and offers to install them.",
+    "if_paused": "Java stops offering updates. If you still need Java, update it from the Java control panel now and then.",
+    "match": {
+      "exe": [
+        "jusched.exe",
+        "jucheck.exe"
+      ],
+      "run_value": [
+        "SunJavaUpdateSched"
+      ]
+    }
+  },
+  {
+    "id": "jdownloader",
+    "name": "JDownloader",
+    "maker": "AppWork",
+    "category": "media",
+    "tier": "safe",
+    "what": "Download manager for files from many websites.",
+    "if_paused": "Downloads continue once you open JDownloader.",
+    "match": {
+      "exe": [
+        "JDownloader2.exe"
+      ]
+    }
+  },
+  {
+    "id": "jetbrains-toolbox",
+    "name": "JetBrains Toolbox",
+    "maker": "JetBrains",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Installs and updates JetBrains IDEs.",
+    "if_paused": "The IDEs still open; Toolbox updates them when you open it.",
+    "match": {
+      "exe": [
+        "jetbrains-toolbox.exe"
+      ],
+      "run_value": [
+        "JetBrains Toolbox"
+      ]
+    }
+  },
+  {
+    "id": "kaspersky",
+    "name": "Kaspersky",
+    "maker": "Kaspersky",
+    "category": "security",
+    "tier": "critical",
+    "what": "Kaspersky security software.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "avp.exe",
+        "avpui.exe"
+      ],
+      "service": [
+        "AVP*",
+        "klnagent"
+      ]
+    }
+  },
+  {
+    "id": "kaspersky-vpn",
+    "name": "Kaspersky VPN Secure Connection",
+    "maker": "Kaspersky",
+    "category": "security",
+    "tier": "caution",
+    "what": "Kaspersky's VPN app.",
+    "if_paused": "The VPN connects only after you open it. If you rely on it always being on, leave it.",
+    "match": {
+      "exe": [
+        "ksde.exe",
+        "ksdeui.exe"
+      ]
+    }
+  },
+  {
+    "id": "keepass",
+    "name": "KeePass",
+    "maker": "Dominik Reichl",
+    "category": "security",
+    "tier": "safe",
+    "what": "Open-source password manager that keeps your passwords in a file on this PC.",
+    "if_paused": "KeePass opens when you open it; its auto-type hotkey works after that.",
+    "match": {
+      "exe": [
+        "KeePass.exe"
+      ]
+    }
+  },
+  {
+    "id": "keepassxc",
+    "name": "KeePassXC",
+    "maker": "KeePassXC project",
+    "category": "security",
+    "tier": "safe",
+    "what": "Open-source password manager that keeps your passwords in a file on this PC.",
+    "if_paused": "KeePassXC opens when you open it; browser autofill works after that.",
+    "own_setting": "KeePassXC > Tools > Settings > General > \"Automatically launch KeePassXC at system startup\".",
+    "match": {
+      "exe": [
+        "KeePassXC.exe"
+      ],
+      "run_value": [
+        "KeePassXC"
+      ]
+    }
+  },
+  {
+    "id": "lenovo-its",
+    "name": "Lenovo Intelligent Thermal Solution",
+    "maker": "Lenovo",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Switches between quiet, balanced and performance modes on many IdeaPad, Yoga and Legion laptops.",
+    "if_paused": "The laptop stays in one thermal mode; Fn+Q and the mode switch in Lenovo Vantage may stop working.",
+    "match": {
+      "service": [
+        "LITSSVC"
+      ],
+      "exe": [
+        "LITSSVC.exe"
+      ]
+    }
+  },
+  {
+    "id": "lenovo-pm-service",
+    "name": "Lenovo Power Management service",
+    "maker": "Lenovo",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Power management helper of ThinkPad laptops: battery charge thresholds and power-related Fn keys.",
+    "if_paused": "Battery charge limits and some power keys may stop working.",
+    "match": {
+      "service": [
+        "IBMPMSVC"
+      ]
+    }
+  },
+  {
+    "id": "lenovo-system-interface",
+    "name": "Lenovo System Interface Foundation",
+    "maker": "Lenovo",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Lets Lenovo apps talk to the hardware: function keys, battery conservation mode, camera privacy.",
+    "if_paused": "Some Fn keys, battery modes and Lenovo Vantage features may stop working.",
+    "match": {
+      "service": [
+        "ImControllerService"
+      ],
+      "exe": [
+        "ImController.Service.exe"
+      ]
+    }
+  },
+  {
+    "id": "lenovo-system-update",
+    "name": "Lenovo System Update",
+    "maker": "Lenovo",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Checks for new drivers and BIOS updates on ThinkPad and other Lenovo business PCs.",
+    "if_paused": "No automatic driver checks. Open System Update when you want them; Windows Update still installs the drivers your PC needs.",
+    "match": {
+      "task": [
+        "TVSUUpdateTask",
+        "TVSUUpdateTask_UserLogOn"
+      ],
+      "exe": [
+        "tvsu.exe",
+        "Tvsukernel.exe"
+      ]
+    }
+  },
+  {
+    "id": "lenovo-vantage",
+    "name": "Lenovo Vantage",
+    "maker": "Lenovo",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "Lenovo's app for updates, warranty and battery settings.",
+    "if_paused": "The app opens when you open it; battery charge limits you set keep working.",
+    "match": {
+      "package": [
+        "E046963F.LenovoCompanion",
+        "E046963F.LenovoSettingsforEnterprise"
+      ],
+      "service": [
+        "LenovoVantageService"
+      ],
+      "exe": [
+        "LenovoVantageService.exe",
+        "LenovoVantage-(*"
+      ]
+    }
+  },
+  {
+    "id": "libreoffice-quickstarter",
+    "name": "LibreOffice / OpenOffice Quickstarter",
+    "maker": "The Document Foundation / Apache",
+    "category": "office",
+    "tier": "safe",
+    "what": "Loads LibreOffice or OpenOffice at sign-in so documents open faster, with a tray icon.",
+    "if_paused": "The first document takes a few seconds longer to open.",
+    "own_setting": "LibreOffice > Tools > Options > LibreOffice > Memory > \"Load LibreOffice during system start-up\".",
+    "match": {
+      "exe": [
+        "quickstart.exe"
+      ],
+      "publisher": [
+        "The Document Foundation",
+        "Apache"
+      ]
+    }
+  },
+  {
+    "id": "lightshot",
+    "name": "Lightshot",
+    "maker": "Skillbrains",
+    "category": "other",
+    "tier": "caution",
+    "what": "Screenshot tool that takes over the Print Screen key.",
+    "if_paused": "Print Screen goes back to Windows' own screenshot tool until you open Lightshot.",
+    "match": {
+      "exe": [
+        "Lightshot.exe"
+      ]
+    }
+  },
+  {
+    "id": "line",
+    "name": "LINE",
+    "maker": "LY Corporation",
+    "category": "chat",
+    "tier": "safe",
+    "what": "LINE messages and calls on your PC.",
+    "if_paused": "LINE opens when you open it; messages still reach your phone.",
+    "match": {
+      "exe": [
+        "LINE.exe"
+      ],
+      "publisher": [
+        "LINE"
+      ]
+    }
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "maker": "LinkedIn",
+    "category": "chat",
+    "tier": "safe",
+    "what": "The LinkedIn app, preinstalled on some PCs.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Use LinkedIn in the browser, or install the app again from the Microsoft Store.",
+    "match": {
+      "package": [
+        "7EE7776C.LinkedInforWindows"
+      ]
+    }
+  },
+  {
+    "id": "lively-wallpaper",
+    "name": "Lively Wallpaper",
+    "maker": "rocksdanister",
+    "category": "other",
+    "tier": "safe",
+    "what": "Free animated and interactive desktop wallpapers.",
+    "if_paused": "Your desktop shows a still wallpaper until you open Lively.",
+    "match": {
+      "package": [
+        "12030rocksdanister.LivelyWallpaper"
+      ],
+      "exe": [
+        "Lively.exe"
+      ]
+    }
+  },
+  {
+    "id": "lm-studio",
+    "name": "LM Studio",
+    "maker": "Element Labs",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Runs AI language models on this PC, with an optional local server for other apps.",
+    "if_paused": "LM Studio and its local server start when you open it.",
+    "match": {
+      "exe": [
+        "LM Studio.exe"
+      ]
+    }
+  },
+  {
+    "id": "logi-options-plus",
+    "name": "Logi Options+",
+    "maker": "Logitech",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for Logitech mice and keyboards: extra buttons, gestures, Smooth scrolling, Flow.",
+    "if_paused": "The mouse and keyboard work; extra buttons and gestures return when Options+ runs.",
+    "match": {
+      "exe": [
+        "logioptionsplus_agent.exe",
+        "logioptionsplus_updater.exe",
+        "LogiOptions.exe",
+        "LogiOptionsMgr.exe"
+      ],
+      "service": [
+        "LogiOptionsPlusUpdaterService",
+        "logi_lamparray_service"
+      ]
+    }
+  },
+  {
+    "id": "logi-tune",
+    "name": "Logi Tune",
+    "maker": "Logitech",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Settings for Logitech webcams and headsets: picture, microphone and equaliser.",
+    "if_paused": "Webcams and headsets work with their saved settings; the app opens when you open it.",
+    "match": {
+      "exe": [
+        "LogiTune.exe",
+        "LogiTuneAgent.exe"
+      ]
+    }
+  },
+  {
+    "id": "logitech-download-assistant",
+    "name": "Logitech Download Assistant",
+    "maker": "Logitech",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Checks at sign-in for Logitech software updates.",
+    "if_paused": "No more Logitech update offers at startup. Your devices work the same.",
+    "match": {
+      "exe": [
+        "LogiLDA.dll"
+      ],
+      "run_value": [
+        "Logitech Download Assistant"
+      ]
+    }
+  },
+  {
+    "id": "logitech-g-hub",
+    "name": "Logitech G HUB",
+    "maker": "Logitech",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for Logitech gaming mice, keyboards and headsets: button mappings, lighting, DPI, macros.",
+    "if_paused": "Basic typing and clicking work. Custom buttons, macros and lighting profiles return when you open G HUB; settings saved on the device itself still work.",
+    "own_setting": "G HUB > Settings > \"Start G HUB at system startup\".",
+    "match": {
+      "exe": [
+        "lghub.exe",
+        "lghub_agent.exe",
+        "lghub_updater.exe",
+        "lghub_system_tray.exe"
+      ],
+      "service": [
+        "LGHUBUpdaterService"
+      ],
+      "run_value": [
+        "LGHUB"
+      ]
+    }
+  },
+  {
+    "id": "logitech-gaming-software",
+    "name": "Logitech Gaming Software",
+    "maker": "Logitech",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for older Logitech gaming mice, keyboards and headsets, replaced by G HUB.",
+    "if_paused": "Devices use their saved settings; macros and lighting profiles stop until it runs.",
+    "match": {
+      "exe": [
+        "LCore.exe"
+      ],
+      "run_value": [
+        "Launch LCore"
+      ]
+    }
+  },
+  {
+    "id": "logitech-setpoint",
+    "name": "Logitech SetPoint",
+    "maker": "Logitech",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for older Logitech mice and keyboards: extra buttons and special keys.",
+    "if_paused": "Clicking and typing work. Extra buttons and special keys set in SetPoint stop until it runs.",
+    "match": {
+      "exe": [
+        "SetPoint.exe",
+        "KHALMNPR.exe"
+      ],
+      "run_value": [
+        "EvtMgr6"
+      ]
+    }
+  },
+  {
+    "id": "logmein",
+    "name": "LogMeIn",
+    "maker": "GoTo",
+    "category": "remote",
+    "tier": "caution",
+    "what": "LogMeIn remote access to this PC.",
+    "if_paused": "Nobody can reach this PC through LogMeIn until it runs.",
+    "match": {
+      "service": [
+        "LogMeIn"
+      ],
+      "exe": [
+        "LogMeIn.exe",
+        "LMIGuardianSvc.exe",
+        "LogMeInSystray.exe"
+      ]
+    }
+  },
+  {
+    "id": "malwarebytes",
+    "name": "Malwarebytes",
+    "maker": "Malwarebytes",
+    "category": "security",
+    "tier": "critical",
+    "what": "Malwarebytes protection and its tray icon.",
+    "if_paused": "Real-time protection (in the paid version) would stop. Leave it on; uninstall it if you no longer use it.",
+    "match": {
+      "exe": [
+        "mbamtray.exe",
+        "MBAMService.exe",
+        "Malwarebytes.exe",
+        "mbam.exe"
+      ],
+      "service": [
+        "MBAMService"
+      ]
+    }
+  },
+  {
+    "id": "mattermost",
+    "name": "Mattermost",
+    "maker": "Mattermost",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Team chat, often run by companies on their own servers.",
+    "if_paused": "Mattermost opens when you open it. Until then you won't get messages.",
+    "match": {
+      "exe": [
+        "Mattermost.exe"
+      ]
+    }
+  },
+  {
+    "id": "mcafee",
+    "name": "McAfee",
+    "maker": "McAfee",
+    "category": "security",
+    "tier": "critical",
+    "what": "McAfee security software, often preinstalled on new PCs.",
+    "if_paused": "Your antivirus would not run or warn you. If you don't want McAfee, uninstall it instead (Windows Security takes over).",
+    "match": {
+      "exe": [
+        "mcuicnt.exe",
+        "McAPExe.exe",
+        "mfemms.exe",
+        "ModuleCoreService.exe",
+        "McUICnt.exe"
+      ],
+      "service": [
+        "mfemms",
+        "mfefire",
+        "mfevtp",
+        "McAPExe",
+        "ModuleCoreService",
+        "mccspsvc",
+        "PEFService"
+      ]
+    }
+  },
+  {
+    "id": "mcafee-trial",
+    "name": "McAfee security trial",
+    "maker": "McAfee",
+    "category": "security",
+    "tier": "caution",
+    "what": "McAfee's security suite, preinstalled on many new PCs as a time-limited trial.",
+    "if_paused": "Your antivirus would not run. Uninstall it instead if you don't want it.",
+    "bloat": true,
+    "if_removed": "Windows Security turns on by itself and protects the PC. Your McAfee subscription, if you pay for one, is not cancelled by removing the app.",
+    "match": {
+      "app": [
+        "McAfee LiveSafe",
+        "McAfee Total Protection",
+        "McAfee+*",
+        "McAfee AntiVirus*"
+      ],
+      "publisher": [
+        "McAfee"
+      ]
+    }
+  },
+  {
+    "id": "mcafee-webadvisor",
+    "name": "McAfee WebAdvisor",
+    "maker": "McAfee",
+    "category": "browser",
+    "tier": "safe",
+    "what": "A browser add-on that rates sites, often installed alongside other software or preinstalled.",
+    "if_paused": "Sites are no longer rated in your browser.",
+    "bloat": true,
+    "if_removed": "No more site ratings from McAfee. Your browser's own protection and Windows Security keep working.",
+    "match": {
+      "app": [
+        "McAfee WebAdvisor"
+      ],
+      "service": [
+        "McAfee WebAdvisor"
+      ]
+    }
+  },
+  {
+    "id": "medal",
+    "name": "Medal",
+    "maker": "Medal.tv",
+    "category": "media",
+    "tier": "safe",
+    "what": "Records game clips in the background so you can save and share highlights.",
+    "if_paused": "Clips are not recorded until you open Medal.",
+    "match": {
+      "exe": [
+        "Medal.exe"
+      ],
+      "run_value": [
+        "Medal"
+      ]
+    }
+  },
+  {
+    "id": "megasync",
+    "name": "MEGA desktop app",
+    "maker": "MEGA",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps folders on this PC in sync with your MEGA cloud storage.",
+    "if_paused": "Files stop syncing until you open MEGA.",
+    "match": {
+      "exe": [
+        "MEGAsync.exe"
+      ],
+      "run_value": [
+        "MEGAsync"
+      ]
+    }
+  },
+  {
+    "id": "messenger-desktop",
+    "name": "Messenger (desktop app)",
+    "maker": "Meta",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Meta's Messenger app for Windows. Meta shut it down in December 2025; Messenger now works in the Facebook app or a browser.",
+    "if_paused": "Nothing: the app no longer works. You can uninstall it.",
+    "match": {
+      "exe": [
+        "Messenger.exe"
+      ],
+      "publisher": [
+        "Facebook",
+        "Meta"
+      ]
+    }
+  },
+  {
+    "id": "meta-quest-link",
+    "name": "Meta Quest Link (Oculus)",
+    "maker": "Meta",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Meta's PC software (formerly Oculus) that connects a Quest or Rift headset to this PC for PC VR games.",
+    "if_paused": "The headset can't use PC VR (Link or Air Link) until it runs. Games on the headset itself work.",
+    "match": {
+      "service": [
+        "OVRService"
+      ],
+      "exe": [
+        "OVRServer_x64.exe",
+        "OVRServiceLauncher.exe",
+        "OculusClient.exe"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-365-hub",
+    "name": "Microsoft 365 / Copilot hub",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "Microsoft's hub app for Microsoft 365 and Copilot (its name has changed over time): it links to Office on the web and offers a subscription. It is not Word or Excel themselves.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Installed Office apps keep working. Install the hub again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.MicrosoftOfficeHub"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-defender-antivirus",
+    "name": "Microsoft Defender Antivirus",
+    "maker": "Microsoft",
+    "category": "security",
+    "tier": "critical",
+    "what": "The antivirus built into Windows, with its network protection and core services.",
+    "if_paused": "Your PC would lose its virus protection. Leave it on. It steps aside by itself when you install another antivirus.",
+    "match": {
+      "service": [
+        "WinDefend",
+        "WdNisSvc",
+        "MDCoreSvc"
+      ],
+      "exe": [
+        "MsMpEng.exe",
+        "NisSrv.exe",
+        "MpDefenderCoreService.exe"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-family",
+    "name": "Microsoft Family Safety",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "The app for Microsoft's parental controls.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Family settings still apply from your Microsoft account; only the app is gone. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "MicrosoftCorporationII.MicrosoftFamily"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-mouse-keyboard-center",
+    "name": "Microsoft Mouse and Keyboard Center",
+    "maker": "Microsoft",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for Microsoft mice and keyboards: extra buttons and special keys.",
+    "if_paused": "Clicking and typing work. Extra buttons and special keys you set up stop until it runs.",
+    "match": {
+      "exe": [
+        "ipoint.exe",
+        "itype.exe"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-news",
+    "name": "Microsoft News",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "A news reader app that comes with Windows.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "The News app is gone; news in the Widgets board is separate. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.BingNews"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-solitaire",
+    "name": "Microsoft Solitaire Collection",
+    "maker": "Microsoft",
+    "category": "media",
+    "tier": "safe",
+    "what": "Solitaire card games with ads, added to Windows.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "The card games are gone, with their saved progress unless you signed in. Install them again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.MicrosoftSolitaireCollection"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-store-updates",
+    "name": "Microsoft Store app updates",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "critical",
+    "what": "Windows' own service for installing apps from the Microsoft Store and keeping them updated.",
+    "if_paused": "Store apps, including parts of Windows, would stop updating. Leave it on.",
+    "match": {
+      "service": [
+        "InstallService"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-tips",
+    "name": "Tips",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "Windows' app of tips and getting-started guides.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "No more Tips app. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.Getstarted"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-update-health-tools",
+    "name": "Microsoft Update Health Tools",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "caution",
+    "what": "Microsoft's helper that repairs Windows Update on PCs that fell behind, so important updates still arrive.",
+    "if_paused": "Windows Update keeps working. A PC that has trouble updating may not be repaired on its own.",
+    "match": {
+      "service": [
+        "uhssvc"
+      ],
+      "app": [
+        "Microsoft Update Health Tools"
+      ]
+    }
+  },
+  {
+    "id": "microsoft-weather",
+    "name": "Microsoft Weather",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "A weather forecast app that comes with Windows.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "The Weather app is gone; the weather on the taskbar and in Widgets is separate. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.BingWeather"
+      ]
+    }
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "maker": "MongoDB",
+    "category": "dev",
+    "tier": "caution",
+    "what": "The MongoDB database server.",
+    "if_paused": "Programs that use MongoDB can't reach their data until it runs.",
+    "match": {
+      "service": [
+        "MongoDB"
+      ],
+      "exe": [
+        "mongod.exe"
+      ]
+    }
+  },
+  {
+    "id": "msi-afterburner",
+    "name": "MSI Afterburner",
+    "maker": "MSI",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Graphics card tuning: fan curves, overclocking and the on-screen performance display (with RivaTuner).",
+    "if_paused": "Your fan curve and clock settings don't apply; the card uses its default settings until you open Afterburner.",
+    "own_setting": "MSI Afterburner > Settings > General > \"Start with Windows\".",
+    "match": {
+      "task": [
+        "MSIAfterburner"
+      ],
+      "exe": [
+        "MSIAfterburner.exe",
+        "RTSS.exe",
+        "RTSSHooksLoader64.exe"
+      ]
+    }
+  },
+  {
+    "id": "msi-center",
+    "name": "MSI Center services",
+    "maker": "MSI",
+    "category": "vendor",
+    "tier": "caution",
+    "what": "Background services of MSI Center and Dragon Center: fan and performance modes, lighting, battery settings and updates on MSI PCs.",
+    "if_paused": "Fan and performance modes or lighting set in MSI Center may fall back to defaults until it runs.",
+    "match": {
+      "exe": [
+        "MSI_Central_Service.exe",
+        "MSI_Companion_Service.exe"
+      ]
+    }
+  },
+  {
+    "id": "mullvad-vpn",
+    "name": "Mullvad VPN",
+    "maker": "Mullvad",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client. Its service keeps the connection and the \"block when disconnected\" protection working.",
+    "if_paused": "The VPN connects only after the service runs. If you rely on it always being on, leave it.",
+    "match": {
+      "service": [
+        "MullvadVPN"
+      ],
+      "exe": [
+        "Mullvad VPN.exe",
+        "mullvad-daemon.exe"
+      ]
+    }
+  },
+  {
+    "id": "myasus-services",
+    "name": "MyASUS",
+    "maker": "ASUS",
+    "category": "vendor",
+    "tier": "safe",
+    "what": "ASUS's app for updates, diagnostics, support and phone linking (ASUS Switch, Link to MyASUS), with its background services.",
+    "if_paused": "MyASUS opens when you open it. Its system checks and linking features return when it runs.",
+    "match": {
+      "package": [
+        "B9ECED6F.ASUSPCAssistant"
+      ],
+      "service": [
+        "ASUSSystemAnalysis",
+        "ASUSSystemDiagnosis",
+        "ASUSSoftwareManager",
+        "ASUSSwitch",
+        "ASUSLinkNear",
+        "ASUSLinkRemote"
+      ]
+    }
+  },
+  {
+    "id": "mysql-notifier",
+    "name": "MySQL Notifier",
+    "maker": "Oracle",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Tray icon that shows whether MySQL servers are running and lets you start and stop them.",
+    "if_paused": "MySQL keeps running as before; only the tray icon is missing.",
+    "match": {
+      "exe": [
+        "MySQLNotifier.exe"
+      ]
+    }
+  },
+  {
+    "id": "mysql-server",
+    "name": "MySQL Server",
+    "maker": "Oracle",
+    "category": "dev",
+    "tier": "caution",
+    "what": "The MySQL database server, used by websites and programs that store data in MySQL.",
+    "if_paused": "Programs and local websites that use MySQL can't reach their data until it runs.",
+    "match": {
+      "service": [
+        "MySQL*"
+      ],
+      "exe": [
+        "mysqld.exe"
+      ]
+    }
+  },
+  {
+    "id": "nahimic",
+    "name": "Nahimic",
+    "maker": "A-Volute / SteelSeries",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Sound effects and microphone processing on many MSI, Dell/Alienware and other gaming PCs.",
+    "if_paused": "Sound works but Nahimic effects and microphone noise reduction stop.",
+    "match": {
+      "service": [
+        "NahimicService"
+      ],
+      "exe": [
+        "NahimicSvc64.exe",
+        "NahimicSvc32.exe"
+      ],
+      "package": [
+        "A-Volute.Nahimic"
+      ]
+    }
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "maker": "Nextcloud",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps folders on this PC in sync with a Nextcloud server (often run by a company, school or at home).",
+    "if_paused": "Files stop syncing until you open Nextcloud.",
+    "match": {
+      "exe": [
+        "nextcloud.exe"
+      ],
+      "run_value": [
+        "Nextcloud"
+      ]
+    }
+  },
+  {
+    "id": "ninjaone-agent",
+    "name": "NinjaOne Agent",
+    "maker": "NinjaOne",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Lets an IT provider monitor, update and support this PC remotely.",
+    "if_paused": "Your IT provider loses sight of this PC and can't update or support it remotely. Ask them before pausing it.",
+    "match": {
+      "service": [
+        "NinjaRMMAgent"
+      ],
+      "exe": [
+        "NinjaRMMAgent.exe"
+      ]
+    }
+  },
+  {
+    "id": "nomachine",
+    "name": "NoMachine",
+    "maker": "NoMachine",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote desktop. Its service lets you connect to this PC from other devices.",
+    "if_paused": "You can't connect to this PC with NoMachine until it runs.",
+    "match": {
+      "service": [
+        "nxservice"
+      ],
+      "exe": [
+        "nxservice64.exe",
+        "nxserver.exe",
+        "nxnode.exe"
+      ]
+    }
+  },
+  {
+    "id": "nordpass",
+    "name": "NordPass",
+    "maker": "Nord Security",
+    "category": "security",
+    "tier": "safe",
+    "what": "NordPass desktop password manager.",
+    "if_paused": "NordPass opens when you open it. The browser extension may ask you to unlock it separately.",
+    "match": {
+      "exe": [
+        "NordPass.exe"
+      ]
+    }
+  },
+  {
+    "id": "nordvpn",
+    "name": "NordVPN",
+    "maker": "Nord Security",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background service.",
+    "if_paused": "The VPN connects only after you open NordVPN. If you rely on it always being on, leave it.",
+    "match": {
+      "exe": [
+        "NordVPN.exe",
+        "nordvpn-service.exe"
+      ],
+      "service": [
+        "nordvpn-service",
+        "NordUpdaterService"
+      ]
+    }
+  },
+  {
+    "id": "norton",
+    "name": "Norton",
+    "maker": "Gen Digital",
+    "category": "security",
+    "tier": "critical",
+    "what": "Norton security software.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "exe": [
+        "NortonUI.exe",
+        "NortonSvc.exe"
+      ],
+      "service": [
+        "NortonSvc",
+        "nsWscSvc"
+      ]
+    }
+  },
+  {
+    "id": "norton-trial",
+    "name": "Norton security trial",
+    "maker": "Gen Digital",
+    "category": "security",
+    "tier": "caution",
+    "what": "Norton's security suite, preinstalled on some new PCs as a time-limited trial.",
+    "if_paused": "Your antivirus would not run. Uninstall it instead if you don't want it.",
+    "bloat": true,
+    "if_removed": "Windows Security turns on by itself and protects the PC. A paid Norton subscription is not cancelled by removing the app.",
+    "match": {
+      "app": [
+        "Norton 360*",
+        "Norton Security*"
+      ],
+      "publisher": [
+        "Gen Digital",
+        "NortonLifeLock",
+        "Symantec"
+      ]
+    }
+  },
+  {
+    "id": "notepad-plus-plus-menu",
+    "name": "Notepad++ right-click menu",
+    "maker": "Notepad++ project",
+    "category": "other",
+    "tier": "safe",
+    "what": "The \"Edit with Notepad++\" entry in Explorer's right-click menu.",
+    "if_paused": "The entry disappears; open files from Notepad++ instead.",
+    "match": {
+      "exe": [
+        "NppShell*.dll"
+      ]
+    }
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "maker": "Notion Labs",
+    "category": "office",
+    "tier": "safe",
+    "what": "Notes and docs app.",
+    "if_paused": "Notion opens when you open it.",
+    "match": {
+      "exe": [
+        "Notion.exe"
+      ],
+      "run_value": [
+        "electron.app.Notion"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-app",
+    "name": "NVIDIA app / GeForce Experience",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Driver update notices, game settings optimisation, the in-game overlay and recording.",
+    "if_paused": "No driver notices or overlay until you open the app. Games and the graphics driver work the same.",
+    "match": {
+      "exe": [
+        "NVIDIA app.exe",
+        "NVIDIA Overlay.exe",
+        "NvBackend.exe",
+        "NVIDIA Share.exe",
+        "NVIDIA GeForce Experience.exe"
+      ],
+      "service": [
+        "NvContainerLocalSystem"
+      ],
+      "run_value": [
+        "NvBackend",
+        "NVIDIA GeForce Experience",
+        "NvNodeLauncher"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-display-container",
+    "name": "NVIDIA Display Container",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Runs the NVIDIA Control Panel, the NVIDIA app's overlay and some display features.",
+    "if_paused": "The screen keeps working. The NVIDIA Control Panel, its tray icon and some display settings stop until it runs again.",
+    "match": {
+      "service": [
+        "NVDisplay.ContainerLocalSystem"
+      ],
+      "exe": [
+        "NVDisplay.Container.exe"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-display-driver-service-legacy",
+    "name": "NVIDIA Display Driver Service (older drivers)",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Runs the NVIDIA Control Panel and some display features with NVIDIA drivers from before 2016.",
+    "if_paused": "The screen keeps working. The NVIDIA Control Panel and some display settings stop until it runs again.",
+    "match": {
+      "service": [
+        "nvsvc"
+      ],
+      "exe": [
+        "nvvsvc.exe"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-frameview",
+    "name": "NVIDIA FrameView SDK",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Measures game frame rates for NVIDIA's performance overlay.",
+    "if_paused": "The overlay's performance numbers may be missing. Games run the same.",
+    "match": {
+      "service": [
+        "FvSvc"
+      ],
+      "exe": [
+        "nvfvsdksvc_x64.exe"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-network-container",
+    "name": "NVIDIA NetworkService Container",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Network helper of older GeForce Experience versions.",
+    "if_paused": "Usually nothing you will notice. Games and the driver work the same.",
+    "match": {
+      "service": [
+        "NvContainerNetworkService"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-profile-updater",
+    "name": "NVIDIA game profile updates",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Downloads NVIDIA's latest game profiles: driver settings tuned for each game.",
+    "if_paused": "Game profiles are updated with the next driver instead.",
+    "match": {
+      "task": [
+        "NvProfileUpdaterDaily*",
+        "NvProfileUpdaterOnLogon*"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-telemetry-container",
+    "name": "NVIDIA Telemetry Container",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "Collects usage data for NVIDIA, installed with older drivers.",
+    "if_paused": "Nothing you will notice.",
+    "match": {
+      "service": [
+        "NvTelemetryContainer"
+      ],
+      "exe": [
+        "NvTelemetryContainer.exe"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-telemetry-tasks",
+    "name": "NVIDIA crash and usage report tasks",
+    "maker": "NVIDIA",
+    "category": "hardware",
+    "tier": "safe",
+    "what": "NVIDIA scheduled tasks that send crash reports and usage data to NVIDIA.",
+    "if_paused": "Nothing you will notice. Games and the driver work the same.",
+    "match": {
+      "task": [
+        "NvTmRep*",
+        "NvTmMon*"
+      ]
+    }
+  },
+  {
+    "id": "nvidia-update-check",
+    "name": "NVIDIA driver update check",
+    "maker": "NVIDIA",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Checks every day for new NVIDIA drivers and updates GeForce Experience.",
+    "if_paused": "No new-driver notices. Check for drivers in the NVIDIA app when you want.",
+    "match": {
+      "task": [
+        "NvDriverUpdateCheckDaily*",
+        "NVIDIA GeForce Experience SelfUpdate*"
+      ]
+    }
+  },
+  {
+    "id": "nzxt-cam",
+    "name": "NZXT CAM",
+    "maker": "NZXT",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Controls NZXT coolers, fans and lighting, and shows temperatures.",
+    "if_paused": "Fans, pump and lighting use their default settings until you open CAM.",
+    "match": {
+      "exe": [
+        "NZXT CAM.exe"
+      ]
+    }
+  },
+  {
+    "id": "office-automatic-updates",
+    "name": "Office Automatic Updates",
+    "maker": "Microsoft",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for and installs updates of Microsoft 365 / Office.",
+    "if_paused": "Office stops updating on its own. Use File > Account > Update Options in any Office app now and then.",
+    "comes_back": true,
+    "match": {
+      "task": [
+        "Office Automatic Updates*",
+        "Office ClickToRun Service Monitor",
+        "Office Feature Updates*"
+      ]
+    }
+  },
+  {
+    "id": "office-background-tasks",
+    "name": "Office background tasks",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "Small Office jobs: refreshing your Office sign-in and settings, and sending usage data.",
+    "if_paused": "Nothing you will notice; Office does these when it is open.",
+    "match": {
+      "task": [
+        "OfficeBackgroundTaskHandler*",
+        "Office Performance Monitor",
+        "Office Subscription Maintenance",
+        "Office Feature Updates Logon*"
+      ]
+    }
+  },
+  {
+    "id": "office-click-to-run",
+    "name": "Microsoft Office Click-to-Run",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "critical",
+    "what": "The service that runs and updates Microsoft 365 / Office apps.",
+    "if_paused": "Word, Excel and the other Office apps would not open. Leave it on.",
+    "match": {
+      "service": [
+        "ClickToRunSvc"
+      ],
+      "exe": [
+        "OfficeClickToRun.exe"
+      ]
+    }
+  },
+  {
+    "id": "office-telemetry-agent",
+    "name": "Office Telemetry Agent",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "Office tasks that collect information about Office files and add-ins for an organisation's Office Telemetry dashboard.",
+    "if_paused": "Nothing you will notice. Office works the same.",
+    "match": {
+      "task": [
+        "OfficeTelemetryAgentLogOn*",
+        "OfficeTelemetryAgentFallBack*"
+      ]
+    }
+  },
+  {
+    "id": "office-upload-center",
+    "name": "Office Upload Center",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "Part of Office 2010 and 2013: finishes uploading documents you saved to SharePoint or OneDrive.",
+    "if_paused": "Pending uploads finish the next time you open the document in Office.",
+    "match": {
+      "exe": [
+        "MSOSYNC.EXE"
+      ]
+    }
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "maker": "Ollama",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Runs AI language models on this PC. Its tray app starts the model server that other apps talk to.",
+    "if_paused": "Apps that use Ollama can't reach it until you open Ollama.",
+    "match": {
+      "exe": [
+        "ollama app.exe",
+        "ollama.exe"
+      ],
+      "run_value": [
+        "Ollama"
+      ]
+    }
+  },
+  {
+    "id": "onedrive",
+    "name": "OneDrive",
+    "maker": "Microsoft",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps your files in sync with Microsoft's cloud and backs up the folders you chose (often Desktop, Documents and Pictures).",
+    "if_paused": "Your files stop syncing and backing up until you open OneDrive. Files that are online-only can't be opened until then.",
+    "own_setting": "OneDrive icon > Settings > Settings > \"Start OneDrive automatically when I sign in to Windows\".",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "OneDrive.exe"
+      ],
+      "run_value": [
+        "OneDrive"
+      ],
+      "task": [
+        "OneDrive Standalone Update Task*",
+        "OneDrive Reporting Task*",
+        "OneDrive Per-Machine Standalone Update Task"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "onedrive-updater-service",
+    "name": "OneDrive Updater Service",
+    "maker": "Microsoft",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Installs new versions of the OneDrive app for everyone on this PC.",
+    "if_paused": "OneDrive may update later; it also updates itself while it runs.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "OneDriveUpdaterService.exe"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "openrgb",
+    "name": "OpenRGB",
+    "maker": "OpenRGB project",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Open-source app that controls RGB lighting across many brands.",
+    "if_paused": "Lighting shows the devices' default colours until you open OpenRGB.",
+    "match": {
+      "exe": [
+        "OpenRGB.exe"
+      ]
+    }
+  },
+  {
+    "id": "openvpn",
+    "name": "OpenVPN",
+    "maker": "OpenVPN",
+    "category": "security",
+    "tier": "caution",
+    "what": "The open-source OpenVPN client (OpenVPN GUI) and its services, often used to reach a work or home network.",
+    "if_paused": "VPN connections start only after you open OpenVPN GUI. Connections set to start automatically won't.",
+    "match": {
+      "service": [
+        "OpenVPNService",
+        "OpenVPNServiceInteractive",
+        "OpenVPNServiceLegacy"
+      ],
+      "exe": [
+        "openvpn-gui.exe",
+        "openvpnserv.exe",
+        "openvpnserv2.exe"
+      ]
+    }
+  },
+  {
+    "id": "openvpn-connect",
+    "name": "OpenVPN Connect",
+    "maker": "OpenVPN",
+    "category": "security",
+    "tier": "caution",
+    "what": "OpenVPN's official VPN app, often used to reach a work network or a VPN provider.",
+    "if_paused": "The VPN connects only after you open OpenVPN Connect.",
+    "match": {
+      "service": [
+        "agent_ovpnconnect"
+      ],
+      "exe": [
+        "OpenVPNConnect.exe"
+      ]
+    }
+  },
+  {
+    "id": "opera-autostart",
+    "name": "Opera at startup",
+    "maker": "Opera",
+    "category": "browser",
+    "tier": "safe",
+    "what": "Opens Opera or Opera GX when you sign in.",
+    "if_paused": "Opera opens when you open it.",
+    "own_setting": "Opera > Settings > On startup.",
+    "match": {
+      "run_value": [
+        "Opera Stable",
+        "Opera GX Stable"
+      ]
+    }
+  },
+  {
+    "id": "opera-autoupdate",
+    "name": "Opera auto-update",
+    "maker": "Opera",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for and installs updates of Opera or Opera GX.",
+    "if_paused": "Opera stops updating on its own. Open the menu > Update & Recovery now and then to update it.",
+    "comes_back": true,
+    "match": {
+      "task": [
+        "Opera scheduled Autoupdate*",
+        "Opera GX scheduled Autoupdate*"
+      ]
+    }
+  },
+  {
+    "id": "opera-browser-assistant",
+    "name": "Opera Browser Assistant",
+    "maker": "Opera",
+    "category": "browser",
+    "tier": "safe",
+    "what": "A helper Opera installs that shows Opera offers and keeps Opera as your browser.",
+    "if_paused": "Nothing you need: Opera works the same.",
+    "comes_back": true,
+    "match": {
+      "exe": [
+        "browser_assistant.exe"
+      ],
+      "run_value": [
+        "Opera Browser Assistant",
+        "Opera GX Browser Assistant"
+      ]
+    }
+  },
+  {
+    "id": "origin",
+    "name": "Origin",
+    "maker": "Electronic Arts",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "EA's old game launcher, replaced by the EA app.",
+    "if_paused": "Nothing you need: EA games now use the EA app. You can uninstall Origin.",
+    "match": {
+      "service": [
+        "Origin Web Helper Service",
+        "Origin Client Service"
+      ],
+      "exe": [
+        "Origin.exe",
+        "OriginWebHelperService.exe",
+        "OriginClientService.exe"
+      ]
+    }
+  },
+  {
+    "id": "outlook-new-startup",
+    "name": "Outlook (new)",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "The new Outlook for Windows, set to open at sign-in.",
+    "if_paused": "Outlook opens when you open it; mail arrives then.",
+    "match": {
+      "package": [
+        "Microsoft.OutlookForWindows"
+      ]
+    }
+  },
+  {
+    "id": "overwolf",
+    "name": "Overwolf",
+    "maker": "Overwolf",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Platform for in-game overlays and add-ons, and the base of the CurseForge mod manager.",
+    "if_paused": "Overlays and Overwolf apps start after you open Overwolf or CurseForge.",
+    "match": {
+      "exe": [
+        "Overwolf.exe",
+        "OverwolfLauncher.exe",
+        "OverwolfBrowser.exe",
+        "OverwolfHelper.exe",
+        "OverwolfHelper64.exe"
+      ],
+      "run_value": [
+        "Overwolf"
+      ]
+    }
+  },
+  {
+    "id": "owncloud",
+    "name": "ownCloud",
+    "maker": "ownCloud",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps folders on this PC in sync with an ownCloud server.",
+    "if_paused": "Files stop syncing until you open ownCloud.",
+    "match": {
+      "exe": [
+        "owncloud.exe"
+      ]
+    }
+  },
+  {
+    "id": "panda-dome",
+    "name": "Panda Dome",
+    "maker": "WatchGuard",
+    "category": "security",
+    "tier": "critical",
+    "what": "Panda antivirus and its services.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "PSUAService"
+      ],
+      "exe": [
+        "PSUAMain.exe",
+        "PSUAService.exe",
+        "PSANHost.exe"
+      ]
+    }
+  },
+  {
+    "id": "parsec",
+    "name": "Parsec",
+    "maker": "Unity",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Low-latency remote desktop and game streaming. Its service lets you connect to this PC from elsewhere.",
+    "if_paused": "You can't connect to this PC with Parsec until it runs. Connecting from this PC still works after you open Parsec.",
+    "match": {
+      "service": [
+        "Parsec"
+      ],
+      "exe": [
+        "parsecd.exe",
+        "pservice.exe"
+      ]
+    }
+  },
+  {
+    "id": "pcloud",
+    "name": "pCloud Drive",
+    "maker": "pCloud",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Shows your pCloud storage as a drive in Explorer and syncs the folders you chose.",
+    "if_paused": "The pCloud drive and syncing are missing until you open pCloud.",
+    "match": {
+      "exe": [
+        "pCloud.exe"
+      ]
+    }
+  },
+  {
+    "id": "phone-link",
+    "name": "Phone Link",
+    "maker": "Microsoft",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Shows your phone's notifications, messages and photos on the PC.",
+    "if_paused": "Phone notifications appear on the PC after you open Phone Link.",
+    "match": {
+      "package": [
+        "Microsoft.YourPhone"
+      ],
+      "exe": [
+        "PhoneExperienceHost.exe"
+      ]
+    }
+  },
+  {
+    "id": "picpick",
+    "name": "PicPick",
+    "maker": "NGWIN",
+    "category": "other",
+    "tier": "caution",
+    "what": "Screenshot and image editing tool; its hotkeys work only while it runs.",
+    "if_paused": "PicPick's capture hotkeys don't work until you open it.",
+    "match": {
+      "exe": [
+        "picpick.exe"
+      ]
+    }
+  },
+  {
+    "id": "playnite",
+    "name": "Playnite",
+    "maker": "Playnite project",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Open-source library that gathers games from all your launchers in one place.",
+    "if_paused": "Playnite opens when you open it.",
+    "match": {
+      "exe": [
+        "Playnite.DesktopApp.exe",
+        "Playnite.FullscreenApp.exe"
+      ]
+    }
+  },
+  {
+    "id": "plex-media-server",
+    "name": "Plex Media Server",
+    "maker": "Plex",
+    "category": "media",
+    "tier": "caution",
+    "what": "Serves the films, shows and music on this PC to Plex apps on TVs, phones and other devices.",
+    "if_paused": "Your Plex library is not available on other devices until you start Plex Media Server.",
+    "match": {
+      "exe": [
+        "Plex Media Server.exe"
+      ],
+      "run_value": [
+        "Plex Media Server"
+      ]
+    }
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "maker": "PostgreSQL Global Development Group",
+    "category": "dev",
+    "tier": "caution",
+    "what": "The PostgreSQL database server.",
+    "if_paused": "Programs that use PostgreSQL can't reach their data until it runs.",
+    "match": {
+      "service": [
+        "postgresql*"
+      ],
+      "exe": [
+        "postgres.exe",
+        "pg_ctl.exe"
+      ]
+    }
+  },
+  {
+    "id": "power-automate",
+    "name": "Power Automate",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "Microsoft's desktop automation tool, added to Windows 11.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Flows you made in it no longer run on this PC. Install it again from the Microsoft Store any time.",
+    "match": {
+      "package": [
+        "Microsoft.PowerAutomateDesktop"
+      ]
+    }
+  },
+  {
+    "id": "powertoys",
+    "name": "Microsoft PowerToys",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "caution",
+    "what": "Power-user tools: FancyZones, PowerToys Run, keyboard remapping, Color Picker and more.",
+    "if_paused": "Your remapped keys, window zones and PowerToys shortcuts don't work until you open PowerToys.",
+    "own_setting": "PowerToys > General > \"Run at startup\".",
+    "match": {
+      "exe": [
+        "PowerToys.exe",
+        "PowerToys.*.exe"
+      ],
+      "task": [
+        "Autorun for *"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "prime-video",
+    "name": "Prime Video",
+    "maker": "Amazon",
+    "category": "media",
+    "tier": "safe",
+    "what": "Amazon's video streaming app, often preinstalled as a promotion.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Downloaded videos are gone. Watch in the browser, or install the app again from the Microsoft Store.",
+    "match": {
+      "package": [
+        "AmazonVideo.PrimeVideo"
+      ]
+    }
+  },
+  {
+    "id": "private-internet-access",
+    "name": "Private Internet Access",
+    "maker": "Kape Technologies",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background service.",
+    "if_paused": "The VPN connects only after you open it. If you rely on it always being on, leave it.",
+    "match": {
+      "service": [
+        "PrivateInternetAccessService"
+      ],
+      "exe": [
+        "pia-client.exe",
+        "pia-service.exe"
+      ]
+    }
+  },
+  {
+    "id": "proton-drive",
+    "name": "Proton Drive",
+    "maker": "Proton",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Keeps your Proton Drive files in sync with this PC.",
+    "if_paused": "Files stop syncing until you open Proton Drive.",
+    "match": {
+      "exe": [
+        "ProtonDrive.exe"
+      ],
+      "publisher": [
+        "Proton"
+      ]
+    }
+  },
+  {
+    "id": "proton-vpn",
+    "name": "Proton VPN",
+    "maker": "Proton",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client. Its service keeps the connection and the kill switch working.",
+    "if_paused": "The VPN connects only after you open Proton VPN. If you rely on it always being on, leave it.",
+    "own_setting": "Proton VPN > Settings > General > \"Start minimized\" / \"Launch on startup\".",
+    "match": {
+      "exe": [
+        "ProtonVPN.exe",
+        "ProtonVPNService.exe",
+        "ProtonVPN.Client.exe"
+      ],
+      "service": [
+        "ProtonVPN Service",
+        "ProtonVPN WireGuard"
+      ]
+    }
+  },
+  {
+    "id": "punkbuster",
+    "name": "PunkBuster",
+    "maker": "Even Balance",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Anti-cheat used by older online games, such as older Battlefield titles.",
+    "if_paused": "Nothing changes outside those games. Their online modes may refuse to connect without it.",
+    "match": {
+      "service": [
+        "PnkBstrA",
+        "PnkBstrB"
+      ],
+      "exe": [
+        "PnkBstrA.exe",
+        "PnkBstrB.exe"
+      ]
+    }
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "maker": "qBittorrent project",
+    "category": "media",
+    "tier": "safe",
+    "what": "A torrent client.",
+    "if_paused": "Downloads and seeding continue once you open qBittorrent.",
+    "own_setting": "qBittorrent > Tools > Options > Behavior > \"Start qBittorrent on Windows start up\".",
+    "match": {
+      "exe": [
+        "qbittorrent.exe"
+      ],
+      "run_value": [
+        "qBittorrent"
+      ]
+    }
+  },
+  {
+    "id": "quicklook",
+    "name": "QuickLook",
+    "maker": "Paddy Xu",
+    "category": "other",
+    "tier": "safe",
+    "what": "Previews a file when you press Space in Explorer.",
+    "if_paused": "Space previews don't work until you open QuickLook.",
+    "match": {
+      "package": [
+        "21090PaddyXu.QuickLook"
+      ],
+      "exe": [
+        "QuickLook.exe"
+      ]
+    }
+  },
+  {
+    "id": "rainmeter",
+    "name": "Rainmeter",
+    "maker": "Rainmeter project",
+    "category": "other",
+    "tier": "safe",
+    "what": "Desktop widgets (skins): clocks, system meters, weather and more.",
+    "if_paused": "Your Rainmeter skins appear after you open Rainmeter.",
+    "match": {
+      "exe": [
+        "Rainmeter.exe"
+      ],
+      "run_value": [
+        "Rainmeter"
+      ]
+    }
+  },
+  {
+    "id": "razer-chroma-sdk",
+    "name": "Razer Chroma SDK",
+    "maker": "Razer",
+    "category": "peripheral",
+    "tier": "safe",
+    "what": "Lets games and apps control the lighting of Razer devices.",
+    "if_paused": "Game-driven lighting effects stop. Devices show their normal lighting.",
+    "match": {
+      "service": [
+        "Razer Chroma*"
+      ],
+      "exe": [
+        "RzSDKServer.exe",
+        "RzSDKService.exe",
+        "RzChromaStreamServer.exe"
+      ]
+    }
+  },
+  {
+    "id": "razer-synapse",
+    "name": "Razer Synapse",
+    "maker": "Razer",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for Razer devices: lighting, button mappings, macros.",
+    "if_paused": "Devices work with their saved settings; Synapse-only features return when you open it.",
+    "match": {
+      "exe": [
+        "RazerAppEngine.exe",
+        "Razer Synapse 3.exe",
+        "Razer Synapse Service.exe",
+        "RazerCentralService.exe"
+      ],
+      "service": [
+        "Razer Synapse Service",
+        "Razer Central Service",
+        "RzActionSvc"
+      ]
+    }
+  },
+  {
+    "id": "realtek-audio",
+    "name": "Realtek Audio service",
+    "maker": "Realtek",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helper of the Realtek sound driver: headphone jack detection pop-ups and the Realtek Audio Console's effects.",
+    "if_paused": "Sound works. Jack detection pop-ups and effects set in the Realtek Audio Console may stop.",
+    "match": {
+      "exe": [
+        "RtkAudUService64.exe",
+        "RAVBg64.exe",
+        "RtkNGUI64.exe",
+        "RAVCpl64.exe"
+      ],
+      "service": [
+        "RtkAudioUniversalService"
+      ],
+      "run_value": [
+        "RtkAudUService",
+        "RTHDVCPL"
+      ],
+      "package": [
+        "RealtekSemiconductorCorp.RealtekAudioControl"
+      ]
+    }
+  },
+  {
+    "id": "realtek-bluetooth",
+    "name": "Realtek Bluetooth service",
+    "maker": "Realtek",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Helper of Realtek Bluetooth adapters.",
+    "if_paused": "Bluetooth may be less reliable, mainly headphones while Wi-Fi is busy.",
+    "match": {
+      "service": [
+        "RtkBtManServ"
+      ],
+      "exe": [
+        "RtkBtManServ.exe"
+      ]
+    }
+  },
+  {
+    "id": "realvnc-server",
+    "name": "RealVNC Server",
+    "maker": "RealVNC",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Lets you or someone you allowed reach this PC with VNC Viewer.",
+    "if_paused": "Remote access to this PC stops until it runs again.",
+    "match": {
+      "service": [
+        "vncserver"
+      ],
+      "exe": [
+        "vncserver.exe",
+        "vncserverui.exe"
+      ]
+    }
+  },
+  {
+    "id": "remote-utilities",
+    "name": "Remote Utilities Host",
+    "maker": "Remote Utilities",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC. The host service allows connections when you are not at the PC.",
+    "if_paused": "Nobody can connect to this PC with Remote Utilities until it runs.",
+    "match": {
+      "service": [
+        "RManService"
+      ],
+      "exe": [
+        "rutserv.exe",
+        "rfusclient.exe"
+      ]
+    }
+  },
+  {
+    "id": "resilio-sync",
+    "name": "Resilio Sync",
+    "maker": "Resilio",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Syncs folders directly between your own devices, without a cloud.",
+    "if_paused": "Folders stop syncing until you open Resilio Sync.",
+    "match": {
+      "exe": [
+        "Resilio Sync.exe"
+      ]
+    }
+  },
+  {
+    "id": "ringcentral",
+    "name": "RingCentral",
+    "maker": "RingCentral",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Work phone calls, video meetings and team chat.",
+    "if_paused": "RingCentral opens when you open it. Until then calls reach your other devices or voicemail.",
+    "match": {
+      "exe": [
+        "RingCentral.exe"
+      ]
+    }
+  },
+  {
+    "id": "riot-client",
+    "name": "Riot Client",
+    "maker": "Riot Games",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Riot's launcher for League of Legends, Valorant and their other games.",
+    "if_paused": "It opens when you open it or start a Riot game.",
+    "match": {
+      "exe": [
+        "RiotClientServices.exe",
+        "RiotClientUx.exe",
+        "RiotClientUxRender.exe",
+        "Riot Client.exe"
+      ]
+    }
+  },
+  {
+    "id": "riot-vanguard",
+    "name": "Riot Vanguard",
+    "maker": "Riot Games",
+    "category": "launcher",
+    "tier": "caution",
+    "what": "Riot's anti-cheat for Valorant and League of Legends. Its driver starts with Windows by design.",
+    "if_paused": "Valorant and League of Legends refuse to start until it runs again, which needs a restart.",
+    "match": {
+      "service": [
+        "vgc",
+        "vgk"
+      ],
+      "exe": [
+        "vgc.exe",
+        "vgtray.exe"
+      ],
+      "run_value": [
+        "Riot Vanguard"
+      ]
+    }
+  },
+  {
+    "id": "roboform",
+    "name": "RoboForm",
+    "maker": "Siber Systems",
+    "category": "security",
+    "tier": "safe",
+    "what": "RoboForm's tray icon for filling passwords and forms in apps and browsers.",
+    "if_paused": "The browser extension still works; filling passwords in desktop apps works after you open RoboForm.",
+    "match": {
+      "exe": [
+        "RoboTaskBarIcon.exe"
+      ]
+    }
+  },
+  {
+    "id": "rockstar-games-launcher",
+    "name": "Rockstar Games Launcher",
+    "maker": "Rockstar Games",
+    "category": "launcher",
+    "tier": "caution",
+    "what": "Rockstar's launcher and its Library Service, used by GTA V, Red Dead Redemption 2 and other Rockstar games.",
+    "if_paused": "Rockstar games may show \"Failed to connect to the Rockstar Games Library Service\" until the service runs again.",
+    "match": {
+      "service": [
+        "Rockstar*"
+      ],
+      "exe": [
+        "RockstarService.exe"
+      ]
+    }
+  },
+  {
+    "id": "rustdesk",
+    "name": "RustDesk",
+    "maker": "RustDesk",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Open-source remote control of this PC.",
+    "if_paused": "Nobody can connect unattended.",
+    "match": {
+      "service": [
+        "RustDesk"
+      ],
+      "exe": [
+        "rustdesk.exe"
+      ]
+    }
+  },
+  {
+    "id": "safenet-authentication-client",
+    "name": "SafeNet Authentication Client",
+    "maker": "Thales",
+    "category": "security",
+    "tier": "caution",
+    "what": "Software for SafeNet eToken USB keys and smart cards, used for e-signatures, code signing and secure logins.",
+    "if_paused": "Your USB token or smart card may not be recognised when you sign or log in.",
+    "match": {
+      "service": [
+        "SACSrv"
+      ],
+      "exe": [
+        "SACSrv.exe",
+        "SACMonitor.exe"
+      ]
+    }
+  },
+  {
+    "id": "screenconnect",
+    "name": "ConnectWise ScreenConnect",
+    "maker": "ConnectWise",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote support tool that IT providers install so they can connect to this PC.",
+    "if_paused": "Your IT provider can't connect until it runs. If nobody looks after this PC for you, you can uninstall it.",
+    "match": {
+      "service": [
+        "ScreenConnect Client*"
+      ],
+      "exe": [
+        "ScreenConnect.ClientService.exe",
+        "ScreenConnect.WindowsClient.exe"
+      ]
+    }
+  },
+  {
+    "id": "send-to-onenote",
+    "name": "Send to OneNote tool",
+    "maker": "Microsoft",
+    "category": "office",
+    "tier": "safe",
+    "what": "A small tray helper of OneNote 2016 and older for screen clippings and for sending pages to OneNote.",
+    "if_paused": "The OneNote tray icon and its clipping shortcut are gone. OneNote itself works the same.",
+    "match": {
+      "exe": [
+        "ONENOTEM.EXE"
+      ],
+      "run_value": [
+        "Send to OneNote*"
+      ]
+    }
+  },
+  {
+    "id": "sentinelone",
+    "name": "SentinelOne",
+    "maker": "SentinelOne",
+    "category": "security",
+    "tier": "critical",
+    "what": "Security protection your organisation runs on this work PC.",
+    "if_paused": "This PC would lose its protection and your security team would lose sight of it. Leave it on.",
+    "match": {
+      "service": [
+        "SentinelAgent"
+      ],
+      "exe": [
+        "SentinelAgent.exe",
+        "SentinelUI.exe"
+      ]
+    }
+  },
+  {
+    "id": "sharex",
+    "name": "ShareX",
+    "maker": "ShareX project",
+    "category": "other",
+    "tier": "caution",
+    "what": "Screenshot and screen recording tool; its hotkeys work only while it runs.",
+    "if_paused": "The Print Screen hotkeys you set in ShareX don't work until you open it.",
+    "match": {
+      "exe": [
+        "ShareX.exe"
+      ],
+      "run_value": [
+        "ShareX"
+      ]
+    }
+  },
+  {
+    "id": "signal",
+    "name": "Signal",
+    "maker": "Signal Foundation",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Signal messages on your PC.",
+    "if_paused": "Signal opens when you open it; messages still reach your phone.",
+    "own_setting": "In Signal's settings, turn off opening Signal at login.",
+    "match": {
+      "exe": [
+        "Signal.exe"
+      ],
+      "publisher": [
+        "Signal"
+      ]
+    }
+  },
+  {
+    "id": "skype",
+    "name": "Skype",
+    "maker": "Microsoft",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Skype, which Microsoft retired in May 2025. It no longer connects.",
+    "if_paused": "Nothing: Skype no longer works. You can uninstall it.",
+    "match": {
+      "exe": [
+        "Skype.exe"
+      ],
+      "package": [
+        "Microsoft.SkypeApp"
+      ],
+      "run_value": [
+        "Skype for Desktop"
+      ]
+    }
+  },
+  {
+    "id": "skype-for-business",
+    "name": "Skype for Business",
+    "maker": "Microsoft",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Microsoft's older work chat and meetings app, part of some Office versions.",
+    "if_paused": "It opens when you open it. Until then you won't get its messages or calls.",
+    "match": {
+      "exe": [
+        "lync.exe"
+      ],
+      "run_value": [
+        "Lync"
+      ]
+    }
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "maker": "Slack",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Team chat.",
+    "if_paused": "Slack opens when you open it. Until then you won't get messages.",
+    "own_setting": "Slack > Preferences > Advanced > \"Launch app on login\".",
+    "match": {
+      "exe": [
+        "slack.exe"
+      ],
+      "run_value": [
+        "com.squirrel.slack.slack"
+      ],
+      "package": [
+        "91750D7E.Slack"
+      ]
+    }
+  },
+  {
+    "id": "snagit",
+    "name": "Snagit",
+    "maker": "TechSmith",
+    "category": "other",
+    "tier": "caution",
+    "what": "Screenshot and screen recording tool; its capture hotkeys work only while it runs.",
+    "if_paused": "Snagit's capture hotkeys don't work until you open it.",
+    "match": {
+      "exe": [
+        "Snagit32.exe"
+      ],
+      "publisher": [
+        "TechSmith"
+      ]
+    }
+  },
+  {
+    "id": "sophos",
+    "name": "Sophos",
+    "maker": "Sophos",
+    "category": "security",
+    "tier": "critical",
+    "what": "Sophos antivirus (Sophos Home or Sophos Endpoint) and its services.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "Sophos*",
+        "SAVService",
+        "SAVAdminService",
+        "hmpalertsvc"
+      ],
+      "exe": [
+        "SavService.exe",
+        "hmpalert.exe"
+      ]
+    }
+  },
+  {
+    "id": "splashtop-streamer",
+    "name": "Splashtop Streamer",
+    "maker": "Splashtop",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC with Splashtop. The service lets you or your IT support connect when you are not at the PC.",
+    "if_paused": "Nobody can connect to this PC with Splashtop until it runs.",
+    "match": {
+      "service": [
+        "SplashtopRemoteService"
+      ],
+      "exe": [
+        "SRService.exe",
+        "SRManager.exe",
+        "SRServer.exe"
+      ]
+    }
+  },
+  {
+    "id": "splashtop-updater",
+    "name": "Splashtop Software Updater",
+    "maker": "Splashtop",
+    "category": "updater",
+    "tier": "safe",
+    "what": "Keeps Splashtop apps up to date.",
+    "if_paused": "Splashtop apps stop updating on their own; update them from the app now and then.",
+    "match": {
+      "service": [
+        "SSUService"
+      ],
+      "exe": [
+        "SSUService.exe"
+      ]
+    }
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "maker": "Spotify",
+    "category": "media",
+    "tier": "safe",
+    "what": "Music and podcasts.",
+    "if_paused": "Spotify opens when you open it.",
+    "own_setting": "Spotify > Settings > Startup and window behaviour > \"Open Spotify automatically after you log into the computer\" > No.",
+    "match": {
+      "exe": [
+        "Spotify.exe"
+      ],
+      "package": [
+        "SpotifyAB.SpotifyMusic"
+      ],
+      "run_value": [
+        "Spotify",
+        "Spotify Web Helper"
+      ]
+    }
+  },
+  {
+    "id": "sql-server",
+    "name": "Microsoft SQL Server",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Microsoft's database engine and its agent. Often installed with accounting, shop or development software.",
+    "if_paused": "Programs that keep their data in SQL Server can't open it. If you don't know what uses it, leave it on.",
+    "match": {
+      "service": [
+        "MSSQLSERVER",
+        "MSSQL$*",
+        "SQLSERVERAGENT",
+        "SQLAgent$*",
+        "MSSQLFDLauncher*",
+        "MSSQLServerOLAPService",
+        "ReportServer*"
+      ],
+      "exe": [
+        "sqlservr.exe",
+        "SQLAGENT.EXE"
+      ]
+    }
+  },
+  {
+    "id": "sql-server-browser",
+    "name": "SQL Server Browser",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Helps programs on other PCs find the SQL Server databases on this PC.",
+    "if_paused": "Programs on other PCs may not find SQL Server here. Programs on this PC usually work the same.",
+    "match": {
+      "service": [
+        "SQLBrowser"
+      ],
+      "exe": [
+        "sqlbrowser.exe"
+      ]
+    }
+  },
+  {
+    "id": "sql-server-telemetry",
+    "name": "SQL Server CEIP service",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Sends SQL Server usage data to Microsoft.",
+    "if_paused": "Nothing you will notice. SQL Server works the same.",
+    "match": {
+      "service": [
+        "SQLTELEMETRY*",
+        "SSISTELEMETRY*"
+      ]
+    }
+  },
+  {
+    "id": "sql-server-vss-writer",
+    "name": "SQL Server VSS Writer",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Lets Windows backup tools back up SQL Server databases while they are in use.",
+    "if_paused": "Backups made with Windows snapshot tools may leave out SQL Server databases.",
+    "match": {
+      "service": [
+        "SQLWriter"
+      ],
+      "exe": [
+        "sqlwriter.exe"
+      ]
+    }
+  },
+  {
+    "id": "stardock-fences",
+    "name": "Fences",
+    "maker": "Stardock",
+    "category": "other",
+    "tier": "safe",
+    "what": "Organises desktop icons into boxes (fences).",
+    "if_paused": "Your desktop icons appear without fences until you open Fences.",
+    "match": {
+      "exe": [
+        "Fences.exe"
+      ],
+      "publisher": [
+        "Stardock"
+      ]
+    }
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "maker": "Valve",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Valve's game store and launcher. At startup it checks for game updates and shows friends online.",
+    "if_paused": "Steam opens when you open it or start a game; game updates download then.",
+    "own_setting": "Steam > Settings > Interface > \"Run Steam when my computer starts\".",
+    "match": {
+      "exe": [
+        "steam.exe",
+        "steamwebhelper.exe"
+      ],
+      "run_value": [
+        "Steam"
+      ]
+    }
+  },
+  {
+    "id": "steam-client-service",
+    "name": "Steam Client Service",
+    "maker": "Valve",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Helps Steam install and update games and run anti-cheat checks for some games. It starts only when Steam needs it.",
+    "if_paused": "Leave it set to start on demand; Steam starts it itself.",
+    "match": {
+      "service": [
+        "Steam Client Service"
+      ],
+      "exe": [
+        "SteamService.exe"
+      ]
+    }
+  },
+  {
+    "id": "steelseries-gg",
+    "name": "SteelSeries GG",
+    "maker": "SteelSeries",
+    "category": "peripheral",
+    "tier": "caution",
+    "what": "Settings for SteelSeries devices (Engine) and the Sonar audio mixer.",
+    "if_paused": "Devices use their saved settings. If you use Sonar, your headset audio routing needs GG running.",
+    "match": {
+      "exe": [
+        "SteelSeriesGG.exe",
+        "SteelSeriesGGClient.exe",
+        "SteelSeriesEngine.exe",
+        "SteelSeriesSonar.exe"
+      ],
+      "service": [
+        "SteelSeriesGGUpdateServiceProxy"
+      ],
+      "run_value": [
+        "SteelSeriesGG"
+      ]
+    }
+  },
+  {
+    "id": "supremo",
+    "name": "Supremo",
+    "maker": "Nanosystems",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC. The service allows connections when you are not at the PC.",
+    "if_paused": "Nobody can connect unattended. You can still open Supremo to get help.",
+    "match": {
+      "service": [
+        "SupremoService"
+      ],
+      "exe": [
+        "Supremo.exe",
+        "SupremoService.exe"
+      ]
+    }
+  },
+  {
+    "id": "surfshark",
+    "name": "Surfshark",
+    "maker": "Surfshark",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background service.",
+    "if_paused": "The VPN connects only after you open Surfshark. If you rely on it always being on, leave it.",
+    "match": {
+      "service": [
+        "Surfshark*"
+      ],
+      "exe": [
+        "Surfshark.exe",
+        "Surfshark.Service.exe"
+      ]
+    }
+  },
+  {
+    "id": "synaptics-touchpad",
+    "name": "Synaptics touchpad",
+    "maker": "Synaptics",
+    "category": "hardware",
+    "tier": "critical",
+    "what": "Touchpad gestures, scrolling and palm rejection on laptops with a Synaptics touchpad.",
+    "if_paused": "Gestures, two-finger scrolling or palm rejection may stop working. Leave it on.",
+    "match": {
+      "exe": [
+        "SynTPEnh.exe",
+        "SynTPHelper.exe"
+      ],
+      "service": [
+        "SynTPEnhService"
+      ],
+      "run_value": [
+        "SynTPEnh"
+      ]
+    }
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "maker": "Syncthing project",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Open-source tool that syncs folders directly between your own devices.",
+    "if_paused": "Folders stop syncing until Syncthing runs again.",
+    "match": {
+      "exe": [
+        "syncthing.exe",
+        "SyncTrayzor.exe"
+      ]
+    }
+  },
+  {
+    "id": "tailscale",
+    "name": "Tailscale",
+    "maker": "Tailscale",
+    "category": "security",
+    "tier": "caution",
+    "what": "Connects this PC to your private Tailscale network so your own devices can reach each other.",
+    "if_paused": "Your other devices can't reach this PC, and it can't reach them, until Tailscale runs.",
+    "match": {
+      "service": [
+        "Tailscale"
+      ],
+      "exe": [
+        "tailscale-ipn.exe",
+        "tailscaled.exe"
+      ]
+    }
+  },
+  {
+    "id": "teams",
+    "name": "Microsoft Teams",
+    "maker": "Microsoft",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Chat and meetings for work or school.",
+    "if_paused": "Teams opens when you open it. Until then you won't see new messages or calls.",
+    "own_setting": "Teams > Settings > General > \"Auto-start Teams\".",
+    "comes_back": true,
+    "match": {
+      "package": [
+        "MSTeams",
+        "MicrosoftTeams"
+      ],
+      "exe": [
+        "ms-teams.exe",
+        "Teams.exe"
+      ],
+      "run_value": [
+        "com.squirrel.Teams.Teams",
+        "Teams"
+      ]
+    }
+  },
+  {
+    "id": "teams-machine-wide-installer",
+    "name": "Teams Machine-Wide Installer",
+    "maker": "Microsoft",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Installs classic Microsoft Teams for each person who signs in to this PC. Microsoft has replaced classic Teams with the new Teams.",
+    "if_paused": "Classic Teams is not installed again for new users. The new Teams works the same.",
+    "match": {
+      "run_value": [
+        "TeamsMachineInstaller"
+      ],
+      "app": [
+        "Teams Machine-Wide Installer"
+      ]
+    }
+  },
+  {
+    "id": "teamspeak",
+    "name": "TeamSpeak",
+    "maker": "TeamSpeak Systems",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Voice chat for gaming groups and teams.",
+    "if_paused": "TeamSpeak opens when you open it.",
+    "match": {
+      "exe": [
+        "ts3client_win64.exe",
+        "ts3client_win32.exe",
+        "TeamSpeak.exe"
+      ]
+    }
+  },
+  {
+    "id": "teamviewer",
+    "name": "TeamViewer",
+    "maker": "TeamViewer",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC. The service lets someone connect when you are not at the PC (unattended access).",
+    "if_paused": "Nobody can connect unattended. You can still start TeamViewer to get help.",
+    "match": {
+      "service": [
+        "TeamViewer"
+      ],
+      "exe": [
+        "TeamViewer.exe",
+        "TeamViewer_Service.exe",
+        "tv_w32.exe",
+        "tv_x64.exe"
+      ]
+    }
+  },
+  {
+    "id": "telegram",
+    "name": "Telegram",
+    "maker": "Telegram",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Telegram messages on your PC.",
+    "if_paused": "Telegram opens when you open it; messages still reach your phone.",
+    "own_setting": "Telegram > Settings > Advanced > \"Launch Telegram when system starts\".",
+    "match": {
+      "exe": [
+        "Telegram.exe"
+      ],
+      "run_value": [
+        "Telegram Desktop"
+      ],
+      "package": [
+        "TelegramMessengerLLP.TelegramDesktop"
+      ]
+    }
+  },
+  {
+    "id": "thunderbolt-control-center",
+    "name": "Thunderbolt service",
+    "maker": "Intel",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Approves the Thunderbolt docks and devices you plug in.",
+    "if_paused": "Newly plugged Thunderbolt devices may not be approved and won't work.",
+    "match": {
+      "service": [
+        "ThunderboltService"
+      ],
+      "package": [
+        "AppUp.ThunderboltControlCenter"
+      ]
+    }
+  },
+  {
+    "id": "tidal",
+    "name": "TIDAL",
+    "maker": "TIDAL",
+    "category": "media",
+    "tier": "safe",
+    "what": "Music streaming app.",
+    "if_paused": "TIDAL opens when you open it.",
+    "match": {
+      "exe": [
+        "TIDAL.exe"
+      ]
+    }
+  },
+  {
+    "id": "tightvnc-server",
+    "name": "TightVNC Server",
+    "maker": "GlavSoft",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Free VNC server that lets someone reach this PC with a VNC viewer.",
+    "if_paused": "Remote access to this PC stops until it runs again.",
+    "match": {
+      "service": [
+        "tvnserver"
+      ],
+      "exe": [
+        "tvnserver.exe"
+      ]
+    }
+  },
+  {
+    "id": "tiktok",
+    "name": "TikTok",
+    "maker": "ByteDance",
+    "category": "media",
+    "tier": "safe",
+    "what": "The TikTok app, often preinstalled as a promotion.",
+    "if_paused": "It does not need to start with Windows.",
+    "bloat": true,
+    "if_removed": "Use TikTok in the browser, or install the app again from the Microsoft Store.",
+    "match": {
+      "package": [
+        "BytedancePte.Ltd.TikTok"
+      ]
+    }
+  },
+  {
+    "id": "translucenttb",
+    "name": "TranslucentTB",
+    "maker": "TranslucentTB project",
+    "category": "other",
+    "tier": "safe",
+    "what": "Makes the Windows taskbar transparent or blurred.",
+    "if_paused": "The taskbar looks normal until you open TranslucentTB.",
+    "match": {
+      "package": [
+        "28017CharlesMilette.TranslucentTB"
+      ],
+      "exe": [
+        "TranslucentTB.exe"
+      ]
+    }
+  },
+  {
+    "id": "trend-micro",
+    "name": "Trend Micro",
+    "maker": "Trend Micro",
+    "category": "security",
+    "tier": "critical",
+    "what": "Trend Micro security software for home PCs and its interface.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "Amsp"
+      ],
+      "exe": [
+        "uiSeAgnt.exe",
+        "coreServiceShell.exe",
+        "coreFrameworkHost.exe"
+      ]
+    }
+  },
+  {
+    "id": "trend-micro-apex-one",
+    "name": "Trend Micro Apex One",
+    "maker": "Trend Micro",
+    "category": "security",
+    "tier": "critical",
+    "what": "Trend Micro's business antivirus, managed by your organisation.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "ntrtscan",
+        "tmlisten"
+      ],
+      "exe": [
+        "PccNTMon.exe",
+        "NTRtScan.exe",
+        "TmListen.exe"
+      ]
+    }
+  },
+  {
+    "id": "tresorit",
+    "name": "Tresorit",
+    "maker": "Tresorit",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Encrypted cloud storage that keeps chosen folders in sync.",
+    "if_paused": "Files stop syncing until you open Tresorit.",
+    "match": {
+      "exe": [
+        "Tresorit.exe"
+      ]
+    }
+  },
+  {
+    "id": "twinkle-tray",
+    "name": "Twinkle Tray",
+    "maker": "Xander Frangos",
+    "category": "other",
+    "tier": "safe",
+    "what": "Adjusts the brightness of external monitors from the taskbar.",
+    "if_paused": "Monitor brightness stays as it is until you open Twinkle Tray.",
+    "match": {
+      "exe": [
+        "Twinkle Tray.exe"
+      ]
+    }
+  },
+  {
+    "id": "ubisoft-connect",
+    "name": "Ubisoft Connect",
+    "maker": "Ubisoft",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Ubisoft's game launcher.",
+    "if_paused": "It opens when you open it or start a Ubisoft game.",
+    "own_setting": "Ubisoft Connect > Settings > General > \"Launch Ubisoft Connect when computer starts\".",
+    "match": {
+      "exe": [
+        "UbisoftConnect.exe",
+        "upc.exe",
+        "UplayWebCore.exe"
+      ],
+      "run_value": [
+        "Ubisoft Game Launcher",
+        "Ubisoft Connect"
+      ]
+    }
+  },
+  {
+    "id": "ultraviewer",
+    "name": "UltraViewer",
+    "maker": "DucFabulous",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Remote control of this PC. The service allows connections when you are not at the PC.",
+    "if_paused": "Nobody can connect unattended. You can still open UltraViewer to get help.",
+    "match": {
+      "service": [
+        "UltraViewService"
+      ],
+      "exe": [
+        "UltraViewer_Service.exe",
+        "UltraViewer_Desktop.exe"
+      ]
+    }
+  },
+  {
+    "id": "ultravnc-server",
+    "name": "UltraVNC Server",
+    "maker": "UltraVNC",
+    "category": "remote",
+    "tier": "caution",
+    "what": "Free VNC server that lets someone reach this PC with a VNC viewer.",
+    "if_paused": "Remote access to this PC stops until it runs again.",
+    "match": {
+      "service": [
+        "uvnc_service"
+      ],
+      "exe": [
+        "winvnc.exe"
+      ]
+    }
+  },
+  {
+    "id": "unity-hub",
+    "name": "Unity Hub",
+    "maker": "Unity",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Installs Unity editor versions and opens Unity projects.",
+    "if_paused": "Unity Hub opens when you open it.",
+    "match": {
+      "exe": [
+        "Unity Hub.exe"
+      ]
+    }
+  },
+  {
+    "id": "utorrent",
+    "name": "µTorrent",
+    "maker": "BitTorrent Inc.",
+    "category": "media",
+    "tier": "safe",
+    "what": "A torrent client.",
+    "if_paused": "Downloads and seeding continue once you open it.",
+    "match": {
+      "exe": [
+        "uTorrent.exe",
+        "utweb.exe"
+      ],
+      "run_value": [
+        "uTorrent",
+        "ut_web"
+      ]
+    }
+  },
+  {
+    "id": "veeam-agent",
+    "name": "Veeam Agent for Windows",
+    "maker": "Veeam",
+    "category": "sync",
+    "tier": "caution",
+    "what": "Backs up this PC on a schedule to a disk, a network share or a backup server.",
+    "if_paused": "Scheduled backups don't run until it runs again.",
+    "match": {
+      "service": [
+        "VeeamEndpointBackupSvc"
+      ]
+    }
+  },
+  {
+    "id": "viber",
+    "name": "Viber",
+    "maker": "Rakuten Viber",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Viber messages and calls on your PC.",
+    "if_paused": "Viber opens when you open it; messages still reach your phone.",
+    "match": {
+      "exe": [
+        "Viber.exe"
+      ]
+    }
+  },
+  {
+    "id": "virtualbox",
+    "name": "VirtualBox system service",
+    "maker": "Oracle",
+    "category": "dev",
+    "tier": "safe",
+    "what": "VirtualBox's background service. It starts when VirtualBox or a virtual machine starts.",
+    "if_paused": "Leave it set to start on demand; VirtualBox starts it itself.",
+    "match": {
+      "service": [
+        "VBoxSDS"
+      ],
+      "exe": [
+        "VBoxSDS.exe",
+        "VBoxSVC.exe"
+      ]
+    }
+  },
+  {
+    "id": "visual-studio-background-download",
+    "name": "Visual Studio background download",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Downloads Visual Studio updates in the background so they install faster.",
+    "if_paused": "Updates download when you start them from the Visual Studio Installer.",
+    "match": {
+      "task": [
+        "\\Microsoft\\VisualStudio\\Updates\\BackgroundDownload"
+      ],
+      "exe": [
+        "BackgroundDownload.exe"
+      ],
+      "publisher": [
+        "Microsoft"
+      ]
+    }
+  },
+  {
+    "id": "visual-studio-collector",
+    "name": "Visual Studio Standard Collector",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Collects data for Visual Studio's profiler. It starts only when a profiling session asks for it.",
+    "if_paused": "Leave it on demand; profiling starts it when needed.",
+    "match": {
+      "service": [
+        "VSStandardCollectorService150"
+      ]
+    }
+  },
+  {
+    "id": "vivaldi-update-notifier",
+    "name": "Vivaldi Update Notifier",
+    "maker": "Vivaldi Technologies",
+    "category": "updater",
+    "tier": "caution",
+    "what": "Checks for new versions of the Vivaldi browser and tells you when one is ready.",
+    "if_paused": "Vivaldi still looks for updates when you open it. Browser updates fix security problems, so restart Vivaldi now and then.",
+    "own_setting": "Vivaldi > Settings > \"Notify About Updates\".",
+    "comes_back": true,
+    "match": {
+      "run_value": [
+        "Vivaldi Update Notifier"
+      ],
+      "exe": [
+        "update_notifier.exe"
+      ],
+      "publisher": [
+        "Vivaldi"
+      ]
+    }
+  },
+  {
+    "id": "vmware-workstation",
+    "name": "VMware Workstation services",
+    "maker": "Broadcom",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Networking, USB and authorisation services of VMware Workstation and Player.",
+    "if_paused": "Virtual machines need these: set them to start on demand rather than turning them off.",
+    "match": {
+      "service": [
+        "VMAuthdService",
+        "VMnetDHCP",
+        "VMware NAT Service",
+        "VMUSBArbService",
+        "VmwareAutostartService"
+      ],
+      "exe": [
+        "vmware-tray.exe",
+        "vmware-authd.exe",
+        "vmnetdhcp.exe",
+        "vmnat.exe",
+        "vmware-usbarbitrator64.exe"
+      ]
+    }
+  },
+  {
+    "id": "voicemeeter",
+    "name": "Voicemeeter",
+    "maker": "VB-Audio",
+    "category": "media",
+    "tier": "caution",
+    "what": "Virtual audio mixer that routes sound between apps, microphones and speakers.",
+    "if_paused": "Apps and microphones set to use Voicemeeter go silent until you open it.",
+    "match": {
+      "exe": [
+        "voicemeeter*.exe"
+      ]
+    }
+  },
+  {
+    "id": "wacom-tablet",
+    "name": "Wacom tablet driver",
+    "maker": "Wacom",
+    "category": "peripheral",
+    "tier": "critical",
+    "what": "The driver service of Wacom pen tablets: pen pressure, buttons and the tablet's settings.",
+    "if_paused": "The pen loses pressure sensitivity and its buttons. Leave it on if you use a Wacom tablet.",
+    "match": {
+      "service": [
+        "WTabletServicePro",
+        "WTabletServiceCon",
+        "WtabletServiceISD"
+      ],
+      "exe": [
+        "WTabletServicePro.exe",
+        "Wacom_Tablet.exe",
+        "WacomHost.exe"
+      ]
+    }
+  },
+  {
+    "id": "wallpaper-engine",
+    "name": "Wallpaper Engine",
+    "maker": "Wallpaper Engine Team",
+    "category": "other",
+    "tier": "safe",
+    "what": "Animated desktop wallpapers, sold on Steam.",
+    "if_paused": "Your desktop shows a still wallpaper until you open Wallpaper Engine.",
+    "own_setting": "Wallpaper Engine > Settings > General > \"Start with Windows\".",
+    "match": {
+      "service": [
+        "Wallpaper Engine*"
+      ],
+      "exe": [
+        "wallpaper32.exe",
+        "wallpaper64.exe",
+        "wallpaperservice32_c.exe"
+      ]
+    }
+  },
+  {
+    "id": "waves-maxxaudio",
+    "name": "Waves MaxxAudio",
+    "maker": "Waves Audio",
+    "category": "hardware",
+    "tier": "caution",
+    "what": "Sound effects and microphone settings on many Dell laptops.",
+    "if_paused": "Sound works but may sound flatter; headset detection prompts may stop.",
+    "match": {
+      "service": [
+        "WavesSysSvc"
+      ],
+      "exe": [
+        "WavesSvc64.exe",
+        "WavesSysSvc64.exe",
+        "MaxxAudioPro.exe"
+      ]
+    }
+  },
+  {
+    "id": "webex",
+    "name": "Webex",
+    "maker": "Cisco",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Cisco's app for meetings, calls and team chat.",
+    "if_paused": "Webex opens when you open it or join a meeting. Until then you won't get its messages or calls.",
+    "own_setting": "In Webex's settings, turn off \"Start Webex when my computer starts\".",
+    "match": {
+      "exe": [
+        "CiscoCollabHost.exe"
+      ],
+      "run_value": [
+        "CiscoSpark"
+      ]
+    }
+  },
+  {
+    "id": "webroot",
+    "name": "Webroot SecureAnywhere",
+    "maker": "OpenText",
+    "category": "security",
+    "tier": "critical",
+    "what": "Webroot antivirus and its services.",
+    "if_paused": "Your antivirus would not run or warn you. Leave it on.",
+    "match": {
+      "service": [
+        "WRSVC",
+        "WRCoreService",
+        "WRSkyClient"
+      ],
+      "exe": [
+        "WRSA.exe"
+      ]
+    }
+  },
+  {
+    "id": "wechat",
+    "name": "WeChat",
+    "maker": "Tencent",
+    "category": "chat",
+    "tier": "safe",
+    "what": "WeChat messages on your PC.",
+    "if_paused": "WeChat opens when you open it; messages still reach your phone.",
+    "match": {
+      "exe": [
+        "WeChat.exe",
+        "Weixin.exe"
+      ]
+    }
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "maker": "Meta",
+    "category": "chat",
+    "tier": "safe",
+    "what": "WhatsApp messages on your PC.",
+    "if_paused": "WhatsApp opens when you open it; messages still reach your phone.",
+    "own_setting": "WhatsApp > Settings > General > \"Start WhatsApp at login\".",
+    "match": {
+      "package": [
+        "5319275A.WhatsAppDesktop"
+      ],
+      "exe": [
+        "WhatsApp.exe",
+        "WhatsApp.Root.exe"
+      ]
+    }
+  },
+  {
+    "id": "wildtangent-games",
+    "name": "WildTangent Games",
+    "maker": "WildTangent",
+    "category": "media",
+    "tier": "safe",
+    "what": "A game store and trial games some PC makers preinstall.",
+    "if_paused": "Its helper starts only when a game asks for it.",
+    "bloat": true,
+    "if_removed": "The trial games and the WildTangent app are gone; games you bought can be downloaded again from WildTangent.",
+    "match": {
+      "app": [
+        "WildTangent Games*"
+      ],
+      "service": [
+        "GameConsoleService"
+      ]
+    }
+  },
+  {
+    "id": "windows-security-icon",
+    "name": "Windows Security notification icon",
+    "maker": "Microsoft",
+    "category": "security",
+    "tier": "critical",
+    "what": "The Windows Security shield in the taskbar: it tells you when your protection needs attention.",
+    "if_paused": "Protection keeps running, but you would miss warnings about it. Leave it on.",
+    "match": {
+      "exe": [
+        "SecurityHealthSystray.exe"
+      ],
+      "run_value": [
+        "SecurityHealth"
+      ]
+    }
+  },
+  {
+    "id": "windows-security-service",
+    "name": "Windows Security Service",
+    "maker": "Microsoft",
+    "category": "security",
+    "tier": "critical",
+    "what": "Keeps track of your antivirus, firewall and other protection and reports their state to the Windows Security app.",
+    "if_paused": "Windows Security could no longer tell you when protection needs attention. Leave it on.",
+    "match": {
+      "service": [
+        "SecurityHealthService"
+      ],
+      "exe": [
+        "SecurityHealthService.exe"
+      ]
+    }
+  },
+  {
+    "id": "windows-terminal",
+    "name": "Windows Terminal",
+    "maker": "Microsoft",
+    "category": "system",
+    "tier": "safe",
+    "what": "Windows' command line app; it can be set to start at sign-in.",
+    "if_paused": "Terminal opens when you open it.",
+    "match": {
+      "package": [
+        "Microsoft.WindowsTerminal"
+      ]
+    }
+  },
+  {
+    "id": "windscribe",
+    "name": "Windscribe",
+    "maker": "Windscribe",
+    "category": "security",
+    "tier": "caution",
+    "what": "VPN client and its background service.",
+    "if_paused": "The VPN connects only after you open Windscribe. If you rely on it always being on, leave it.",
+    "match": {
+      "service": [
+        "WindscribeService"
+      ],
+      "exe": [
+        "Windscribe.exe",
+        "WindscribeService.exe"
+      ]
+    }
+  },
+  {
+    "id": "winfsp",
+    "name": "WinFsp",
+    "maker": "Navimatics",
+    "category": "other",
+    "tier": "caution",
+    "what": "A driver that lets other programs show remote or encrypted storage as a drive, for example rclone or SSHFS-Win.",
+    "if_paused": "Drives that rely on WinFsp may not appear until it runs.",
+    "match": {
+      "service": [
+        "WinFsp.Launcher"
+      ]
+    }
+  },
+  {
+    "id": "winrar-menu",
+    "name": "WinRAR right-click menu",
+    "maker": "win.rar GmbH",
+    "category": "other",
+    "tier": "safe",
+    "what": "The WinRAR entries in Explorer's right-click menu.",
+    "if_paused": "The WinRAR entries disappear from the right-click menu; WinRAR itself still opens archives.",
+    "match": {
+      "exe": [
+        "rarext.dll",
+        "RarExt64.dll",
+        "RarExt32.dll"
+      ]
+    }
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "maker": "WireGuard",
+    "category": "security",
+    "tier": "caution",
+    "what": "The WireGuard VPN app. Each active tunnel runs as its own service.",
+    "if_paused": "Tunnels set to start with Windows don't connect until you open WireGuard.",
+    "match": {
+      "service": [
+        "WireGuardManager",
+        "WireGuardTunnel$*"
+      ],
+      "exe": [
+        "wireguard.exe"
+      ]
+    }
+  },
+  {
+    "id": "wsl-service",
+    "name": "Windows Subsystem for Linux service",
+    "maker": "Microsoft",
+    "category": "dev",
+    "tier": "caution",
+    "what": "Runs Linux distributions on Windows and the small virtual machine they use. It starts when you open a Linux shell or a tool that uses WSL, such as Docker Desktop.",
+    "if_paused": "Linux distributions and the tools that rely on WSL don't start. Leave it set to start on demand.",
+    "match": {
+      "service": [
+        "WSLService"
+      ],
+      "exe": [
+        "wslservice.exe"
+      ]
+    }
+  },
+  {
+    "id": "xampp-control",
+    "name": "XAMPP Control Panel",
+    "maker": "Apache Friends",
+    "category": "dev",
+    "tier": "safe",
+    "what": "Control panel to start and stop the Apache, MySQL and other servers of XAMPP.",
+    "if_paused": "The control panel opens when you open it. Servers set to run as services keep running.",
+    "match": {
+      "exe": [
+        "xampp-control.exe"
+      ]
+    }
+  },
+  {
+    "id": "xbox-app",
+    "name": "Xbox app",
+    "maker": "Microsoft",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "Microsoft's PC game store, Game Pass and friends list.",
+    "if_paused": "It opens when you open it or start a Game Pass game.",
+    "match": {
+      "package": [
+        "Microsoft.GamingApp"
+      ],
+      "exe": [
+        "XboxPcApp.exe",
+        "XboxPcTray.exe"
+      ]
+    }
+  },
+  {
+    "id": "xbox-game-bar",
+    "name": "Xbox Game Bar",
+    "maker": "Microsoft",
+    "category": "launcher",
+    "tier": "safe",
+    "what": "The overlay you open with Win+G: screen recording, clips, chat and performance widgets.",
+    "if_paused": "Background recording of game clips stops. Games run the same.",
+    "match": {
+      "package": [
+        "Microsoft.XboxGamingOverlay"
+      ]
+    }
+  },
+  {
+    "id": "xbox-gaming-services",
+    "name": "Gaming Services",
+    "maker": "Microsoft",
+    "category": "launcher",
+    "tier": "caution",
+    "what": "Installs, updates and runs games from the Xbox app and Game Pass, and handles their cloud saves.",
+    "if_paused": "Xbox app and Game Pass games may not install, update or start. Leave it on if you play them.",
+    "match": {
+      "package": [
+        "Microsoft.GamingServices"
+      ],
+      "service": [
+        "GamingServices",
+        "GamingServicesNet"
+      ],
+      "exe": [
+        "GamingServices.exe",
+        "GamingServicesNet.exe"
+      ]
+    }
+  },
+  {
+    "id": "zerotier",
+    "name": "ZeroTier One",
+    "maker": "ZeroTier",
+    "category": "security",
+    "tier": "caution",
+    "what": "Connects this PC to a private ZeroTier network, often used for remote access or LAN games.",
+    "if_paused": "Devices on your ZeroTier network can't reach this PC until it runs.",
+    "match": {
+      "service": [
+        "ZeroTierOneService"
+      ],
+      "exe": [
+        "zerotier-one_x64.exe",
+        "zerotier-one_x86.exe",
+        "zerotier_desktop_ui.exe"
+      ]
+    }
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom",
+    "maker": "Zoom",
+    "category": "chat",
+    "tier": "safe",
+    "what": "Video meetings.",
+    "if_paused": "Meeting links still open Zoom. It just isn't waiting in the tray.",
+    "own_setting": "Zoom > Settings > General > \"Start Zoom when I start Windows\".",
+    "match": {
+      "exe": [
+        "Zoom.exe",
+        "ZoomOutlookIMPlugin.exe"
+      ],
+      "run_value": [
+        "ZoomOutlookIMPlugin"
+      ]
+    }
+  },
+  {
+    "id": "zscaler",
+    "name": "Zscaler Client Connector",
+    "maker": "Zscaler",
+    "category": "security",
+    "tier": "critical",
+    "what": "Connects this work PC to your organisation's protected internet and company apps.",
+    "if_paused": "Company apps and sometimes the internet may be unreachable, and protection would stop. Leave it on.",
+    "match": {
+      "service": [
+        "ZSAService"
+      ],
+      "exe": [
+        "ZSATray.exe",
+        "ZSAService.exe"
+      ]
+    }
+  }
+]

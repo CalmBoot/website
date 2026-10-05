@@ -1,0 +1,306 @@
+---
+// /library/<id>/: one item of the knowledge base, answering the two questions
+// people search for: what is it, and is it safe to pause?
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import { APP_NAME, ISSUES, KB_SOURCE, SITE } from "../site";
+import { KB, CATEGORY_LABEL, MATCH_LABELS, TIERS, type KbItem } from "../data/kb";
+
+interface Props {
+  item: KbItem;
+}
+const { item } = Astro.props;
+const tier = TIERS[item.tier];
+const category = CATEGORY_LABEL[item.category];
+
+// The short answer to "is it safe to pause?", from the tier.
+const verdict = {
+  safe: `Yes. ${item.name} is safe to pause.`,
+  caution: `With care. You can pause ${item.name}; read what changes first.`,
+  critical: `No. ${item.name} is System critical: leave it running.`,
+}[item.tier];
+
+const ids = MATCH_LABELS.filter(([k]) => item.match?.[k]?.length).map(([k, label, hint]) => ({
+  label,
+  hint,
+  values: item.match![k]!,
+}));
+
+// Others of the same category, as a way on.
+const related = KB.filter((i) => i.category === item.category && i.id !== item.id)
+  .sort((a, b) => a.name.localeCompare(b.name, "en"))
+  .slice(0, 6);
+
+const title = `What is ${item.name}?`;
+// A search result shows about 160 characters: cut at a word, not inside one.
+const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,.;:]$/, "") + "…");
+const description = clip(`${item.what} Safe to pause? ${verdict}`, 200);
+const pausedAnswer = `${verdict} ${item.if_paused}${item.own_setting ? ` Its own setting: ${item.own_setting}` : ""}`;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      { "@type": "Question", name: title, acceptedAnswer: { "@type": "Answer", text: item.what } },
+      { "@type": "Question", name: `Is ${item.name} safe to pause?`, acceptedAnswer: { "@type": "Answer", text: pausedAnswer } },
+    ],
+    url: `${SITE}/library/${item.id}/`,
+  },
+];
+---
+<Base
+  title={`${title} Is it safe to pause?`}
+  description={description}
+  crumbs={[["Startup library", "/library/"], [item.name, `/library/${item.id}/`]]}
+  jsonLd={jsonLd}
+>
+  <PageHead title={title} crumbs={[["library", "/library/"], [item.id, `/library/${item.id}/`]]}>
+    <div class="tags">
+      <span class:list={["badge", item.tier]}>{tier.label}</span>
+      <span class="tag">by {item.maker}</span>
+      <a class="tag" href={`/library/#${item.category}`}>{category}</a>
+      {item.comes_back && <span class="tag"><Icon name="repeat" size={14} />Known to come back after updates</span>}
+      {item.bloat && <span class="tag">Often preinstalled</span>}
+    </div>
+  </PageHead>
+
+  <div class="wrap page">
+    <article class="prose">
+      <h2>What it does</h2>
+      <p>{item.what}</p>
+
+      <h2>Is it safe to pause?</h2>
+      <p class:list={["verdict", item.tier]}><strong>{verdict}</strong></p>
+      <p>{tier.meaning}</p>
+
+      <h2>What happens if you pause it</h2>
+      <p>{item.if_paused}</p>
+
+      {item.own_setting && (
+        <>
+          <h2>Its own setting</h2>
+          <p>
+            {item.name} has a setting of its own for this. If it keeps starting after you paused it, turn it off there
+            too:
+          </p>
+          <p class="setting">{item.own_setting}</p>
+        </>
+      )}
+
+      {item.if_removed && (
+        <>
+          <h2>If you uninstall it</h2>
+          <p>{item.if_removed}</p>
+          {item.bloat && (
+            <p>
+              It often comes preinstalled on new PCs. {APP_NAME} marks it in the Apps view, so you can remove it with the
+              rest in one go.
+            </p>
+          )}
+        </>
+      )}
+
+      {item.comes_back && (
+        <>
+          <h2>Known to come back</h2>
+          <p>
+            {item.name} tends to put itself back after an update or a repair, even when you paused it. {APP_NAME} notices
+            when that happens and offers to pause it again.
+          </p>
+        </>
+      )}
+
+      {item.tier === "critical" && (
+        <>
+          <h2>Why {APP_NAME} won't pause it</h2>
+          <p>
+            Items marked System critical keep your PC secure or keep your keyboard, mouse, display or sound working. {APP_NAME}
+            shows them so that you know what they are, but the main list does not let you pause them.
+          </p>
+        </>
+      )}
+
+      {ids.length > 0 && (
+        <>
+          <h2>How to recognise it</h2>
+          <p>
+            {APP_NAME} recognises {item.name} by these names. They are what Windows' own tools (Task Scheduler, Services,
+            the registry) show. An asterisk stands for any text, such as a version number, and capitals do not matter.
+          </p>
+          <dl class="facts ids">
+            {ids.map((x) => (
+              <div>
+                <dt>{x.label}</dt>
+                <dd>
+                  <ul>{x.values.map((v) => <li><code>{v}</code></li>)}</ul>
+                  <span class="hint">{x.hint}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </article>
+
+    <aside class="side">
+      <div class="card how">
+        <h2>Pause it with {APP_NAME}</h2>
+        <p>
+          {APP_NAME} finds {item.name} wherever it starts from, pauses it the way Windows itself does and keeps the
+          previous state, so one click brings it back.
+        </p>
+        <DownloadButton small />
+      </div>
+      {related.length > 0 && (
+        <nav class="related" aria-labelledby="related-h">
+          <h2 id="related-h">More in {category}</h2>
+          <ul>
+            {related.map((r) => (
+              <li><a href={`/library/${r.id}/`}>{r.name}</a> <span class:list={["badge", r.tier]}>{TIERS[r.tier].short}</span></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <p class="fix">
+        Wrong or out of date? This page comes from the app's <a href={KB_SOURCE}>knowledge base</a>:
+        <a href={ISSUES}>tell us</a>, or send a pull request.
+      </p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 24px;
+  }
+  .tags .badge {
+    font-size: 0.86rem;
+    padding: 5px 14px 5px 11px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  a.tag:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: 48px 72px;
+    align-items: start;
+  }
+  .verdict {
+    padding: 14px 18px;
+    border-left: 3px solid var(--c, var(--neutral));
+    border-radius: 0 10px 10px 0;
+    background: color-mix(in srgb, var(--c, var(--neutral)) 9%, transparent);
+  }
+  .verdict.safe {
+    --c: var(--safe);
+  }
+  .verdict.caution {
+    --c: var(--caution);
+  }
+  .verdict.critical {
+    --c: var(--critical);
+  }
+  .setting {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text) !important;
+  }
+  .ids ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ids li {
+    margin: 0;
+  }
+  .ids div {
+    grid-template-columns: 150px 1fr;
+  }
+  .ids dt {
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.84rem;
+    color: var(--dim);
+  }
+  .side {
+    position: sticky;
+    top: 100px;
+    display: grid;
+    gap: 28px;
+  }
+  .how {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding: 26px;
+  }
+  .how h2,
+  .related h2 {
+    font-size: 1.25rem;
+  }
+  .how p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .related ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .related li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fix {
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+  @media (max-width: 900px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .ids div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
