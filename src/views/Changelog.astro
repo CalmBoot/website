@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { RELEASES } from "../data/changelog";
+import { APP_NAME, SOURCE } from "../site";
+---
+<Base title="Changelog" description={`What each version of ${APP_NAME} brought, newest first.`}>
+  <PageHead title="Changelog." crumbs={[["changelog", "/changelog/"]]} lead={`What each version of ${APP_NAME} brought, newest first. What comes next is on the features page.`} />
+  <div class="wrap list">
+    {RELEASES.map((r) => (
+      <section class="rel-entry" id={`v${r.version}`} aria-labelledby={`v${r.version}-h`}>
+        <div class="when">
+          <h2 id={`v${r.version}-h`}>{r.version}</h2>
+          <span class:list={["mono", { dev: !r.date }]}>{r.date || "in development"}</span>
+        </div>
+        <div class="what">
+          <p class="summary">{r.summary}</p>
+          <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </section>
+    ))}
+    <p class="muted more">Every commit is on <a href={SOURCE}>GitHub</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 48px;
+  }
+  .rel-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 16px 64px;
+  }
+  .when {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .when h2 {
+    font: 500 2rem/1 var(--mono);
+  }
+  .when span {
+    font-size: 0.86rem;
+    color: var(--dim);
+  }
+  .when .dev {
+    justify-self: start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--caution) var(--chip-ink), var(--text));
+    background: color-mix(in srgb, var(--caution) 13%, transparent);
+  }
+  .summary {
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .what ul {
+    margin: 14px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+  }
+  .what li {
+    margin: 6px 0;
+  }
+  @media (max-width: 760px) {
+    .rel-entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

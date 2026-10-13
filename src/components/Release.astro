@@ -1,0 +1,13 @@
+---
+// A release label: "In 0.1" for what the first release has, "Coming in 0.x"
+// for what PRODUCT.md (in the app repository) plans for a later one, and
+// "Planned" for what it describes without a release yet.
+interface Props {
+  /** "0.1", "0.2"..., or "planned". */
+  in: string;
+}
+const v = Astro.props.in;
+const now = v === "0.1";
+const text = v === "planned" ? "Planned" : now ? `In ${v}` : `Coming in ${v}`;
+---
+<span class:list={["rel", { now }]}>{text}</span>
