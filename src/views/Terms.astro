@@ -1,0 +1,74 @@
+---
+// Keep in step with the terms the installer shows (TERMS.txt in the app
+// repository, once it exists).
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { APP_NAME, COMPANY, SOURCE } from "../site";
+---
+<Base title="Terms of use" description={`How ${APP_NAME} is meant to be used, and what is and is not promised.`}>
+  <PageHead
+    title="Terms of use."
+    crumbs={[["terms", "/terms/"]]}
+    lead={`${APP_NAME} changes only what you choose, and records how to undo it. These terms say what we promise and what we do not. Version 1, 17 December 2026.`}
+  />
+  <div class="wrap"><article class="prose">
+    <p>
+      {APP_NAME} is free software published by {COMPANY.name}, Romania. You may use, copy, change and share it under the
+      <a href={`${SOURCE}/blob/main/LICENSE`}>GNU Affero General Public License</a>, version 3 or later. These terms explain
+      how {APP_NAME} is meant to be used and what we do and do not promise. They take nothing away from the rights the license
+      gives you; where the two differ, the license decides.
+    </p>
+
+    <h2>1. You decide what changes</h2>
+    <p>
+      {APP_NAME} changes nothing on its own. It pauses, delays or restores an item only when you ask, and records the state
+      before the change so that you can undo it. The optional Guard, when you switch it on, acts only on items you told it
+      to keep paused. Uninstalling an app runs that app's own uninstaller; leftovers you choose to remove are moved to a
+      quarantine first.
+    </p>
+
+    <h2>2. Explanations are guidance, not a guarantee</h2>
+    <p>
+      The knowledge base describes what an item usually is and what pausing it usually changes. It cannot know every
+      program, every version or how you use your PC. An item described as safe to pause can still matter to you, and an
+      item it does not know may be important. When unsure, leave it, or pause it and watch: every pause can be undone.
+    </p>
+
+    <h2>3. Measurements come from Windows</h2>
+    <p>
+      Boot times, memory and processor time are what Windows reports. They vary from boot to boot, and a change in one
+      boot is not a promise for the next.
+    </p>
+
+    <h2>4. Keep backups</h2>
+    <p>
+      Changes to how Windows starts are your decision and your responsibility. Keep a backup of anything you cannot afford
+      to lose, and a way to restore Windows, as with any tool that changes system settings.
+    </p>
+
+    <h2>5. No warranty</h2>
+    <p>
+      {APP_NAME} is provided "as is", without warranty of any kind, express or implied, including fitness for a particular
+      purpose, as sections 15 and 16 of the license state.
+    </p>
+
+    <h2>6. Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by applicable law, {COMPANY.name} is not liable for any loss or damage arising from the
+      use of {APP_NAME} or from being unable to use it, including programs or features that stop working because of a change
+      you chose to make, and loss of time, use or profit. Nothing in these terms limits liability that the law does not
+      allow to be limited, such as liability for intent or gross negligence, or rights that consumers have by law.
+    </p>
+
+    <h2>7. Privacy</h2>
+    <p>
+      {APP_NAME} works on your PC and makes no network requests of its own. Details: <a href="/privacy/">Privacy</a>.
+    </p>
+
+    <h2>8. Changes, law and contact</h2>
+    <p>
+      We may update these terms with a new version of {APP_NAME}; the version you install comes with its own copy. These
+      terms are governed by Romanian law. Questions: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+    </p>
+  </article></div>
+</Base>

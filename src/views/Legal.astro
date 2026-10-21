@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { APP_NAME, COMPANY, SOURCE } from "../site";
+---
+<Base title="Legal notice" description={`The company that publishes ${APP_NAME}.`}>
+  <PageHead title="Legal notice." crumbs={[["legal", "/legal/"]]} lead={`${APP_NAME} and this website are published by the company below.`} />
+  <div class="wrap"><article class="prose">
+    <dl class="facts">
+      <div><dt>Company</dt><dd>{COMPANY.name}</dd></div>
+      <div><dt>Registered office</dt><dd>{COMPANY.address}</dd></div>
+      <div><dt>Trade Register number</dt><dd>{COMPANY.register}</dd></div>
+      <div><dt>EUID</dt><dd>{COMPANY.euid}</dd></div>
+      <div><dt>VAT and tax code</dt><dd>{COMPANY.vat}</dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+      <div><dt>Web</dt><dd><a href={COMPANY.site}>softwarehive.ro</a></dd></div>
+    </dl>
+    <h2>What is offered</h2>
+    <p>{APP_NAME} is free software for Windows, complete without payment. This site sells nothing.</p>
+    <h2>License</h2>
+    <p>
+      {APP_NAME} is open source under the GNU Affero General Public License, version 3 or later. The source code is at
+      <a href={SOURCE}>github.com/CalmBoot/calmboot</a>. The name and the logo belong to {COMPANY.name}.
+    </p>
+    <h2>Trademarks</h2>
+    <p>
+      Microsoft, Windows, OneDrive, Teams and Edge are trademarks of Microsoft Corporation. Adobe, Acrobat, Google, Chrome,
+      Spotify, Logitech and the other product names mentioned on this site belong to their owners. {APP_NAME} is not
+      affiliated with these companies; their products are named only to say what they install and how to recognise it.
+    </p>
+  </article></div>
+</Base>

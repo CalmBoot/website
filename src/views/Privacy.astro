@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { APP_NAME, COMPANY, SITE } from "../site";
+---
+<Base title="Privacy" description={`What ${APP_NAME} and this site keep about you: nothing. The app makes no network requests at all.`}>
+  <PageHead
+    title="Privacy."
+    crumbs={[["privacy", "/privacy/"]]}
+    lead={`In short: ${APP_NAME} makes no network requests, has no account and doesn't track you, and this site uses no cookies.`}
+  />
+  <div class="wrap"><article class="prose">
+    <h2>The app</h2>
+    <ul>
+      <li>{APP_NAME} makes <strong>no network requests</strong> of its own. No telemetry, no usage statistics, no crash reports, no account and no update check.</li>
+      <li>
+        <strong>Check for updates</strong> does not connect to anything: it opens <code>{SITE}/download/</code> in your
+        default browser, where you can see whether a newer version exists. What your browser sends to this site then is
+        described below.
+      </li>
+      <li>What starts on your PC, the explanations, the measurements, your history of changes and your settings all stay on your PC. The knowledge base is built into the app; looking an item up sends nothing anywhere.</li>
+      <li>Reports you export are files on your PC. Whom you send them to is up to you.</li>
+      <li>On Windows 10 PCs without WebView2, the installer downloads it from Microsoft. Updates of WebView2 itself are handled by Windows.</li>
+    </ul>
+    <h2>This site</h2>
+    <ul>
+      <li>No cookies, no traffic statistics, no advertising, nothing loaded from other sites. The fonts are hosted here.</li>
+      <li>The server keeps no access logs with IP addresses.</li>
+      <li>The startup library's filter runs in your browser; what you type in it is not sent anywhere.</li>
+      <li>Links to other sites (GitHub, the articles we cite) are ordinary links: those sites have their own privacy policies.</li>
+    </ul>
+    <h2>Who is responsible</h2>
+    <p>
+      {COMPANY.name}, {COMPANY.address}. For any question about personal data, write to
+      <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. You have the rights the GDPR gives you (access, erasure, a
+      complaint to the data protection authority), although in practice we hold no data about you.
+    </p>
+  </article></div>
+</Base>
