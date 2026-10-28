@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Horizon from "../components/Horizon.astro";
+
+// The main pages, as a way on.
+const pages = [
+  { href: "/features/", icon: "list", label: "Features" },
+  { href: "/library/", icon: "book", label: "Startup library" },
+  { href: "/download/", icon: "download", label: "Download" },
+  { href: "/faq/", icon: "question", label: "Questions and answers" },
+];
+---
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <span class="code mono">404 · paused, or never started</span>
+      <h1>This page doesn't exist.</h1>
+      <p class="lead">It may have moved, or the link has a typo. Looking for a program? Try the startup library.</p>
+      <div class="go">
+        <a class="btn btn-primary btn-lg" href="/">Home page</a>
+        <a class="btn btn-line btn-lg" href="/library/">Startup library</a>
+      </div>
+      <Horizon />
+      <ul class="pop">
+        {pages.map((p) => (
+          <li><a class="card" href={p.href}><Icon name={p.icon} size={20} />{p.label}<span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding: clamp(72px, 10vw, 140px) 0 120px;
+    background: linear-gradient(to bottom, var(--sky), var(--bg) 60%);
+  }
+  .nf .wrap {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .code {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface-2);
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pop {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pop a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .pop a:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+  .pop :global(svg) {
+    color: var(--sea);
+  }
+  .pop span {
+    margin-left: auto;
+    color: var(--dim);
+  }
+  @media (max-width: 800px) {
+    .pop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .pop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
