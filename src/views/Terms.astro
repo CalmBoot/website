@@ -1,6 +1,6 @@
 ---
 // Keep in step with the terms the installer shows (TERMS.txt in the app
-// repository, once it exists).
+// repository): the same sections, the same promises.
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import { APP_NAME, COMPANY, SOURCE } from "../site";
@@ -13,62 +13,93 @@ import { APP_NAME, COMPANY, SOURCE } from "../site";
   />
   <div class="wrap"><article class="prose">
     <p>
-      {APP_NAME} is free software published by {COMPANY.name}, Romania. You may use, copy, change and share it under the
-      <a href={`${SOURCE}/blob/main/LICENSE`}>GNU Affero General Public License</a>, version 3 or later. These terms explain
-      how {APP_NAME} is meant to be used and what we do and do not promise. They take nothing away from the rights the license
-      gives you; where the two differ, the license decides.
+      {APP_NAME} is free software published by {COMPANY.name}, Romania ("we"). You may use, copy, change and share it under
+      the <a href={`${SOURCE}/blob/main/LICENSE`}>GNU Affero General Public License</a>, version 3 or later. These terms
+      explain how {APP_NAME} is meant to be used and what we do and do not promise. They take nothing away from the rights
+      the license gives you; where the two differ, the license decides. By installing or using {APP_NAME} you accept these
+      terms.
     </p>
 
     <h2>1. You decide what changes</h2>
     <p>
-      {APP_NAME} changes nothing on its own. It pauses, delays or restores an item only when you ask, and records the state
-      before the change so that you can undo it. The optional Guard, when you switch it on, acts only on items you told it
-      to keep paused. Uninstalling an app runs that app's own uninstaller; leftovers you choose to remove are moved to a
-      quarantine first.
+      {APP_NAME} changes nothing on its own. It pauses, delays or turns on a startup item, service, scheduled task or
+      right-click menu entry only when you ask, and records the exact state before each change so that you can undo it.
+      The optional Startup Guard, when you switch it on, acts only on items you told it to keep paused. Uninstalling an app
+      runs that app's own uninstaller, or removes a Store app through Windows. Leftovers you choose to remove are moved to a
+      quarantine, from which you can restore them for 30 days; after that they are deleted permanently.
     </p>
 
     <h2>2. Explanations are guidance, not a guarantee</h2>
     <p>
-      The knowledge base describes what an item usually is and what pausing it usually changes. It cannot know every
-      program, every version or how you use your PC. An item described as safe to pause can still matter to you, and an
-      item it does not know may be important. When unsure, leave it, or pause it and watch: every pause can be undone.
+      The knowledge base, and the way {APP_NAME} recognises items it does not name (by product folder, maker or role),
+      describe what an item usually is and what pausing or removing it usually changes. They cannot know every program,
+      every version or how you use your PC, and they can be incomplete, out of date or wrong. Labels such as "Safe to
+      pause", "Caution", "System critical", "Not used for 6 months" and "Often preinstalled" are guidance, not a promise or
+      a judgment of any product. When unsure, leave an item as it is, or pause it and watch: a pause can be undone.
     </p>
 
-    <h2>3. Measurements come from Windows</h2>
+    <h2>3. System changes and administrator rights</h2>
     <p>
-      Boot times, memory and processor time are what Windows reports. They vary from boot to boot, and a change in one
-      boot is not a promise for the next.
+      Some changes need Administrator rights, which Windows asks you to grant. Pausing a service or a task can affect
+      security software, drivers, hardware features, backups, synchronisation and updates. Undo puts back what {APP_NAME}
+      recorded; it cannot undo what happened in the meantime, such as a missed update, backup or sync, or changes that
+      other programs or Windows made after yours. Use {APP_NAME} only on computers that you own or are allowed to
+      administer.
     </p>
 
-    <h2>4. Keep backups</h2>
+    <h2>4. Other companies' software</h2>
     <p>
-      Changes to how Windows starts are your decision and your responsibility. Keep a backup of anything you cannot afford
-      to lose, and a way to restore Windows, as with any tool that changes system settings.
+      The programs {APP_NAME} lists, explains, pauses or uninstalls are made by their own publishers. An uninstaller that
+      {APP_NAME} starts is that publisher's program, and what it does is outside our control. Names and trademarks of other
+      companies and products belong to their owners; mentioning them describes what is installed on your PC and implies no
+      affiliation with or endorsement by them.
     </p>
 
-    <h2>5. No warranty</h2>
+    <h2>5. Measurements come from Windows</h2>
     <p>
-      {APP_NAME} is provided "as is", without warranty of any kind, express or implied, including fitness for a particular
-      purpose, as sections 15 and 16 of the license state.
+      Start-up times, memory, processor and disk use are what Windows reports. They vary from one start to the next, and an
+      improvement after a change is not a promise for later starts.
     </p>
 
-    <h2>6. Limitation of liability</h2>
+    <h2>6. Keep backups</h2>
     <p>
-      To the fullest extent permitted by applicable law, {COMPANY.name} is not liable for any loss or damage arising from the
-      use of {APP_NAME} or from being unable to use it, including programs or features that stop working because of a change
-      you chose to make, and loss of time, use or profit. Nothing in these terms limits liability that the law does not
-      allow to be limited, such as liability for intent or gross negligence, or rights that consumers have by law.
+      Changes to how Windows starts and the removal of apps are your decision and your responsibility. Keep a backup of
+      anything you cannot afford to lose, and a way to restore Windows (for example a restore point or a system image),
+      before you make larger changes, as with any tool that changes system settings.
     </p>
 
-    <h2>7. Privacy</h2>
+    <h2>7. No warranty</h2>
     <p>
-      {APP_NAME} works on your PC and sends nothing about it anywhere; its only request is an optional daily version check. Details: <a href="/privacy/">Privacy</a>.
+      {APP_NAME} is provided "as is" and "as available", without warranty of any kind, express or implied, including
+      merchantability, fitness for a particular purpose and non-infringement, as sections 15 and 16 of the license state. We
+      do not promise that it is free of errors, that it suits your purpose, or that it will keep working with future
+      versions of Windows or of other software.
     </p>
 
-    <h2>8. Changes, law and contact</h2>
+    <h2>8. Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by applicable law, {COMPANY.name} and the people who work on {APP_NAME} are not liable
+      for any loss or damage arising from the use of {APP_NAME} or from being unable to use it, whether direct or indirect,
+      including programs, devices or features that stop working because of a change you chose to make, the loss or
+      corruption of data, and loss of time, use, revenue or profit. {APP_NAME} is given away free of charge; where the law
+      allows liability to be capped, it is capped at the amount you paid for {APP_NAME}, which is nothing. Nothing in these
+      terms limits liability that the law does not allow to be limited, such as liability for intent or gross negligence, or
+      for death or personal injury, and nothing takes away rights that consumers have by law.
+    </p>
+
+    <h2>9. Privacy</h2>
+    <p>
+      {APP_NAME} works on your PC. What it finds, its history of changes, the quarantine and its settings stay there. It
+      sends nothing about your PC anywhere; its only request is a daily check for a new version, which carries only its
+      version number and which you can turn off in Settings. Details: <a href="/privacy/">Privacy</a>.
+    </p>
+
+    <h2>10. Changes, law and contact</h2>
     <p>
       We may update these terms with a new version of {APP_NAME}; the version you install comes with its own copy. These
-      terms are governed by Romanian law. Questions: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+      terms are governed by Romanian law, and the courts of Romania have jurisdiction, without depriving a consumer of the
+      protection of the mandatory law of the country where they live or of its courts. If a part of these terms is found
+      invalid, the rest still applies. Questions: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
     </p>
   </article></div>
 </Base>
