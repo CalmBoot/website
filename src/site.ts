@@ -1,7 +1,8 @@
 // Every address and fact the site gives out, in one place, edited by hand at
-// each release. CalmBoot makes no network requests of its own (no update
-// check, no latest.json): its "Check for updates" opens `${SITE}/download/`
-// in the browser, so that page must always name the newest version.
+// each release. The app's only network request is an optional daily read of
+// `${SITE}/latest.json` (src/pages/latest.json.ts), built from the newest
+// entry of the changelog: that entry and the download page must name the same
+// version.
 
 /** The site's address. */
 export const SITE = "https://calmboot.com";

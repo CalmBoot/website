@@ -13,11 +13,11 @@ const hashCmd = `Get-FileHash .\\${INSTALLER_NAME} -Algorithm SHA256`;
 let step = 0;
 const n = () => String(++step).padStart(2, "0");
 ---
-<Base title="Download" description={`Download ${APP_NAME} for Windows 10 and 11, x64 and ARM64. Free and open source, no account, no network requests.`}>
+<Base title="Download" description={`Download ${APP_NAME} for Windows 10 and 11, x64 and ARM64. Free and open source, no account, no tracking.`}>
   <PageHead
     title={`Download ${APP_NAME}.`}
     crumbs={[["download", "/download/"]]}
-    lead="Free and open source, with no account, no ads and no network requests. This page always has the newest version: the app's Check for updates opens it."
+    lead="Free and open source, with no account, no ads and no tracking. This page always has the newest version: the app's new-version note links here."
   >
     <div class="actions">
       <DownloadButton large />
@@ -92,7 +92,7 @@ const n = () => String(++step).padStart(2, "0");
           <div><dt>windows</dt><dd>Windows 10 version 22H2, or Windows 11.</dd></div>
           <div><dt>processor</dt><dd>64-bit: x64 (Intel, AMD) or ARM64 (Snapdragon and other Windows on ARM PCs).</dd></div>
           <div><dt>webview2</dt><dd>Part of Windows 11 and of up-to-date Windows 10. If it is missing, the installer gets it from Microsoft.</dd></div>
-          <div><dt>internet</dt><dd>Not needed. {APP_NAME} never connects to anything.</dd></div>
+          <div><dt>internet</dt><dd>Not needed. Only a daily version check, which you can turn off.</dd></div>
         </dl>
       </section>
       <section aria-labelledby="know-h">
@@ -102,7 +102,7 @@ const n = () => String(++step).padStart(2, "0");
           <div><dt>in the background</dt><dd>Nothing, when the window is closed. The Startup Guard runs only if you switch it on.</dd></div>
           <div><dt>your data</dt><dd>The history of your changes and your settings stay on your PC.</dd></div>
           <div><dt>command line</dt><dd><code class="code-inline">calmboot-cli</code> is installed with the app.</dd></div>
-          <div><dt>updates</dt><dd>The app never checks by itself. Check for updates opens this page in your browser; new versions come as a new installer{WINGET_READY ? " or through winget" : ""}.</dd></div>
+          <div><dt>updates</dt><dd>Once a day the app looks for a new version and shows a note that links here. It never updates itself: new versions come as a new installer{WINGET_READY ? " or through winget" : ""}.</dd></div>
           <div><dt>uninstall</dt><dd>Windows Settings, Apps, {APP_NAME}, Uninstall. Undo your changes in History first if you want them back.</dd></div>
           <div><dt>source</dt><dd><a href={SOURCE}>github.com/CalmBoot/calmboot</a>{DOWNLOAD_READY && <>, with the <a href={RELEASE_PAGE}>release's files and their SHA-256</a></>}.</dd></div>
         </dl>

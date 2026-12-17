@@ -6,7 +6,8 @@ import DownloadButton from "../components/DownloadButton.astro";
 import Screen from "../components/Screen.astro";
 import ScreenCrop from "../components/ScreenCrop.astro";
 import Icon from "../components/Icon.astro";
-import { APP_NAME, SITE, SOURCE } from "../site";
+import { APP_NAME, SITE, SOURCE, LATEST_VERSION, DOWNLOAD, DOWNLOAD_READY, TAGLINE } from "../site";
+import { KB } from "../data/kb";
 
 const rows = [
   {
@@ -38,7 +39,7 @@ const rows = [
 const extras = [
   ["apps", "Remove apps cleanly", "Uninstall apps and what they leave behind. Leftovers wait 30 days, in case you need them back."],
   ["repeat", "No sneaking back", "If an app turns itself back on after an update, you'll know, and one click switches it off again."],
-  ["offline", "Private and free", "No account, no ads, no data sent anywhere. Free, and open source."],
+  ["offline", "Private and free", "No account, no ads, nothing about your PC sent anywhere. Free, and open source."],
 ] as const;
 
 const steps = [
@@ -58,14 +59,41 @@ const trust = [
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE}/#website`,
+    name: APP_NAME,
+    alternateName: `${APP_NAME}: ${TAGLINE.replace(/\.$/, "")}`,
+    url: `${SITE}/`,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE}/#organization` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${SITE}/#app`,
     name: APP_NAME,
     url: `${SITE}/`,
     description:
       "A free, open-source app for Windows that shows everything that starts with your PC, explains it in plain words and lets you switch off what you don't need, with an undo for every change. Works offline, no telemetry.",
     applicationCategory: "UtilitiesApplication",
+    applicationSubCategory: "Startup manager",
     operatingSystem: "Windows 10, Windows 11",
+    processorRequirements: "x64 or ARM64",
+    softwareVersion: LATEST_VERSION,
+    isAccessibleForFree: true,
+    inLanguage: ["en", "ro"],
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    ...(DOWNLOAD_READY ? { downloadUrl: DOWNLOAD } : {}),
+    screenshot: `${SITE}/og.png`,
+    featureList: [
+      "Everything that starts with Windows in one list: Run keys, Startup folders, Store apps, scheduled tasks, services and right-click handlers",
+      `Plain-words explanations from a library of ${KB.length} programs, with Safe, Caution and System critical labels`,
+      "Start-up time measured by Windows itself, before and after your changes",
+      "Running now: processor, memory and disk use grouped by app",
+      "Pause, delay or restore any item, with a full history and undo",
+      "Uninstall apps, with leftovers kept in a 30-day quarantine, and find apps not used for six months",
+    ],
+    sameAs: [SOURCE],
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
     codeRepository: SOURCE,
     publisher: { "@id": `${SITE}/#organization` },

@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     `# ${APP_NAME}`,
     "",
-    `> ${APP_NAME} is a free, open-source (GNU AGPL) startup manager for Windows 10 and 11. It shows everything that starts with Windows or runs in the background (Run keys, Startup folders, Store apps, scheduled tasks, services, right-click handlers) in one list, says in plain words what each item is and what pausing it changes, measures what it costs with Windows' own boot measurements, and keeps an undoable history of every change. It is fully offline: no network requests, no telemetry, no account.`,
+    `> ${APP_NAME} is a free, open-source (GNU AGPL) startup manager for Windows 10 and 11. It shows everything that starts with Windows or runs in the background (Run keys, Startup folders, Store apps, scheduled tasks, services, right-click handlers) in one list, says in plain words what each item is and what pausing it changes, measures what it costs with Windows' own boot measurements, and keeps an undoable history of every change. It works offline: no telemetry, no account; its only request is an optional daily version check.`,
     "",
     `- Tagline: ${TAGLINE}`,
     DOWNLOAD_READY
@@ -23,8 +23,11 @@ export function GET() {
     `- Source code: ${SOURCE} (GNU Affero General Public License, version 3 or later).`,
     `- Publisher: ${COMPANY.name}, Romania (${COMPANY.site}), ${COMPANY.email}. Also the makers of DiskSlice.`,
     `- What it does not do: no registry cleaning, no RAM boosting, no driver updates, no scores or "issues found" counters.`,
-    `- Updates: the app never checks by itself; "Check for updates" opens ${SITE}/download/ in the browser.`,
+    `- Updates: once a day (can be turned off) the app reads ${SITE}/latest.json, sending only its version, and shows a note linking to ${SITE}/download/. It never updates itself.`,
     `- Languages: English and Romanian.`,
+    `- Privacy: no account, no telemetry, no tracking; nothing about the PC is sent anywhere. Changes are recorded locally with their exact previous state and can be undone.`,
+    `- Safety: items that keep the PC secure or its hardware working are marked System critical and cannot be paused from the main list. Pausing never deletes anything.`,
+    `- Latest version, as JSON: ${SITE}/latest.json`,
     "",
     "## Pages",
     "",

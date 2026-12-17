@@ -59,6 +59,7 @@ const headScript = `(function(){var d=document.documentElement;d.classList.add("
     <Fonts />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     {!noindex && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

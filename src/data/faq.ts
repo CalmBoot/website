@@ -153,13 +153,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
       [
         "Does it send anything anywhere?",
         [
-          "No. CalmBoot makes no network requests at all: no telemetry, no crash reports, no update check. Your list, your history and your settings stay on your PC.",
+          "No. There is no telemetry, no crash reports and no account. Your list, your history and your settings stay on your PC. The only request CalmBoot makes is a daily check for a new version, which carries only its version number; you can turn it off in Settings.",
         ],
       ],
       [
         "How do I get updates?",
         [
-          "Check for updates in the app opens calmboot.com/download/ in your browser, where the newest version is. Updates come as a new installer, or through winget once the package is listed.",
+          "Once a day CalmBoot looks at calmboot.com/latest.json and, when a new version is out, shows a note with a link to the download page. It never downloads or installs anything by itself. Updates come as a new installer, or through winget.",
         ],
       ],
       [

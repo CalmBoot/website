@@ -3,20 +3,21 @@ import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import { APP_NAME, COMPANY, SITE } from "../site";
 ---
-<Base title="Privacy" description={`What ${APP_NAME} and this site keep about you: nothing. The app makes no network requests at all.`}>
+<Base title="Privacy" description={`What ${APP_NAME} and this site keep about you: nothing. The app sends nothing about you or your PC.`}>
   <PageHead
     title="Privacy."
     crumbs={[["privacy", "/privacy/"]]}
-    lead={`In short: ${APP_NAME} makes no network requests, has no account and doesn't track you, and this site uses no cookies.`}
+    lead={`In short: ${APP_NAME} has no account, doesn't track you and sends nothing about your PC, and this site uses no cookies.`}
   />
   <div class="wrap"><article class="prose">
     <h2>The app</h2>
     <ul>
-      <li>{APP_NAME} makes <strong>no network requests</strong> of its own. No telemetry, no usage statistics, no crash reports, no account and no update check.</li>
+      <li>No telemetry, no usage statistics, no crash reports and no account.</li>
       <li>
-        <strong>Check for updates</strong> does not connect to anything: it opens <code>{SITE}/download/</code> in your
-        default browser, where you can see whether a newer version exists. What your browser sends to this site then is
-        described below.
+        <strong>The version check</strong> is the only request {APP_NAME} makes. Once a day, unless you turn it off in
+        Settings, it reads <code>{SITE}/latest.json</code>. The request carries only {APP_NAME}'s version number: no
+        identifier, nothing about your PC or what is on it. When a new version is out, the app shows a note whose
+        button opens the download page in your browser. It never downloads or installs anything by itself.
       </li>
       <li>What starts on your PC, the explanations, the measurements, your history of changes and your settings all stay on your PC. The knowledge base is built into the app; looking an item up sends nothing anywhere.</li>
       <li>Reports you export are files on your PC. Whom you send them to is up to you.</li>

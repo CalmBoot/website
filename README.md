@@ -44,8 +44,9 @@ writes nothing if one is invalid. `src/data/kb.json` is committed, so the site b
 4. `npm run kb`, for the knowledge base of that release.
 5. Push to `main`.
 
-The app makes no network requests: its "Check for updates" opens `/download/` in the browser. There is no update
-feed to keep in step, but `/download/` must always offer the newest version.
+The app reads `/latest.json` once a day (if allowed) to say that a new version is out. It is built from the newest
+entry of `src/data/changelog.ts`, so add that entry only once the installer is downloadable, and keep `/download/`
+on the same version.
 
 ## Deploy
 
