@@ -12,7 +12,7 @@ export const TAGLINE = "Make Windows start calm.";
 /** The `[workspace.package] version` in the app's Cargo.toml. */
 export const LATEST_VERSION = "0.1.0";
 /** Release date of LATEST_VERSION (yyyy-mm-dd); empty while it is in development. */
-export const LATEST_DATE = "";
+export const LATEST_DATE = "2026-12-17";
 /** When the site's text last changed (yyyy-mm-dd): the sitemap's date for pages without a release date. */
 export const SITE_DATE = "2026-12-17";
 export const INSTALLER_NAME = `CalmBoot-setup-${LATEST_VERSION}.exe`;
@@ -28,14 +28,14 @@ export const RELEASE_PAGE = `${SOURCE}/releases/tag/v${LATEST_VERSION}`;
  */
 export const DOWNLOAD = `${SOURCE}/releases/download/v${LATEST_VERSION}/${INSTALLER_NAME}`;
 /** From the app's release script (also in the GitHub release notes). */
-export const INSTALLER_SHA256 = "";
+export const INSTALLER_SHA256 = "37A6DEB8990C42179BCBDD480483D1162EFCEBD0D69D34A2D9FEA10F34488B3E";
 /** Shown on the download page. */
-export const INSTALLER_SIZE = "";
+export const INSTALLER_SIZE = "3.4 MB";
 /** The same release for Windows on ARM (ARM64); an empty SHA-256 hides it. */
 export const ARM64_INSTALLER_NAME = `CalmBoot-setup-${LATEST_VERSION}-arm64.exe`;
 export const ARM64_DOWNLOAD = `${SOURCE}/releases/download/v${LATEST_VERSION}/${ARM64_INSTALLER_NAME}`;
-export const ARM64_SHA256 = "";
-export const ARM64_SIZE = "";
+export const ARM64_SHA256 = "239B48D8FDE03C0DFB86A31927D02660C4D83487A02480E3517B6C6D18067946";
+export const ARM64_SIZE = "2.7 MB";
 export const ARM64_READY = ARM64_SHA256 !== "";
 /** Until the installer is published, the download buttons say "Coming soon". */
 export const DOWNLOAD_READY = INSTALLER_SHA256 !== "" && DOWNLOAD !== "";

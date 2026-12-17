@@ -16,7 +16,7 @@ export interface Release {
 export const RELEASES: Release[] = [
   {
     version: "0.1.0",
-    date: "",
+    date: "2026-12-17",
     summary: "The first release: everything that starts with Windows in one list, in plain words, with measured costs and an undo for every change.",
     summaryRo: "Prima versiune: tot ce pornește cu Windows într-o singură listă, pe înțeles, cu costuri măsurate și undo pentru fiecare schimbare.",
     items: [
