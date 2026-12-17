@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import Horizon from "../components/Horizon.astro";
 
 // The main pages, as a way on.
 const pages = [
@@ -21,7 +20,6 @@ const pages = [
         <a class="btn btn-primary btn-lg" href="/">Home page</a>
         <a class="btn btn-line btn-lg" href="/library/">Startup library</a>
       </div>
-      <Horizon />
       <ul class="pop">
         {pages.map((p) => (
           <li><a class="card" href={p.href}><Icon name={p.icon} size={20} />{p.label}<span aria-hidden="true">→</span></a></li>
@@ -34,7 +32,7 @@ const pages = [
 <style>
   .nf {
     padding: clamp(72px, 10vw, 140px) 0 120px;
-    background: linear-gradient(to bottom, var(--sky), var(--bg) 60%);
+    background: radial-gradient(60% 60% at 30% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%), var(--bg);
   }
   .nf .wrap {
     display: grid;
@@ -76,7 +74,7 @@ const pages = [
     box-shadow: var(--shadow);
   }
   .pop :global(svg) {
-    color: var(--sea);
+    color: var(--accent);
   }
   .pop span {
     margin-left: auto;

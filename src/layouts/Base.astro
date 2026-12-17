@@ -48,7 +48,7 @@ if (crumbs.length && !noindex) {
 }
 // Before the first paint: the saved theme, else the system's; the browser's
 // bar colour follows the theme the page shows.
-const headScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){d.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#0e1513":"#f6f5f0"})}}catch(e){}})();`;
+const headScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){d.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#0a0d0c":"#fbfbf9"})}}catch(e){}})();`;
 ---
 <!doctype html>
 <html lang="en">
@@ -65,8 +65,8 @@ const headScript = `(function(){var d=document.documentElement;d.classList.add("
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
-    <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0d0c" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={APP_NAME} />
     <meta property="og:locale" content="en_US" />

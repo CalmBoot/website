@@ -1,60 +1,96 @@
 ---
-// The home page, kept short: what CalmBoot does and what you get from it, in
-// a minute of reading. The details live on /features/, /library/ and /faq/.
+// The home page: what CalmBoot does and why it is safe to use, in a minute of
+// reading, shown with the app's own screens. The details live on /features/,
+// /library/ and /faq/.
 import Base from "../layouts/Base.astro";
 import DownloadButton from "../components/DownloadButton.astro";
 import Screen from "../components/Screen.astro";
 import ScreenCrop from "../components/ScreenCrop.astro";
 import Icon from "../components/Icon.astro";
 import { APP_NAME, SITE, SOURCE, LATEST_VERSION, DOWNLOAD, DOWNLOAD_READY, TAGLINE } from "../site";
-import { KB } from "../data/kb";
+import { KB, TIERS } from "../data/kb";
+import { FAQ_GROUPS } from "../data/faq";
 
-const rows = [
+const facts = [
+  [String(KB.length), "startup programs explained in plain words"],
+  ["1 click", "to undo any change, even weeks later"],
+  ["0", "accounts, ads or tracking"],
+  ["x64 · ARM64", "Windows 10 and 11, signed installers"],
+] as const;
+
+// The app's screens, cropped to what each card is about: (fx, fy) is the
+// point to centre on, zoom how much closer than the whole screen.
+const wide = { fx: 0.585, fy: 0, zoom: 1.25 };
+const features = [
   {
     id: "startup",
-    title: "See everything that starts, in plain words",
-    text: "Every program that starts with your PC, in one list. Each one says what it is, how safe it is to switch off, and what it costs your start-up.",
-    points: ["Programs, background services and scheduled jobs", "Safe, Caution or Leave it on, for each one", "Start-up time measured by Windows itself"],
-    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
-    alt: "A close-up of CalmBoot's startup list: Spotify, OneDrive and Adobe's updater, each explained in plain words with a safety label, its cost and an on/off switch.",
-  },
-  {
-    id: "running",
-    title: "See what's using your PC right now",
-    text: "Which apps take your memory and processor at this moment, grouped by app and measured live. The ones that started with Windows can be switched off right there.",
-    points: ["One row per app, not dozens of processes", "Live, every two seconds", "No fake \"free up memory\" button"],
-    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
-    alt: "A close-up of CalmBoot's Running now view: memory in use split into apps, Windows and available, and apps with their memory and processor use.",
+    span: "wide",
+    icon: "list",
+    title: "Everything that starts, in one list",
+    text: "Programs, background services, scheduled jobs and right-click menus. Each says what it is, what it costs your start-up, and how safe it is to switch off.",
+    ratio: 16 / 8,
+    crop: wide,
+    alt: "CalmBoot's startup list: Spotify, OneDrive and Adobe's updater, each explained in plain words with a safety label, its cost and an on/off switch.",
   },
   {
     id: "history",
-    title: "Change your mind any time",
-    text: "CalmBoot never deletes anything. Every change is kept in a history, and one click puts things back exactly as they were, even weeks later.",
-    points: ["Undo one change, or everything since a day", "One permission prompt for many changes", "Works fully offline"],
-    crop: { fx: 0.585, fy: 0, zoom: 1.25 },
-    alt: "A close-up of CalmBoot's history: recent changes with their time and an Undo button.",
+    span: "narrow",
+    icon: "undo",
+    title: "Undo anything",
+    text: "Every change is recorded with the exact state before it. Undo one, or everything since a day.",
+    ratio: 4 / 4.2,
+    crop: { fx: 0.6, fy: 0.42, zoom: 2.3 },
+    alt: "CalmBoot's history of changes, each with its time and an Undo button.",
+  },
+  {
+    id: "running",
+    span: "half",
+    icon: "gauge",
+    title: "What's using your PC right now",
+    text: "Memory and processor use, grouped by app and measured live. No fake \"free up memory\" button.",
+    ratio: 16 / 10,
+    crop: wide,
+    alt: "CalmBoot's Running now view: memory in use and the apps that use it, with their processor share.",
+  },
+  {
+    id: "apps",
+    span: "half",
+    icon: "apps",
+    title: "Remove apps cleanly",
+    text: "Each app's own uninstaller, then what it left behind, held 30 days in case you need it back.",
+    ratio: 16 / 10,
+    crop: wide,
+    alt: "CalmBoot's Apps view: installed apps with their size, last use and an Uninstall button.",
   },
 ] as const;
 
-const extras = [
-  ["apps", "Remove apps cleanly", "Uninstall apps and what they leave behind. Leftovers wait 30 days, in case you need them back."],
-  ["repeat", "No sneaking back", "If an app turns itself back on after an update, you'll know, and one click switches it off again."],
-  ["offline", "Private and free", "No account, no ads, nothing about your PC sent anywhere. Free, and open source."],
+// The "Undo anything" tile draws a short history instead of a screen, so it
+// stays readable in a narrow tile. Example changes, as the app lists them.
+const history = [
+  ["Pause Steam, WhatsApp", "today, 09:23"],
+  ["Uninstall PhotoMax Trial", "yesterday"],
+  ["Pause NVIDIA app", "3 days ago"],
 ] as const;
+
+const promises = [
+  ["repeat", "Stays the way you set it", "If an app switches itself back on after an update, CalmBoot tells you, and one click switches it off again."],
+  ["shield", "Leaves the important things alone", "Security software and drivers are marked System critical, and CalmBoot won't switch them off for you."],
+  ["offline", "Private by design", "No account, no tracking. Nothing about your PC is sent anywhere."],
+] as const;
+
+const examples = ["spotify", "onedrive", "adobe-acrobat-updater", "steam", "google-updater", "windows-security-icon"]
+  .map((id) => KB.find((k) => k.id === id))
+  .filter((k): k is NonNullable<typeof k> => !!k);
 
 const steps = [
-  ["Open CalmBoot", "It shows everything that starts with your PC, in one list."],
-  ["Read, don't guess", "Each item says what it is, what it costs and what changes if you switch it off."],
-  ["Switch off what you don't need", "Your next start is lighter. Changed your mind? Undo, any time."],
-];
-
-
-const trust = [
-  ["heart", "Free", "No trial, no paid version, no ads. Ever."],
-  ["offline", "Private", "No account. Nothing you do leaves your PC."],
-  ["shield", "Honest", "No \"boost\" buttons, no scary scores, no tricks."],
-  ["code", "Open source", "The code is public, so anyone can check it."],
+  ["Open CalmBoot", "It lists everything that starts with your PC, with what each item is and what it costs."],
+  ["Choose what to switch off", "Start with the items marked Safe to pause. Nothing is deleted; each change is one click."],
+  ["Enjoy a calmer start", "Your next start-up is lighter. Changed your mind? Undo, any time."],
 ] as const;
+
+const questions = ["Is it safe?", "What does Pause do exactly?", "Is it free?", "Does it send anything anywhere?"]
+  .map((q) => FAQ_GROUPS.flatMap((g) => g.items).find(([question]) => question === q))
+  .filter((x): x is NonNullable<typeof x> => !!x);
 
 const jsonLd = [
   {
@@ -99,55 +135,70 @@ const jsonLd = [
     publisher: { "@id": `${SITE}/#organization` },
   },
 ];
+
 ---
 <Base description={`${APP_NAME} makes your Windows PC start faster: it shows everything that starts with it, explains each item in plain words, and lets you switch off what you don't need, with an undo for every change. Free and open source.`} jsonLd={jsonLd}>
   <section class="hero" aria-labelledby="hero-h">
-    <div class="sky" aria-hidden="true">
-      <div class="stars"></div>
-      <div class="sun"></div>
-      <div class="line"></div>
-    </div>
     <div class="wrap hero-text">
       <h1 id="hero-h">Make Windows start calm.</h1>
-      <p class="hero-lead">
-        {APP_NAME} shows you everything that starts with your PC, tells you in plain words what each thing is, and lets
-        you switch off what you don't need. Safely, and with an undo for everything.
+      <p class="lead">
+        {APP_NAME} shows everything that starts with your PC, explains each item in plain words, and lets you switch off
+        what you don't need. Safely, with an undo for every change.
       </p>
       <div class="cta">
-        <DownloadButton large dawn />
-        <a class="btn btn-lg btn-glass" href="#benefits">What it does</a>
+        <DownloadButton large />
+        <a class="btn btn-lg btn-line" href="/features/">See all features</a>
       </div>
-      <p class="small-print">Free, for Windows 10 and 11.</p>
+      <p class="note">
+        <a href="/changelog/">Version {LATEST_VERSION}</a> for Windows 10 and 11 · Free and open source · Signed by Software Hive
+      </p>
     </div>
     <div class="wrap hero-shot">
       <Screen name="overview" eager alt="CalmBoot's Overview: how long the last start-up took, items that are safe to switch off, and start-up times before and after your changes." />
     </div>
   </section>
 
-  <section class="section" id="benefits" aria-labelledby="benefits-h">
+  <section class="facts-band" aria-label="In numbers">
+    <ul class="wrap facts">
+      {facts.map(([n, text]) => (
+        <li><strong>{n}</strong><span>{text}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="head center">
-        <h2 id="benefits-h">What you get</h2>
-        <p>A faster, quieter PC, without the worry of breaking something.</p>
+      <div class="head">
+        <p class="eyebrow">What it does</p>
+        <h2 id="features-h">A faster start, without the worry of breaking something.</h2>
       </div>
-      <div class="rows">
-        {rows.map((r, i) => (
-          <article class:list={["row", { flip: i % 2 === 1 }]} aria-labelledby={`row-${r.id}`}>
-            <div class="txt">
-              <h3 id={`row-${r.id}`}>{r.title}</h3>
-              <p>{r.text}</p>
-              <ul>{r.points.map((p) => <li><Icon name="check" size={16} />{p}</li>)}</ul>
+      <div class="bento">
+        {features.map((f) => (
+          <article class:list={["tile", f.span]} data-reveal aria-labelledby={`f-${f.id}`}>
+            <div class="tile-text">
+              <Icon name={f.icon} size={18} />
+              <h3 id={`f-${f.id}`}>{f.title}</h3>
+              <p>{f.text}</p>
             </div>
-            <div class="vis">
-              <ScreenCrop name={r.id} alt={r.alt} fx={r.crop.fx} fy={r.crop.fy} zoom={r.crop.zoom} ratio={16 / 11} />
-            </div>
+            {f.id === "history" ? (
+              <ol class="mini-history" aria-label="Example history of changes">
+                {history.map(([what, when], i) => (
+                  <li>
+                    <span class="mh-text"><b>{what}</b><small>{when}</small></span>
+                    <span class:list={["mh-btn", { done: i === 2 }]}>{i === 2 ? "Undone" : "Undo"}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ScreenCrop name={f.id} alt={f.alt} fx={f.crop.fx} fy={f.crop.fy} zoom={f.crop.zoom} ratio={f.ratio} flat />
+            )}
           </article>
         ))}
       </div>
-      <ul class="extras">
-        {extras.map(([icon, title, text]) => (
+      <ul class="promises">
+        {promises.map(([icon, title, text]) => (
           <li>
-            <Icon name={icon} size={24} />
+            <Icon name={icon} size={18} />
             <h3>{title}</h3>
             <p>{text}</p>
           </li>
@@ -156,17 +207,40 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section how" id="how" aria-labelledby="how-h">
+  <section class="section tint" aria-labelledby="library-h">
+    <div class="wrap library">
+      <div class="head">
+        <p class="eyebrow">Startup library</p>
+        <h2 id="library-h">{KB.length} programs, explained.</h2>
+        <p>
+          What each startup item is, who makes it, and whether it is safe to switch off: from music apps and game
+          launchers to updaters and drivers. The same knowledge is built into {APP_NAME}.
+        </p>
+        <a class="btn btn-line" href="/library/">Browse the library <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="examples card">
+        {examples.map((k) => (
+          <li>
+            <a href={`/library/${k.id}/`}>
+              <span class="ex-name">{k.name}<small>{k.maker}</small></span>
+              <span class:list={["badge", k.tier]}>{TIERS[k.tier].short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="head center">
-        <h2 id="how-h">How it works</h2>
-        <p>Two minutes, three steps.</p>
+      <div class="head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Three steps, a couple of minutes.</h2>
       </div>
       <ol class="steps">
         {steps.map(([title, text], i) => (
-          <li style={`--i:${i}`}>
-            <span class="dot" aria-hidden="true"></span>
-            <span class="n">Step {i + 1}</span>
+          <li>
+            <span class="n">0{i + 1}</span>
             <h3>{title}</h3>
             <p>{text}</p>
           </li>
@@ -175,396 +249,383 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="section trust" aria-labelledby="trust-h">
-    <div class="wrap">
-      <div class="head center">
-        <h2 id="trust-h">Made to be trusted</h2>
+  <section class="section faq-band" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-h">Good to know.</h2>
+        <p>More in <a href="/faq/">the answers</a> and on <a href="/features/">the features page</a>.</p>
       </div>
-      <ul class="cards">
-        {trust.map(([icon, title, text]) => (
-          <li>
-            <Icon name={icon} size={18} />
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
+      <div class="qa">
+        {questions.map(([q, answers]) => (
+          <details>
+            <summary>{q}</summary>
+            <div class="answer">{answers.map((a) => <p>{a}</p>)}</div>
+          </details>
         ))}
-      </ul>
-      <p class="more">Questions? <a href="/faq/">Read the answers</a> or see <a href="/features/">everything it does</a>.</p>
+      </div>
     </div>
   </section>
 
   <section class="final" aria-labelledby="final-h">
-    <div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div></div>
     <div class="wrap">
-      <img class="mark" src="/icon.svg" alt="" width="64" height="64" />
-      <h2 id="final-h">Give your PC a calm start.</h2>
-      <p>Free, for Windows 10 and 11. Ready in a minute.</p>
-      <div class="cta">
-        <DownloadButton large dawn />
+      <div class="final-card">
+        <img src="/icon.svg" alt="" width="56" height="56" />
+        <h2 id="final-h">Give your PC a calm start.</h2>
+        <p>Free and open source, for Windows 10 and 11. Ready in a minute.</p>
+        <div class="cta">
+          <DownloadButton large />
+          <a class="btn btn-lg btn-line" href={SOURCE}><Icon name="code" size={16} />Source code</a>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
-
 <style>
-  /* ---------- the dawn sky (hero and final) ---------- */
-  .hero,
-  .final {
-    position: relative;
-    isolation: isolate;
-    color: var(--ivory);
-    overflow: hidden;
-  }
+  /* ---------- hero: the promise, then the app ---------- */
   .hero {
-    margin-top: -76px;
-    padding-top: clamp(140px, 14vw, 180px);
-  }
-  .sky {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 28%, var(--night-2) 50%, var(--night-3) 66%, var(--horizon-1) 78%, var(--horizon-2) 88%, var(--horizon-3) 95%, var(--bg) 100%);
-  }
-  .final .sky {
-    background: linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 40%, var(--night-2) 70%, var(--night-3) 100%);
-  }
-  .stars {
-    position: absolute;
-    inset: 0 0 40% 0;
-    opacity: 0.8;
-    background-image:
-      radial-gradient(1px 1px at 8% 14%, rgba(255, 255, 255, 0.8), transparent 60%),
-      radial-gradient(1px 1px at 17% 38%, rgba(255, 255, 255, 0.5), transparent 60%),
-      radial-gradient(1.5px 1.5px at 24% 9%, rgba(255, 255, 255, 0.7), transparent 60%),
-      radial-gradient(1px 1px at 36% 26%, rgba(255, 255, 255, 0.45), transparent 60%),
-      radial-gradient(1px 1px at 47% 6%, rgba(255, 255, 255, 0.6), transparent 60%),
-      radial-gradient(1.5px 1.5px at 58% 31%, rgba(255, 255, 255, 0.5), transparent 60%),
-      radial-gradient(1px 1px at 66% 12%, rgba(255, 255, 255, 0.75), transparent 60%),
-      radial-gradient(1px 1px at 74% 40%, rgba(255, 255, 255, 0.4), transparent 60%),
-      radial-gradient(1.5px 1.5px at 83% 18%, rgba(255, 255, 255, 0.65), transparent 60%),
-      radial-gradient(1px 1px at 92% 30%, rgba(255, 255, 255, 0.55), transparent 60%);
-  }
-  .sun {
-    position: absolute;
-    left: 50%;
-    bottom: 22%;
-    width: min(1400px, 140vw);
-    height: 620px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255, 236, 202, 0.85), rgba(247, 217, 173, 0.5) 30%, rgba(242, 174, 134, 0.22) 58%, transparent 100%);
-  }
-  .final .sun {
-    bottom: -60%;
-    height: 700px;
-  }
-  .line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 34%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 236, 205, 0.8) 50%, transparent);
-  }
-  .final .line {
-    bottom: 0;
+    position: relative;
+    padding-top: clamp(56px, 8vw, 104px);
+    background:
+      radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 75%),
+      linear-gradient(to bottom, var(--bg) 62%, var(--bg-2) 62%);
+    border-bottom: 1px solid var(--line);
   }
   .hero-text {
-    text-align: center;
     display: grid;
     justify-items: center;
+    text-align: center;
   }
   .hero h1 {
-    color: var(--ivory);
     max-width: 14ch;
   }
-  .hero-lead {
-    margin: 24px auto 0;
-    max-width: 56ch;
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-    line-height: 1.6;
-    color: var(--ivory-dim);
+  .hero .lead {
+    margin-top: 20px;
+    max-width: 58ch;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    margin-top: 34px;
+    gap: 12px;
+    margin-top: 32px;
   }
-  .small-print {
+  .note {
     margin-top: 18px;
-    font-size: 0.9rem;
-    color: var(--ivory-dim);
+    font-size: 0.86rem;
+    color: var(--dim);
+  }
+  .note a {
+    color: inherit;
   }
   .hero-shot {
-    position: relative;
-    margin-top: clamp(48px, 6vw, 72px);
-    padding-bottom: clamp(40px, 6vw, 80px);
-  }
-  .hero-shot :global(.frame) {
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.1),
-      0 50px 100px -40px rgba(0, 0, 0, 0.6);
+    margin-top: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(40px, 6vw, 72px);
   }
 
-  /* ---------- what you get ---------- */
-  .rows {
-    display: grid;
-    gap: clamp(64px, 9vw, 120px);
-  }
-  .row {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: clamp(32px, 5vw, 80px);
-    align-items: center;
-  }
-  .row.flip {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
-  .row.flip .txt {
-    order: 2;
-  }
-  .row h3 {
-    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
-    line-height: 1.12;
-  }
-  .row p {
-    margin-top: 16px;
-    font-size: 1.1rem;
-    color: var(--muted);
-  }
-  .row ul {
-    list-style: none;
-    margin: 24px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .row li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 500;
-  }
-  .row li :global(svg) {
-    flex: none;
-    color: var(--accent);
-  }
-  /* The close-up sits on a panel washed with first light. */
-  .vis {
-    padding: clamp(22px, 4vw, 48px);
-    border-radius: var(--r-xl);
-    background:
-      radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--dawn-2) 30%, transparent), transparent 70%),
-      radial-gradient(80% 70% at 0% 0%, color-mix(in srgb, var(--sea) 18%, transparent), transparent 70%),
-      var(--bg-2);
-    border: 1px solid var(--line);
-  }
-  .extras {
-    list-style: none;
-    margin: clamp(72px, 9vw, 112px) 0 0;
-    padding: clamp(28px, 4vw, 40px) 0 0;
-    border-top: 1px solid var(--line-strong);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 36px;
-  }
-  .extras :global(svg) {
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-  .extras h3 {
-    font-size: 1.25rem;
-  }
-  .extras p {
-    margin-top: 8px;
-    color: var(--muted);
-  }
-
-  /* ---------- how it works and made to be trusted: two small, quiet sections ---------- */
-  .how,
-  .trust {
-    padding-block: clamp(44px, 5.5vw, 68px);
-  }
-  #benefits {
-    padding-bottom: clamp(40px, 5vw, 64px);
-  }
-  .how {
-    padding-top: clamp(40px, 5vw, 64px);
-  }
-  .trust {
-    padding-bottom: clamp(64px, 8vw, 96px);
-  }
-  .how .head,
-  .trust .head {
-    margin-bottom: clamp(24px, 3vw, 34px);
-  }
-  .how h2,
-  .trust h2 {
-    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
-  }
-  .how .head p {
-    margin-top: 8px;
-    font-size: 1rem;
-  }
-
-  /* three points on a horizon, night to dawn */
-  .steps {
-    position: relative;
-    list-style: none;
-    margin: 0 auto;
-    padding: 0;
-    max-width: 900px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .steps::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 8px;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--night-3), var(--sea) 45%, var(--dawn-1) 85%, var(--dawn-2));
-    opacity: 0.7;
-  }
-  .steps li {
-    position: relative;
-    padding-top: 34px;
-  }
-  .dot {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 3px solid var(--bg);
-    background: color-mix(in srgb, var(--night-3) calc(100% - var(--i) * 50%), var(--dawn-1));
-    box-shadow: 0 0 0 1px var(--line-strong);
-  }
-  .n {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .steps h3 {
-    font-size: 1.08rem;
-  }
-  .steps p {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 0.94rem;
-  }
-
-  /* made to be trusted */
-  .cards {
-    list-style: none;
-    margin: 0 auto;
-    padding: 0;
-    max-width: 1000px;
+  /* ---------- in numbers ---------- */
+  .facts {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
   }
-  .cards li {
-    padding: 18px 18px 16px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+  .facts li {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 32px 24px;
+    border-left: 1px solid var(--line);
   }
-  .cards :global(svg) {
-    color: var(--accent);
-    margin-bottom: 8px;
+  .facts li:first-child {
+    border-left: 0;
+    padding-left: 0;
   }
-  .cards h3 {
-    font-size: 1.02rem;
+  .facts strong {
+    font: 600 1.7rem/1.1 var(--display);
+    letter-spacing: -0.04em;
   }
-  .cards p {
-    margin-top: 4px;
+  .facts span {
     color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .facts-band {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- what it does: tiles with the app's own screens ---------- */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .tile {
+    display: grid;
+    align-content: space-between;
+    gap: 24px;
+    padding: 26px 26px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .tile.wide {
+    grid-column: span 4;
+  }
+  .tile.narrow {
+    grid-column: span 2;
+  }
+  .tile.half {
+    grid-column: span 3;
+  }
+  .tile-text {
+    display: grid;
+    gap: 8px;
+    max-width: 52ch;
+  }
+  .tile-text :global(svg) {
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .tile-text p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  /* The screen sits at the bottom of the tile, cut by its edge. */
+  .tile :global(.crop) {
+    margin: 0 -1px -1px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: var(--bg-2);
+  }
+  .mini-history {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+  }
+  .mini-history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .mini-history li:nth-child(2) {
+    opacity: 0.8;
+  }
+  .mini-history li:nth-child(3) {
+    opacity: 0.6;
+  }
+  .mh-text {
+    display: grid;
+    min-width: 0;
     font-size: 0.9rem;
   }
-  .more {
-    margin-top: 22px;
-    text-align: center;
+  .mh-text b {
+    font-weight: 550;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mh-text small {
+    color: var(--dim);
+    font-size: 0.78rem;
+  }
+  .mh-btn {
+    flex: none;
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    font: 550 0.8rem/1 var(--sans);
+  }
+  .mh-btn.done {
+    border-color: transparent;
+    background: none;
+    color: var(--dim);
+  }
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin: clamp(40px, 5vw, 56px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .promises li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .promises :global(svg) {
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .promises p {
     color: var(--muted);
     font-size: 0.95rem;
   }
 
-  /* ---------- final: one sunrise that meets the footer ---------- */
-  .final {
-    padding: clamp(110px, 13vw, 160px) 0 clamp(120px, 14vw, 180px);
+  /* ---------- the library ---------- */
+  .library {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+  .library .head {
+    margin: 0;
+  }
+  .library .btn {
+    margin-top: 24px;
+  }
+  .examples {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+  }
+  .examples a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .examples li + li a {
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .examples a:hover {
+    background: var(--bg-2);
+  }
+  .ex-name {
+    display: grid;
+    font-weight: 550;
+  }
+  .ex-name small {
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--dim);
+  }
+
+  /* ---------- how it works ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .n {
+    font: 500 0.82rem/1 var(--mono);
+    color: var(--accent);
+  }
+  .steps p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- questions ---------- */
+  .faq-band {
+    padding-top: 0;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .faq-grid .head {
+    margin: 0;
+  }
+
+  /* ---------- the last word ---------- */
+  .final-card {
+    display: grid;
+    justify-items: center;
+    padding: clamp(48px, 7vw, 80px) 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
     text-align: center;
+    background:
+      radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+      var(--surface);
   }
-  .final .sky {
-    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--night-3) 40%, var(--bg)) 22%, var(--night-2) 55%, var(--night-1) 100%);
+  .final-card img {
+    border-radius: 14px;
+    box-shadow: var(--shadow);
   }
-  .final .stars {
-    inset: 30% 0 20% 0;
-    opacity: 0.6;
+  .final-card h2 {
+    margin-top: 24px;
   }
-  .final .sun {
-    bottom: -330px;
-    height: 640px;
-  }
-  .mark {
-    margin: 0 auto 26px;
-    border-radius: 16px;
-    box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
-  }
-  .final h2 {
-    color: var(--ivory);
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
-  }
-  .final p {
-    margin: 16px auto 0;
-    color: var(--ivory-dim);
-    font-size: 1.1rem;
-  }
-  /* The home page ends on its own call to download: the footer need not repeat it. */
-  :global(body:has(.final) .site-footer .top) {
-    display: none;
-  }
-  :global(body:has(.final) .site-footer) {
-    padding-top: 20px;
+  .final-card p {
+    margin-top: 12px;
+    color: var(--muted);
   }
 
   /* ---------- small screens ---------- */
-  @media (max-width: 980px) {
-    .row,
-    .row.flip {
-      grid-template-columns: 1fr;
-    }
-    .row.flip .txt {
-      order: 0;
-    }
-    .cards {
+  @media (max-width: 900px) {
+    .facts {
       grid-template-columns: 1fr 1fr;
     }
-  }
-  @media (max-width: 640px) {
-    .hero-text {
-      display: block;
+    .facts li:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
     }
-    .hero-text > * {
-      max-width: 100%;
+    .facts li:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
     }
-    .cta .btn {
-      width: 100%;
+    .tile.wide,
+    .tile.narrow,
+    .tile.half {
+      grid-column: 1 / -1;
     }
-    .extras,
-    .steps,
-    .cards {
+    .promises,
+    .steps {
       grid-template-columns: 1fr;
     }
-    .steps::before {
-      display: none;
+    .library,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .cta {
+      display: grid;
+      width: 100%;
+    }
+    .facts {
+      grid-template-columns: 1fr;
+    }
+    .facts li {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .facts li + li {
+      border-top: 1px solid var(--line);
+    }
+    .tile {
+      padding: 22px 20px 0;
     }
   }
 </style>

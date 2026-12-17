@@ -28,7 +28,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       [
         "Is it out yet?",
         [
-          "Not yet. Version 0.1.0 is being finished; the download page offers it on release day. The features page lists everything it does.",
+          "Yes. Version 0.1.0 came out on 17 December 2026, for Windows 10 and 11 on x64 and ARM64. The download page has the installer and a portable zip, each signed by Software Hive S.R.L.",
         ],
       ],
       [

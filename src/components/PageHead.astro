@@ -1,7 +1,5 @@
 ---
-// The top of text pages: where you are, a calm serif title, a lead, and the
-// horizon line under it.
-import Horizon from "./Horizon.astro";
+// The top of text pages: where you are, the title and a lead.
 import { SITE } from "../site";
 
 interface Props {
@@ -27,6 +25,5 @@ const host = new URL(SITE).host;
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />
-    <Horizon />
   </div>
 </section>

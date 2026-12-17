@@ -1,132 +1,97 @@
 /* The fonts' @font-face rules are in src/components/Fonts.astro, with the preloads. */
 
 /*
- * CalmBoot, "dawn on the horizon": a PC waking up calmly. The top of each
- * page is a night sky that warms into first light at the horizon; the rest
- * is warm paper by day and deep night in dark mode. One sea-green accent,
- * dawn tones only as light (never as a label), soft serif headings
- * (Fraunces, soft and optical-size axes), Figtree text, Red Hat Mono for
- * identifiers and numbers. Green, amber and red are kept for the three
- * safety labels, as in the app; red only ever means "leave it".
+ * CalmBoot: calm, modern, product first. A near-white page (near-black in dark
+ * mode), quiet grey lines, one teal accent from the logo, and the app's own
+ * screens doing the talking. One typeface, Geist, tight in the headings; Geist
+ * Mono for identifiers and numbers. Green, amber and red are kept for the
+ * three safety labels, as in the app; red only ever means "leave it".
  */
 :root {
-  --bg: #f7f4ec;
-  --bg-2: #f1ede2;
-  --surface: #fffdf8;
-  --surface-2: #f2eee4;
-  --line: #e5dfd1;
-  --line-strong: #cec6b4;
-  --text: #13201d;
-  --muted: #45514d;
+  --bg: #fbfbf9;
+  --bg-2: #f4f5f2;
+  --surface: #ffffff;
+  --surface-2: #f2f3f0;
+  --line: #e6e8e3;
+  --line-strong: #d3d6d0;
+  --text: #0f1513;
+  --muted: #4a5451;
   /* the faintest text colour: still 4.5:1 on every surface it is used on */
-  --dim: #5a6662;
-  --accent: #1d6a5e;
-  --accent-hover: #135146;
-  --accent-soft: #dcede6;
+  --dim: #5d6764;
+  --accent: #1a6a5c;
+  --accent-hover: #12514a;
+  --accent-soft: #e2efeb;
   --accent-ink: #ffffff;
-  --sea: #3f9384;
-  --sea-2: #8cc7bb;
-  --sky: #e8f0ec;
-  /* night and dawn: the hero sky, the same in both themes */
-  --night-0: #040d0c;
-  --night-1: #081815;
-  --night-2: #0d2723;
-  --night-3: #164139;
-  --dawn-1: #f7d9ad;
-  --dawn-2: #f2ae86;
-  --dawn-3: #e38a74;
-  --ivory: #f6f1e4;
-  /* where the hero sky meets the page: first light by day, still night in dark mode */
-  --horizon-1: #5d7766;
-  --horizon-2: #d9b994;
-  --horizon-3: #f1e2c8;
-  --ivory-dim: #c9d4cf;
   /* the safety labels */
   --safe: #2b7a4b;
   --caution: #a2650d;
   --critical: #b8382c;
   --neutral: #66706d;
-  /* the dark panels (terminal, footer): the same in both themes */
-  --panel: #0b1715;
-  --panel-2: #12221f;
-  --panel-line: rgba(255, 255, 255, 0.09);
-  --panel-text: #e9efec;
-  --panel-muted: #a9bab5;
-  --panel-dim: #8fa29d;
+  /* code and terminal blocks: dark in both themes */
+  --panel: #0e1412;
+  --panel-line: rgba(255, 255, 255, 0.08);
+  --panel-text: #e6ece9;
   --chip-ink: 72%;
-  --shadow: 0 1px 0 rgba(23, 33, 31, 0.04), 0 30px 60px -36px rgba(23, 33, 31, 0.35);
-  --shadow-lg: 0 2px 0 rgba(23, 33, 31, 0.04), 0 50px 100px -40px rgba(10, 30, 26, 0.45);
-  --display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --sans: "Figtree Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --mono: "Red Hat Mono Variable", "Cascadia Mono", Consolas, ui-monospace, monospace;
-  --r: 12px;
-  --r-lg: 22px;
-  --r-xl: 30px;
-  --max: 1200px;
+  --shadow-sm: 0 1px 2px rgba(15, 21, 19, 0.06);
+  --shadow: 0 1px 2px rgba(15, 21, 19, 0.05), 0 12px 32px -16px rgba(15, 21, 19, 0.18);
+  --shadow-lg: 0 1px 2px rgba(15, 21, 19, 0.05), 0 40px 80px -36px rgba(15, 21, 19, 0.32);
+  --display: "Geist Variable", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --sans: "Geist Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --r: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --max: 1160px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #081210;
-    --bg-2: #0b1715;
-    --surface: #0f1d1a;
-    --surface-2: #142522;
-    --line: #1f322e;
-    --line-strong: #2f4642;
-    --text: #e8efea;
-    --muted: #a6b5b0;
-    --dim: #8c9c97;
-    --accent: #86d3c2;
-    --accent-hover: #aee3d7;
-    --accent-soft: #143029;
-    --accent-ink: #06120f;
-    --sea: #5fb3a2;
-    --sea-2: #2f5d55;
-    --sky: #0e1d1a;
-    --horizon-1: #1b4a42;
-    --horizon-2: #143a34;
-    --horizon-3: #0d211e;
+    --bg: #0a0d0c;
+    --bg-2: #0f1312;
+    --surface: #121716;
+    --surface-2: #181e1c;
+    --line: #222927;
+    --line-strong: #323b38;
+    --text: #edf1ef;
+    --muted: #a5afac;
+    --dim: #8d9794;
+    --accent: #7fd0be;
+    --accent-hover: #a8e2d5;
+    --accent-soft: #14302a;
+    --accent-ink: #04110d;
     --safe: #6cc48d;
     --caution: #e2ad55;
     --critical: #f0796b;
     --neutral: #9aa8a4;
-    --panel: #050d0b;
-    --panel-2: #0c1916;
     --chip-ink: 90%;
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 30px 60px -32px rgba(0, 0, 0, 0.9);
-    --shadow-lg: 0 2px 0 rgba(0, 0, 0, 0.3), 0 50px 100px -40px rgba(0, 0, 0, 0.95);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+    --shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.4), 0 40px 90px -40px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #081210;
-  --bg-2: #0b1715;
-  --surface: #0f1d1a;
-  --surface-2: #142522;
-  --line: #1f322e;
-  --line-strong: #2f4642;
-  --text: #e8efea;
-  --muted: #a6b5b0;
-  --dim: #8c9c97;
-  --accent: #86d3c2;
-  --accent-hover: #aee3d7;
-  --accent-soft: #143029;
-  --accent-ink: #06120f;
-  --sea: #5fb3a2;
-  --sea-2: #2f5d55;
-  --sky: #0e1d1a;
-  --horizon-1: #1b4a42;
-  --horizon-2: #143a34;
-  --horizon-3: #0d211e;
+  --bg: #0a0d0c;
+  --bg-2: #0f1312;
+  --surface: #121716;
+  --surface-2: #181e1c;
+  --line: #222927;
+  --line-strong: #323b38;
+  --text: #edf1ef;
+  --muted: #a5afac;
+  --dim: #8d9794;
+  --accent: #7fd0be;
+  --accent-hover: #a8e2d5;
+  --accent-soft: #14302a;
+  --accent-ink: #04110d;
   --safe: #6cc48d;
   --caution: #e2ad55;
   --critical: #f0796b;
   --neutral: #9aa8a4;
-  --panel: #050d0b;
-  --panel-2: #0c1916;
   --chip-ink: 90%;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 30px 60px -32px rgba(0, 0, 0, 0.9);
-  --shadow-lg: 0 2px 0 rgba(0, 0, 0, 0.3), 0 50px 100px -40px rgba(0, 0, 0, 0.95);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.4), 0 40px 90px -40px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
 
@@ -137,16 +102,17 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 84px;
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.65 var(--sans);
+  font: 400 1rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
   overflow-x: hidden;
 }
 [hidden] {
@@ -172,32 +138,25 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 560;
-  font-variation-settings: "SOFT" 100, "WONK" 0;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin: 0;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.7rem, 6.4vw, 5.4rem);
-  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 h2 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 110;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.04em;
 }
 h3 {
-  font-size: 1.28rem;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-h1 em,
-h2 em {
-  font-style: italic;
-  font-weight: 460;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 p {
   margin: 0;
@@ -205,14 +164,14 @@ p {
 }
 .mono {
   font-family: var(--mono);
-  font-size: 0.92em;
+  font-size: 0.9em;
 }
 .wrap {
   width: min(var(--max), 100% - 48px);
   margin-inline: auto;
 }
 .lead {
-  font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  font-size: clamp(1.06rem, 1.5vw, 1.2rem);
   line-height: 1.6;
   color: var(--muted);
   max-width: 62ch;
@@ -271,50 +230,35 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 24px;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font: 600 0.98rem/1 var(--sans);
+  border-radius: var(--r);
+  font: 550 0.95rem/1 var(--sans);
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    color 0.2s,
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.btn:hover {
-  transform: translateY(-1px);
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
 }
 .btn svg {
   flex: none;
 }
 .btn-primary {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
+  background: var(--accent);
   color: var(--accent-ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, black);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--shadow-sm);
 }
 .btn-primary:hover {
   background: var(--accent-hover);
   color: var(--accent-ink);
-}
-/* The dawn button: on the night sky, the one warm thing to press. */
-.btn-dawn {
-  background: linear-gradient(180deg, #fbe7c6, var(--dawn-1) 55%, #efc48f);
-  color: #1d1408;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 14px 34px -14px rgba(242, 174, 134, 0.9);
-}
-.btn-dawn:hover {
-  background: #fde9c9;
-  color: #1d1408;
 }
 .btn-ink {
   background: var(--text);
@@ -327,51 +271,41 @@ main:focus {
 .btn-line {
   border-color: var(--line-strong);
   color: var(--text);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 .btn-line:hover {
-  border-color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 40%, var(--line-strong));
   color: var(--text);
 }
-/* On the night sky. */
-.btn-glass {
-  border-color: rgba(246, 241, 228, 0.22);
-  color: var(--ivory);
-  background: rgba(246, 241, 228, 0.06);
-  backdrop-filter: blur(8px);
-}
-.btn-glass:hover {
-  border-color: rgba(246, 241, 228, 0.5);
-  color: #fff;
-  background: rgba(246, 241, 228, 0.1);
-}
 .btn-lg {
-  height: 56px;
-  padding: 0 30px;
-  font-size: 1.04rem;
+  height: 50px;
+  padding: 0 24px;
+  font-size: 1rem;
 }
 .btn-sm {
-  height: 38px;
-  padding: 0 16px;
-  font-size: 0.9rem;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 0.88rem;
   gap: 8px;
 }
 
 /* ---------- small labels ---------- */
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font: 600 0.92rem/1.3 var(--sans);
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font: 600 0.76rem/1.4 var(--sans);
+  font: 550 0.75rem/1.5 var(--sans);
   white-space: nowrap;
-  background: color-mix(in srgb, var(--neutral) 14%, transparent);
+  background: color-mix(in srgb, var(--neutral) 13%, transparent);
   color: color-mix(in srgb, var(--neutral) var(--chip-ink), var(--text));
 }
 .badge::before {
@@ -382,205 +316,90 @@ main:focus {
   background: currentColor;
 }
 .badge.safe {
-  background: color-mix(in srgb, var(--safe) 14%, transparent);
+  background: color-mix(in srgb, var(--safe) 13%, transparent);
   color: color-mix(in srgb, var(--safe) var(--chip-ink), var(--text));
 }
 .badge.caution {
-  background: color-mix(in srgb, var(--caution) 16%, transparent);
+  background: color-mix(in srgb, var(--caution) 15%, transparent);
   color: color-mix(in srgb, var(--caution) var(--chip-ink), var(--text));
 }
 .badge.critical {
-  background: color-mix(in srgb, var(--critical) 14%, transparent);
+  background: color-mix(in srgb, var(--critical) 13%, transparent);
   color: color-mix(in srgb, var(--critical) var(--chip-ink), var(--text));
 }
-/* release labels ("In 0.1", "Coming in 0.2") */
-.rel {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font: 600 0.7rem/1.6 var(--mono);
-  color: var(--dim);
-  white-space: nowrap;
-}
-.rel.now {
-  border-color: transparent;
-  background: var(--accent-soft);
-  color: color-mix(in srgb, var(--accent) 80%, var(--text));
-}
-:root[data-theme="dark"] .rel.now {
-  color: var(--accent);
-}
-
-/* ---------- the horizon line ---------- */
-.horizon {
-  display: block;
-  width: 100%;
-  height: 24px;
-  color: var(--sea);
-}
-.horizon path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
 /* ---------- sections ---------- */
 .section {
-  padding: clamp(80px, 11vw, 140px) 0;
+  padding: clamp(72px, 9vw, 120px) 0;
   position: relative;
-}
-.section + .section {
-  border-top: 0;
 }
 .section.tint {
   background: var(--bg-2);
+  border-block: 1px solid var(--line);
 }
 .head {
-  max-width: 720px;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  max-width: 680px;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
 }
 .head p {
-  margin-top: 18px;
+  margin-top: 14px;
   color: var(--muted);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
+}
+.head .eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: var(--accent);
 }
 .head.center {
   margin-inline: auto;
   text-align: center;
 }
-.head.center .eyebrow {
-  justify-content: center;
-}
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
-/* ---------- inner page heads: a small dawn sky ---------- */
+/* ---------- inner page heads ---------- */
 .page-head {
   position: relative;
-  padding: clamp(150px, 16vw, 200px) 0 clamp(64px, 8vw, 96px);
-  margin-top: -76px;
-  color: var(--ivory);
+  padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 5vw, 64px);
+  border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(120% 70% at 50% 120%, rgba(242, 174, 134, 0.5), transparent 60%),
-    radial-gradient(60% 50% at 80% 110%, rgba(247, 217, 173, 0.35), transparent 70%),
-    linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 35%, var(--night-2) 70%, var(--night-3) 100%);
-  overflow: hidden;
-  isolation: isolate;
-}
-.page-head::before {
-  /* a few stars */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(1px 1px at 28% 48%, rgba(255, 255, 255, 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 44% 16%, rgba(255, 255, 255, 0.6), transparent 60%),
-    radial-gradient(1px 1px at 63% 34%, rgba(255, 255, 255, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 78% 18%, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(1.5px 1.5px at 90% 42%, rgba(255, 255, 255, 0.4), transparent 60%);
-}
-.page-head::after {
-  /* the horizon */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(247, 217, 173, 0.8), transparent);
+    radial-gradient(70% 120% at 50% -40%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    var(--bg);
 }
 .page-head .crumb {
-  margin: 0 0 20px;
-  font: 500 0.82rem/1 var(--mono);
-  color: var(--ivory-dim);
+  margin: 0 0 18px;
+  font: 450 0.8rem/1 var(--mono);
+  color: var(--dim);
 }
 .page-head .crumb a {
-  color: var(--ivory-dim);
+  color: var(--dim);
   text-decoration: none;
 }
 .page-head .crumb a:hover {
-  color: #fff;
+  color: var(--text);
 }
 .page-head h1 {
-  max-width: 18ch;
-  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
-  color: var(--ivory);
+  max-width: 20ch;
+  font-size: clamp(2.3rem, 4.8vw, 3.6rem);
 }
 .page-head .lead {
-  margin-top: 22px;
-  color: var(--ivory-dim);
-}
-.page-head .lead a {
-  color: var(--dawn-1);
-}
-.page-head .horizon {
-  display: none;
+  margin-top: 18px;
 }
 .page-head .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-top: 30px;
-}
-.page-head .btn-line {
-  border-color: rgba(246, 241, 228, 0.25);
-  color: var(--ivory);
-  background: rgba(246, 241, 228, 0.06);
-}
-.page-head .btn-line:hover {
-  border-color: rgba(246, 241, 228, 0.6);
-  color: #fff;
-}
-.page-head .eyebrow {
-  color: var(--dawn-1);
-}
-.page-head .dim,
-.page-head .muted,
-.page-head small {
-  color: var(--ivory-dim);
-}
-.page-head a:not(.btn) {
-  color: var(--dawn-1);
-}
-/* The call to act on the night sky is the warm one. */
-.page-head .btn-primary {
-  background: linear-gradient(180deg, #fbe7c6, var(--dawn-1) 55%, #efc48f);
-  color: #1d1408;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 14px 34px -14px rgba(242, 174, 134, 0.9);
-}
-.page-head .btn-primary:hover {
-  background: #fde9c9;
-  color: #1d1408;
-}
-.page-head .badge {
-  background: rgba(246, 241, 228, 0.1);
-  color: var(--ivory);
-}
-.page-head .badge.safe {
-  color: #9be0b4;
-}
-.page-head .badge.caution {
-  color: #f3c77e;
-}
-.page-head .badge.critical {
-  color: #f6a196;
+  gap: 12px 14px;
+  margin-top: 28px;
 }
 .page-head + .wrap,
 .page-head + section,
 .page-head + div {
-  margin-top: clamp(48px, 7vw, 80px);
+  margin-top: clamp(40px, 6vw, 72px);
 }
 
 /* ---------- long text ---------- */
@@ -588,14 +407,15 @@ main:focus {
   max-width: 70ch;
 }
 .prose h2 {
-  margin: 56px 0 16px;
-  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  margin: 52px 0 14px;
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.03em;
 }
 .prose h2:first-child {
   margin-top: 0;
 }
 .prose h3 {
-  margin: 32px 0 10px;
+  margin: 30px 0 10px;
 }
 .prose p,
 .prose ul,
@@ -614,8 +434,9 @@ main:focus {
   padding: 1px 6px;
   border-radius: 6px;
   background: var(--surface-2);
+  border: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.86em;
+  font-size: 0.85em;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -628,11 +449,11 @@ dl.facts div {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 18px;
-  padding: 14px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--line);
 }
 dl.facts dt {
-  font: 500 0.84rem/1.6 var(--mono);
+  font: 450 0.82rem/1.6 var(--mono);
   color: var(--dim);
 }
 dl.facts dd {
@@ -647,12 +468,12 @@ dl.facts dd {
 }
 pre {
   margin: 0;
-  padding: 20px 22px;
+  padding: 18px 20px;
   overflow-x: auto;
   border-radius: var(--r);
   background: var(--panel);
   color: var(--panel-text);
-  font: 0.88rem/1.7 var(--mono);
+  font: 0.86rem/1.7 var(--mono);
   border: 1px solid var(--panel-line);
 }
 
@@ -668,10 +489,11 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 4px;
+  padding: 20px 2px;
   cursor: pointer;
   list-style: none;
-  font: 600 1.12rem/1.4 var(--sans);
+  font: 550 1.04rem/1.4 var(--sans);
+  letter-spacing: -0.01em;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -679,15 +501,15 @@ summary::-webkit-details-marker {
 summary::after {
   content: "";
   flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
   background:
-    linear-gradient(var(--text), var(--text)) center / 11px 1.5px no-repeat,
-    linear-gradient(var(--text), var(--text)) center / 1.5px 11px no-repeat;
+    linear-gradient(var(--text), var(--text)) center / 10px 1.5px no-repeat,
+    linear-gradient(var(--text), var(--text)) center / 1.5px 10px no-repeat;
   transition:
-    transform 0.25s,
+    transform 0.2s,
     background-color 0.2s;
 }
 details[open] summary::after {
@@ -698,7 +520,7 @@ summary:hover {
   color: var(--accent);
 }
 details .answer {
-  padding: 0 4px 24px;
+  padding: 0 2px 22px;
   color: var(--muted);
   max-width: 72ch;
 }
@@ -710,10 +532,10 @@ details .answer p + p {
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
     transition:
-      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .js [data-reveal].shown {
     opacity: 1;

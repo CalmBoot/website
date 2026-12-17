@@ -15,8 +15,10 @@ interface Props {
   fy?: number;
   zoom?: number;
   ratio?: number;
+  /** Inside a card: a thin frame, no shadow. */
+  flat?: boolean;
 }
-const { name, alt, fx = 0.5, fy = 0.5, zoom = 1.4, ratio = 4 / 3 } = Astro.props;
+const { name, alt, fx = 0.5, fy = 0.5, zoom = 1.4, ratio = 4 / 3, flat = false } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*.png", { eager: true });
 const widths = [800, 1200, 1800, 2560];
 
@@ -43,7 +45,7 @@ const ty = clamp(fy - frameOverImg / 2, 0, Math.max(0, 1 - frameOverImg));
 const style = `width:${zoom * 100}%;transform:translate(${-tx * 100}%, ${-ty * 100}%)`;
 const sizes = `(max-width: 900px) ${Math.round(zoom * 100)}vw, ${Math.round(zoom * 620)}px`;
 ---
-<figure class="crop" style={`aspect-ratio:${ratio}`}>
+<figure class:list={["crop", { flat }]} style={`aspect-ratio:${ratio}`}>
   <picture class="light">
     <source type="image/avif" srcset={light.avif} sizes={sizes} />
     <source type="image/webp" srcset={light.webp} sizes={sizes} />
@@ -65,6 +67,10 @@ const sizes = `(max-width: 900px) ${Math.round(zoom * 100)}vw, ${Math.round(zoom
     background: var(--surface);
     border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent);
     box-shadow: var(--shadow-lg);
+  }
+  .crop.flat {
+    border-radius: 10px;
+    box-shadow: none;
   }
   .crop img {
     position: absolute;

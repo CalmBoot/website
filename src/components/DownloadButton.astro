@@ -5,13 +5,11 @@ import { DOWNLOAD, DOWNLOAD_READY, LATEST_VERSION } from "../site";
 interface Props {
   small?: boolean;
   large?: boolean;
-  /** The dark ink button instead of the sea-green one. */
+  /** The dark ink button instead of the teal one. */
   ink?: boolean;
-  /** The warm dawn button, for the night sky. */
-  dawn?: boolean;
 }
-const { small = false, large = false, ink = false, dawn = false } = Astro.props;
-const cls = ["btn", dawn ? "btn-dawn" : ink ? "btn-ink" : "btn-primary", { "btn-sm": small, "btn-lg": large }];
+const { small = false, large = false, ink = false } = Astro.props;
+const cls = ["btn", ink ? "btn-ink" : "btn-primary", { "btn-sm": small, "btn-lg": large }];
 // Until the installer is published, the button leads to the download page, which says it's coming.
 const href = DOWNLOAD_READY ? DOWNLOAD : "/download/";
 const text = small ? "Download" : "Download for Windows";
@@ -29,8 +27,11 @@ const label = DOWNLOAD_READY ? undefined : `${text}: coming soon, not released y
 <style>
   .ver {
     font: 500 0.7rem/1 var(--mono);
-    padding: 4px 7px;
-    border-radius: 999px;
+    padding: 4px 6px;
+    border-radius: 6px;
     background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .btn-sm .ver {
+    display: none;
   }
 </style>
